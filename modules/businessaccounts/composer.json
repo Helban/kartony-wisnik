@@ -1,0 +1,17 @@
+{
+    "name": "kartony-wisnik/businessaccounts",
+    "description": "Company accounts with a tax number, approval in the panel, net prices and orders from a pasted list",
+    "license": "AFL-3.0",
+    "type": "prestashop-module",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "KartonyWisnik\\BusinessAccounts\\": "src/"
+        }
+    },
+    "config": {
+        "prepend-autoloader": false
+    }
+}

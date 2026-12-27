@@ -2,17 +2,23 @@
   "name": "kartony-wisnik-tooling",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
+    "build": "node bin/build-js.js",
     "lint": "eslint . && stylelint \"{modules,themes}/**/*.css\"",
+    "test": "node --test \"tests/js/*.test.js\"",
     "test:browser": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
     "@playwright/test": "^1.57.0",
+    "esbuild": "0.28.2",
     "eslint": "^10.0.0",
     "globals": "^17.0.0",
     "stylelint": "^17.0.0",
-    "stylelint-config-standard": "^40.0.0"
+    "stylelint-config-standard": "^40.0.0",
+    "three": "0.188.0"
   }
 }

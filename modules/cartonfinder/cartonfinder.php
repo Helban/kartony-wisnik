@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 use KartonyWisnik\CartonFinder\CartonCatalogue;
 use KartonyWisnik\CartonFinder\CartonFeatures;
+use KartonyWisnik\CartonFinder\ExtraProduct;
+use KartonyWisnik\CartonFinder\FinderPresenter;
+use KartonyWisnik\CartonFinder\FinderWordings;
 use KartonyWisnik\CartonFinder\Locker;
+use KartonyWisnik\CartonFinder\SettingsForm;
 use KartonyWisnik\CartonFinder\TablePresenter;
 
 if (!defined('_PS_VERSION_')) {
@@ -15,10 +19,14 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 class CartonFinder extends Module
 {
+    private const JSON_IN_HTML = JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
+    /** An item for the first look, before the visitor types their own. */
+    private const FIRST_ITEM = [27, 17, 12];
     private const HOOKS = [
         'actionFrontControllerSetMedia',
         'actionProductSave',
         'displayContentWrapperBottom',
+        'displayHome',
         'displayProductAdditionalInfo',
     ];
 
@@ -29,6 +37,7 @@ class CartonFinder extends Module
         $this->version = '1.0.0';
         $this->author = 'helban.dev';
         $this->need_instance = 0;
+        $this->bootstrap = true;
         $this->ps_versions_compliancy = ['min' => '8.2.0', 'max' => '9.99.99'];
 
         parent::__construct();
@@ -55,7 +64,21 @@ class CartonFinder extends Module
 
     public function uninstall(): bool
     {
-        return CartonFeatures::uninstall() && parent::uninstall();
+        return CartonFeatures::uninstall() && ExtraProduct::removeSettings() && parent::uninstall();
+    }
+
+    public function getContent(): string
+    {
+        $form = new SettingsForm($this, $this->context);
+        if (!Tools::isSubmit(SettingsForm::SUBMIT)) {
+            return $form->render();
+        }
+        $errors = $form->save();
+        $answer = $errors
+            ? $this->displayError($errors)
+            : $this->displayConfirmation($this->trans('Settings saved.', [], 'Modules.Cartonfinder.Admin'));
+
+        return $answer . $form->render();
     }
 
     /** @param array{id_product: int|string} $params */
@@ -67,8 +90,34 @@ class CartonFinder extends Module
     public function hookActionFrontControllerSetMedia(): void
     {
         if ($this->isHomePage()) {
+            $this->context->controller->registerStylesheet('cartonfinder-finder', 'modules/cartonfinder/views/css/finder.css');
             $this->context->controller->registerStylesheet('cartonfinder-table', 'modules/cartonfinder/views/css/table.css');
         }
+    }
+
+    public function hookDisplayHome(): string
+    {
+        $cartons = (new CartonCatalogue($this->context))->all();
+        if (!$cartons) {
+            return '';
+        }
+        $texts = (new FinderWordings($this->context->getTranslator()))->all((string) (float) Configuration::get(ExtraProduct::Tape->contentSetting()));
+        $setup = (new FinderPresenter($this->context, $this->lockerLabel(...)))->present($cartons, $texts, $this->sceneAssets());
+        [$length, $width, $height] = self::FIRST_ITEM;
+        $this->context->smarty->assign([
+            'setup' => $setup,
+            'setup_json' => json_encode($setup, self::JSON_IN_HTML),
+            'sides' => [
+                ['label' => $this->trans('Length', [], 'Modules.Cartonfinder.Shop'), 'value' => $length],
+                ['label' => $this->trans('Width', [], 'Modules.Cartonfinder.Shop'), 'value' => $width],
+                ['label' => $this->trans('Height', [], 'Modules.Cartonfinder.Shop'), 'value' => $height],
+            ],
+            'picture_url' => $this->getPathUri() . 'views/img/',
+            'version' => $this->version,
+            'script' => $this->scriptUrl('finder.js'),
+        ]);
+
+        return $this->fetch('module:cartonfinder/views/templates/hook/finder.tpl');
     }
 
     public function hookDisplayContentWrapperBottom(): string
@@ -123,6 +172,19 @@ class CartonFinder extends Module
         };
     }
 
+    /** @return array<string, string> */
+    private function sceneAssets(): array
+    {
+        $pictures = $this->getPathUri() . 'views/img/';
+
+        return [
+            'board' => $pictures . 'board.webp?v=' . $this->version,
+            'paper' => $pictures . 'paper.webp?v=' . $this->version,
+            'logo' => _PS_IMG_ . Configuration::get('PS_LOGO'),
+            'item' => $this->trans('Your item', [], 'Modules.Cartonfinder.Shop'),
+        ];
+    }
+
     private function isHomePage(): bool
     {
         return $this->context->controller instanceof IndexController;
@@ -131,6 +193,6 @@ class CartonFinder extends Module
     /** The version in the address lets browsers keep the file until the module changes. */
     private function scriptUrl(string $file): string
     {
-        return $this->getPathUri() . 'views/js/' . $file . '?v=' . $this->version;
+        return $this->getPathUri() . 'views/js/dist/' . $file . '?v=' . $this->version;
     }
 }

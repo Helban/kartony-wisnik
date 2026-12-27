@@ -7,6 +7,8 @@ namespace KartonyWisnik\CartonFinder;
 /** Every product on sale that has both sizes filled in. */
 final class CartonCatalogue
 {
+    private const PHOTO_TYPE = 'large_default';
+
     public function __construct(private readonly \Context $context)
     {
     }
@@ -28,6 +30,7 @@ final class CartonCatalogue
                     $inside,
                     $outside,
                     $ladders->of($productId),
+                    $row['id_image'] ? $this->context->link->getImageLink($row['link_rewrite'], $row['id_image'], self::PHOTO_TYPE) : null,
                 );
             }
         }
@@ -36,15 +39,16 @@ final class CartonCatalogue
         return $cartons;
     }
 
-    /** @return list<array{id_product: string, name: string, inside: string, outside: string}> */
+    /** @return list<array{id_product: string, name: string, link_rewrite: string, id_image: ?string, inside: string, outside: string}> */
     private function rows(): array
     {
         $languageId = (int) $this->context->language->id;
         $shopId = (int) $this->context->shop->id;
         $query = (new \DbQuery())
-            ->select('listed.id_product, text.name, inside_text.value AS inside, outside_text.value AS outside')
+            ->select('listed.id_product, text.name, text.link_rewrite, cover.id_image, inside_text.value AS inside, outside_text.value AS outside')
             ->from('product_shop', 'listed')
             ->innerJoin('product_lang', 'text', "text.id_product = listed.id_product AND text.id_lang = $languageId AND text.id_shop = $shopId")
+            ->leftJoin('image_shop', 'cover', "cover.id_product = listed.id_product AND cover.id_shop = $shopId AND cover.cover = 1")
             ->where("listed.id_shop = $shopId AND listed.active = 1");
         foreach (['inside' => CartonFeatures::INSIDE, 'outside' => CartonFeatures::OUTSIDE] as $side => $setting) {
             $featureId = (int) \Configuration::get($setting);

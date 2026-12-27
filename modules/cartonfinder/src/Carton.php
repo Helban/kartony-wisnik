@@ -14,6 +14,7 @@ final class Carton
         public readonly Dimensions $inside,
         public readonly Dimensions $outside,
         public readonly array $ladder,
+        public readonly ?string $photo,
     ) {
     }
 

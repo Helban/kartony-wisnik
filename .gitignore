@@ -5,6 +5,6 @@ playwright-report/
 .php-cs-fixer.cache
 modules/*/config*.xml
 themes/*/config/settings_*.yml
-dist/
+/dist/
 themes/*/assets/cache/*
 !themes/*/assets/cache/.gitkeep

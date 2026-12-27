@@ -1,7 +1,15 @@
 {
   "extends": "stylelint-config-standard",
-  "ignoreFiles": ["**/vendor/**"],
+  "ignoreFiles": [
+    "**/vendor/**"
+  ],
   "rules": {
-    "selector-class-pattern": ["^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$", { "message": "Class names follow BEM, as in Hummingbird" }]
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Class names follow BEM, as in Hummingbird"
+      }
+    ],
+    "no-descending-specificity": null
   }
 }

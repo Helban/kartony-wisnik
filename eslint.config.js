@@ -14,5 +14,5 @@ export default [
       eqeqeq: 'error',
     },
   },
-  { files: ['*.config.js', 'tests/**'], languageOptions: { globals: globals.node } },
+  { files: ['*.config.js', 'bin/**', 'tests/**'], languageOptions: { globals: globals.node } },
 ];

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use KartonyWisnik\CartonFinder\CartonFeatures;
+use KartonyWisnik\CartonFinder\ExtraProduct;
 use KartonyWisnik\Content\Catalogue;
 use KartonyWisnik\Content\CategorySeeder;
 use KartonyWisnik\Content\FeatureBook;
@@ -63,6 +64,8 @@ foreach ($catalogue->products() as $row) {
 foreach ($seeded as [$product, $references]) {
     $products->recommend($product, $references);
 }
+ExtraProduct::Tape->save((int) Product::getIdByReference('TP-BR-50'), 66);
+ExtraProduct::Filler->save((int) Product::getIdByReference('WP-NA-100'), 100);
 (new FilterSeeder($features))->seed($catalogue->categories(), $categories);
 $pages = (new PageSeeder($language))->seed(__DIR__ . '/pages');
 (new HomePageSeeder($language, __DIR__ . '/home'))->seed($categories, $pages);

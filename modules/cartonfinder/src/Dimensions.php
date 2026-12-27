@@ -32,7 +32,7 @@ final class Dimensions
     /** @return array{float, float, float} from the shortest side */
     public function sorted(): array
     {
-        $sides = [$this->length, $this->width, $this->height];
+        $sides = $this->sides();
         sort($sides);
 
         return $sides;
@@ -51,6 +51,12 @@ final class Dimensions
         return true;
     }
 
+    /** @return array{float, float, float} length, width, height */
+    public function sides(): array
+    {
+        return [$this->length, $this->width, $this->height];
+    }
+
     public function litres(): float
     {
         return $this->length * $this->width * $this->height / 1000;
@@ -60,7 +66,7 @@ final class Dimensions
     {
         $sides = array_map(
             static fn (float $side): string => str_replace('.', ',', (string) $side),
-            [$this->length, $this->width, $this->height],
+            $this->sides(),
         );
 
         return implode(' × ', $sides) . ' cm';
