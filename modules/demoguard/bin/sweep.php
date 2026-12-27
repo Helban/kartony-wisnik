@@ -25,6 +25,7 @@ if (!isset($kernel)) {
     $kernel->boot();
 }
 Context::getContext()->employee = new Employee(1);
+Context::getContext()->currency = Currency::getDefaultCurrency();
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 Hook::exec('actionDemoShopSweep');
