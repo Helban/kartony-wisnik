@@ -136,6 +136,12 @@ h1,
   box-shadow: 0 0 0 1px var(--print);
 }
 
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline-width: 2px;
+  outline-offset: 0;
+}
+
 .form-check-input {
   border-color: var(--line-strong);
 }

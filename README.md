@@ -67,6 +67,12 @@ takes the pictures shown before the 3D code arrives.
 
 ## Business rules and traps
 
+- Every request that leaves a row in the database counts towards an hourly limit, whatever its method: PrestaShop takes most
+  forms by GET too. The list is `modules/demoguard/src/Watchlist.php`, and a test checks that its controllers still exist.
+- The payment checks the delivery and the parcel locker once more, because a request may reach it without the checkout.
+- An order fills the shelves again at once: nothing is sent, so nothing may run out.
+- The badge of a reduced product carries no amount. It would have to be counted from the lowest price of the last 30 days,
+  not from the crossed-out one.
 - three.js loads on the first sign of life (pointer, key, scroll). Until then, and without WebGL 2, a picture stands in.
 - Tape and filling in the finder are never ticked for the customer.
 - Companies have their own customer group with net prices. Approval adds a customer to it, refusal takes them out.
@@ -80,6 +86,11 @@ takes the pictures shown before the 3D code arrives.
 - Install modules before enabling the theme: it places them in hooks and fails in the console when one is missing.
 - The one-page checkout (0.6.7) shows no delivery and no payment to a guest until a required consent next to the e-mail
   is ticked, and waits for ever when there is none. `ps_dataprivacy` adds it, so that module has to stay.
+- `{l}` in a front template prints the values of `sprintf` as they are. Text typed by a customer goes outside the wording or
+  through `escape`.
+- Texts saved in the panel lose `loading="lazy"`. The theme puts it back in the block of departments.
+- A size in the name of a product is held together by no-break spaces. The search does not mind them, a plain comparison of
+  strings does.
 - PrestaShop reads `%count%` in a wording as a plural form and drops a word before a colon. Use another name.
 - 112 of the 378 wordings of Hummingbird 2.1.3 had no Polish translation in the package for 9.2.2 on 27 December 2026.
   The ones this shop shows are in `themes/wisnik/translations`. So are the wordings of `ps_onepagecheckout`: its version
