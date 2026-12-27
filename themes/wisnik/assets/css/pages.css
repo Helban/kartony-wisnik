@@ -209,3 +209,8 @@
     padding-top: 110px;
   }
 }
+
+.account-menu--main .account-menu__link,
+.account-menu__link--active {
+  background: var(--tint);
+}

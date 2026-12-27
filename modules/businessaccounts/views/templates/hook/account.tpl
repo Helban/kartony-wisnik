@@ -1,9 +1,7 @@
-{if $business.status === 'approved'}
-  <a class="account-menu__link col-lg-4 col-md-6 col-sm-6 col-xs-12" href="{$business.order_url}">
-    <span class="link-item"><i class="account-menu__icon material-icons" aria-hidden="true">&#xE8CC;</i> {l s='Order from a list' d='Modules.Businessaccounts.Shop'}</span>
-  </a>
-{else}
-  <a class="account-menu__link col-lg-4 col-md-6 col-sm-6 col-xs-12" href="{$business.register_url}">
-    <span class="link-item"><i class="account-menu__icon material-icons" aria-hidden="true">&#xE853;</i> {l s='Company account' d='Modules.Businessaccounts.Shop'}</span>
-  </a>
-{/if}
+{* The markup of Classic. A theme made from Hummingbird has its own copy of this file. *}
+<a class="col-lg-4 col-md-6 col-sm-6 col-xs-12" id="business-link" href="{if $business.status === 'approved'}{$business.order_url}{else}{$business.register_url}{/if}">
+  <span class="link-item">
+    <i class="material-icons" aria-hidden="true">{if $business.status === 'approved'}&#xE8CC;{else}&#xE853;{/if}</i>
+    {if $business.status === 'approved'}{l s='Order from a list' d='Modules.Businessaccounts.Shop'}{else}{l s='Company account' d='Modules.Businessaccounts.Shop'}{/if}
+  </span>
+</a>
