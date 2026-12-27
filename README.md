@@ -1,9 +1,18 @@
-# Kartony Wiśnik
+# Kartony Wiśnik and Cherrybarrow Boxes
 
-A PrestaShop 9.2 shop with packaging, in Polish: a child theme of Hummingbird and its own modules. A portfolio piece by
-[helban.dev](https://helban.dev). The company does not exist and nothing is ever sent.
+Two PrestaShop 9.2 shops with packaging made from one code: a child theme of Hummingbird and its own modules. A portfolio
+piece by [helban.dev](https://helban.dev). The companies do not exist and nothing is ever sent.
 
-Live: **https://wisnik.helban.dev**. The payment is a test one, any six digits work as the code. "Wejdź jako firma" on the
+| | Kartony Wiśnik | Cherrybarrow Boxes |
+|---|---|---|
+| For | Poland, in Polish, zlotys | Great Britain, in British English, pounds |
+| Payment | BLIK, any six digits | card 4242 4242 4242 4242 on the page of Stripe |
+| A company gives | a NIP | a VAT number |
+| Parcel lockers | sizes of InPost Poland | sizes of InPost UK |
+| Only here | the lowest price of the last 30 days | centimetres and inches in the finder |
+| Content | `content/pl` | `content/en` |
+
+The Polish one is live: **https://wisnik.helban.dev**. "Wejdź jako firma" on the
 [company page](https://wisnik.helban.dev/konto-firmowe) lets you in as an approved business.
 
 PageSpeed Insights, 27 December 2026, home page: 97/100/100/100 on a phone and 100 four times on a computer. The 3D scene
@@ -17,29 +26,40 @@ The modules need PHP 8.1 or newer. PrestaShop 8.2 runs on 7.2 to 8.1, so there i
 
     npm ci
     docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 install --ignore-platform-req=php
-    ./bin/install-local.sh      # about two minutes
+    ./bin/install-local.sh      # the Polish shop, about two minutes
+    ./bin/install-local.sh en   # the British one, beside it
 
-The shop answers at http://localhost:8880, the panel at `/admin-dev` (admin@example.com, local-only-panel), mail at
-http://localhost:8881. After an edit of `theme.yml`, a template or a translation run `./bin/refresh-local.sh`.
+| | Shop | Mail |
+|---|---|---|
+| Polish | http://localhost:8880 | http://localhost:8881 |
+| British | http://localhost:8890 | http://localhost:8891 |
+
+The panel is at `/admin-dev` (admin@example.com, local-only-panel). After an edit of `theme.yml`, a template or a translation
+run `./bin/refresh-local.sh`, with `en` for the British shop.
 
 `content/seed.php` brings the shop back to what the files in `content` say, over whatever was changed in the panel. It also
 removes what this shop does not use: modules other than its own and a short list of the core's, other languages and
 currencies, pages and carriers. Do not run it on a shop that has something to lose.
 
     docker compose exec -u www-data shop php /repo/content/seed.php
+    docker exec -u www-data cherrybarrow-boxes-shop-1 php /repo/content/seed.php en
+
+What differs between the two shops stands in `content/<edition>/shop.json`: language, country, VAT, modules, settings. The
+words in the code are British English and the Polish shop translates them.
 
 ## Map
 
 | Path | What lives there |
 |---|---|
-| `modules/cartonfinder` | the finder with a 3D carton, sizes of a carton, the parcel locker it needs |
-| `modules/businessaccounts` | company accounts: tax number, approval in the panel, net prices, orders from a list |
+| `modules/cartonfinder` | the finder with a 3D carton, centimetres and inches, the parcel locker a carton needs |
+| `modules/businessaccounts` | company accounts: tax number of the country, approval in the panel, net prices, orders from a list |
 | `modules/lockerdelivery` | a carrier with a list of (made-up) parcel lockers |
 | `modules/sandboxblik` | BLIK through a Stripe sandbox, refuses a live key |
+| `modules/sandboxcard` | a card on the payment page of a Stripe sandbox, refuses a live key |
 | `modules/demoguard` | limits, clean-up after a day, notices, the ready company account |
 | `modules/pricenotes` | price tiers in lists, the lowest price of the 30 days before a reduction |
-| `themes/wisnik` | child theme of Hummingbird: colours, header, product page, missing Polish translations |
-| `content` | products, categories, pages and photos with the script that loads them |
+| `themes/wisnik` | child theme of Hummingbird: colours, header, product page, missing Polish translations, British wordings |
+| `content` | products, categories and pages of each shop, shared photos, the script that loads them |
 | `bin` | local installation and upkeep |
 | `upgrade` | the same shop taken from 8.2.9 to 9.2.2: scripts, times and what went wrong |
 | `tests/unit`, `tests/integration`, `tests/js`, `tests/browser` | PHPUnit, PHPUnit inside the shop, node:test, Playwright |
@@ -50,12 +70,14 @@ currencies, pages and carriers. Do not run it on a shop that has something to lo
     docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 vendor/bin/php-cs-fixer fix --dry-run --diff
     docker compose exec -e _PS_ROOT_DIR_=/var/www/html -w /repo shop vendor/bin/phpstan analyse --configuration=tests/phpstan/phpstan.neon
     docker compose exec -u www-data -w /repo shop vendor/bin/phpunit -c tests/integration/phpunit.xml
+    docker exec -u www-data -w /repo cherrybarrow-boxes-shop-1 vendor/bin/phpunit -c tests/integration/phpunit.xml
     npm run lint
     npm test
     npm run test:browser
 
-BLIK shows up in the checkout once the panel (Modules, BLIK, Configure) has the secret key of a Stripe sandbox. The browser
-tests of the checkout need it too.
+The payment shows up in the checkout once the panel (Modules, BLIK or Card, Configure) has the secret key of a Stripe
+sandbox. The browser tests of the checkout need it too. They open both shops; `npx playwright test --project=english` takes
+only the British one. Run them apart from the integration tests, which count the same hourly limits.
 
 ## On a server
 
@@ -73,7 +95,7 @@ Mail is switched off with PrestaShop's own setting (Advanced Parameters, E-mail,
 
 The sources are in `modules/cartonfinder/assets/js`, the bundles in `views/js/dist` are made by `npm run build` and kept in
 the repository, so that the module works straight from a ZIP. After a change of the scene run `node bin/make-poster.js`: it
-takes the pictures shown before the 3D code arrives.
+takes the pictures shown before the 3D code arrives. With `en` it takes them in the British shop.
 
 ## Business rules and traps
 
@@ -86,13 +108,18 @@ takes the pictures shown before the 3D code arrives.
 - three.js loads on the first sign of life (pointer, key, scroll). Until then, and without WebGL 2, a picture stands in.
 - Tape and filling in the finder are never ticked for the customer.
 - Companies have their own customer group with net prices. Approval adds a customer to it, refusal takes them out.
-- The check digit of a tax number is verified, no office is asked about it.
+- The check digit of a tax number is verified, no office is asked about it. A shop checks the number of its own country.
+- The one-page checkout writes on its button the total as the customer group sees it, for a company without tax.
+  `modules/businessaccounts/views/js/pay-amount.js` puts there what will be paid.
+- An order paid by card is placed when the customer comes back from Stripe. Somebody who pays and closes the page leaves a
+  payment without an order. A shop that sells needs a webhook of Stripe as well.
 - The size in the name of a carton is the size inside. A parcel locker is chosen by the size outside, which is a feature
   of its own; the module writes the locker next to it whenever the product is saved.
 - Width, height and depth of a product are the parcel as it is sent, with cartons folded flat, from the shortest side to
   the longest. PrestaShop compares each with the same limit of a carrier and never turns the parcel, so the order matters.
   That is how a large carton stops offering a parcel locker.
-- Locker sizes come from inpost.pl, read on 27 December 2026. XS is left out: only the InPost app offers it.
+- Locker sizes come from inpost.pl and inpost.co.uk, read on 27 December 2026. XS is left out in Poland: only the InPost app
+  offers it. In Britain it is 4 cm high and no carton here fits.
 - A module named in `modules_to_hook` of `theme.yml` loses every other display hook when the theme is enabled. Name all of
   them there, `tests/integration/HooksTest.php` checks it.
 - Install modules before enabling the theme: it places them in hooks and fails in the console when one is missing.

@@ -86,6 +86,13 @@ class BusinessAccounts extends Module
         if ($controller instanceof IndexController || ($controller instanceof ModuleFrontController && $controller->module->name === $this->name)) {
             $controller->registerStylesheet('businessaccounts', 'modules/businessaccounts/views/css/business.css');
         }
+        if ($controller instanceof OrderController && Group::getPriceDisplayMethod(Group::getCurrent()->id) === PS_TAX_EXC) {
+            $controller->registerJavascript(
+                'businessaccounts-pay-amount',
+                'modules/businessaccounts/views/js/pay-amount.js',
+                ['position' => 'bottom', 'priority' => 250],
+            );
+        }
     }
 
     /** @param array{object: Customer} $params */

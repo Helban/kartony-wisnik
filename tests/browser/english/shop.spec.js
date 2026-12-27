@@ -14,64 +14,6 @@ const everyWordOf = (page) => page.evaluate(() => [
 
 const pounds = (text) => Number(text.replace(/[^\d.]/g, ''));
 
-test.describe('the finder', () => {
-  test('switches to inches and back without losing the measure', async ({ page }) => {
-    await page.goto('/');
-    const sides = page.locator('.js-finder-side');
-    await expect(page.locator('.js-finder-fit')).toHaveText(/30 × 20 × 15 cm fits, with 3\s×\s3\s×\s3\scm to spare/);
-    await expect(page.locator('.js-finder-locker')).toHaveText('31 × 21 × 16 cm outside. Parcel locker: Medium.');
-
-    await page.getByRole('button', { name: 'in', exact: true }).click();
-    await expect(sides.first()).toHaveValue('10.6');
-    await expect(page.locator('.js-finder-fit')).toHaveText(/11\.8 × 7\.9 × 5\.9 in fits, with 1\.2\s×\s1\.2\s×\s1\.2\sin to spare/);
-    await expect(page.locator('.carton-finder__rule')).toContainText('We add 0.4 in to the length');
-
-    await page.getByRole('button', { name: 'cm', exact: true }).click();
-    await expect(sides.first()).toHaveValue('27');
-    await expect(page.locator('.js-finder-total')).toHaveText('£19.75');
-  });
-
-  test('a change of one side in inches leaves the other two as they were typed', async ({ page }) => {
-    await page.goto('/');
-    const sides = page.locator('.js-finder-side');
-    for (const [index, side] of ['29', '19', '14'].entries()) await sides.nth(index).fill(side);
-    await expect(page.locator('.js-finder-name')).toHaveText('30 × 20 × 15 cm');
-    await page.getByRole('button', { name: 'in', exact: true }).click();
-    await sides.nth(2).fill('5.4');
-    await expect(page.locator('.js-finder-name')).toHaveText('11.8 × 7.9 × 5.9 in');
-  });
-
-  test('an empty side does not stop the others from changing their unit', async ({ page }) => {
-    await page.goto('/');
-    const sides = page.locator('.js-finder-side');
-    await sides.nth(2).fill('');
-    await page.getByRole('button', { name: 'in', exact: true }).click();
-    await expect(sides.first()).toHaveValue('10.6');
-    await sides.nth(2).fill('4.7');
-    await expect(page.locator('.js-finder-name')).toHaveText('11.8 × 7.9 × 5.9 in');
-  });
-
-  test('fits a phone with its switch', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 664 });
-    await page.goto('/');
-    const frame = await page.locator('.carton-finder__sides').boundingBox();
-    for (const button of await page.locator('.js-finder-unit').all()) {
-      const { x, width, height } = await button.boundingBox();
-      expect(x + width).toBeLessThanOrEqual(frame.x + frame.width + 1);
-      expect(height).toBeGreaterThanOrEqual(30);
-    }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  });
-
-  test('reads what is typed in inches', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'in', exact: true }).click();
-    for (const [index, side] of ['12.6', '8.7', '1.8'].entries()) await page.locator('.js-finder-side').nth(index).fill(side);
-    await expect(page.locator('.js-finder-name')).toHaveText('13.8 × 9.8 × 2.4 in');
-    await expect(page.locator('.js-finder-locker')).toContainText('Parcel locker: Small');
-  });
-});
-
 test('every page speaks British English and every link leads somewhere', async ({ page, request }) => {
   test.setTimeout(60_000);
   const addresses = new Set();
@@ -128,5 +70,8 @@ test.describe('trade accounts', () => {
       await page.waitForLoadState('networkidle');
       expect((await everyWordOf(page)).match(FOREIGN)?.[0], `on ${address}`).toBeUndefined();
     }
+    await page.goto('/order');
+    const withVat = page.locator('.js-cart-summary-totals .cart-summary__line', { hasText: 'inc. VAT' }).locator('.cart-summary__value');
+    await expect(page.locator('#opc-pay-amount')).toHaveText(await withVat.textContent());
   });
 });

@@ -120,3 +120,18 @@ test.describe('a ready company', () => {
     expect(net).toBeLessThan(6.59 / 1.23);
   });
 });
+
+test('the pay button says what the company will pay, with tax', { tag: '@once' }, async ({ page }) => {
+  await page.goto('/konto-firmowe');
+  await page.getByRole('button', { name: 'Wejdź jako firma' }).click();
+  await page.locator('#business-list').fill('KB-C13;5');
+  await page.getByRole('button', { name: 'Sprawdź listę' }).click();
+  await page.locator('[name="submitAdd"]').click();
+  await page.goto('/zamowienie');
+  const withTax = page.locator('.js-cart-summary-totals .cart-summary__line', { hasText: 'brutto' }).locator('.cart-summary__value');
+  const byLocker = await withTax.textContent();
+  await expect(page.locator('#opc-pay-amount')).toHaveText(byLocker);
+  await page.locator('input[name^="delivery_option"]').last().check();
+  await expect(withTax).not.toHaveText(byLocker);
+  await expect(page.locator('#opc-pay-amount')).toHaveText(await withTax.textContent());
+});

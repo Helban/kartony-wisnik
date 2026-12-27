@@ -313,6 +313,32 @@
   }
 }
 
+/* A fourth column leaves less room for the numbers. The switch beside them already says which unit it is. */
+@media (width < 560px) {
+  .carton-finder__sides:has(.carton-finder__units) label {
+    padding-inline: 10px;
+  }
+
+  .carton-finder__sides:has(.carton-finder__units) input {
+    font-size: 1.625rem;
+  }
+
+  .carton-finder__sides:has(.carton-finder__units) label span span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@media (width < 380px) {
+  .carton-finder__sides:has(.carton-finder__units) label {
+    padding-inline: 7px;
+  }
+
+  .carton-finder__sides:has(.carton-finder__units) input {
+    font-size: 1.375rem;
+  }
+}
+
 /* The answer comes from the script. Its place is kept, so that the picture below does not move. */
 @media (width < 560px) {
   .carton-finder__fit {

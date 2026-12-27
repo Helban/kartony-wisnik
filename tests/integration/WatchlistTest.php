@@ -12,13 +12,15 @@ final class WatchlistTest extends TestCase
 {
     public function testEveryWatchedControllerExists(): void
     {
+        $directories = [_PS_ROOT_DIR_ . '/controllers/front', _PS_ROOT_DIR_ . '/modules/ps_onepagecheckout/controllers/front', ...glob(dirname(__DIR__, 2) . '/modules/*/controllers/front') ?: []];
         $sources = '';
-        foreach (['controllers/front/*.php', 'modules/ps_onepagecheckout/controllers/front/*.php', 'modules/businessaccounts/controllers/front/*.php'] as $files) {
-            $sources .= implode('', array_map(file_get_contents(...), glob(_PS_ROOT_DIR_ . "/$files") ?: []));
+        foreach ($directories as $directory) {
+            $sources .= implode('', array_map(file_get_contents(...), glob("$directory/*.php") ?: []));
         }
+        preg_match_all('/^(?:final )?class (\w+?)(?:Core)?\b/mi', $sources, $classes);
 
-        foreach (array_keys(Watchlist::CONTROLLERS) as $controller) {
-            self::assertMatchesRegularExpression("/\\bclass $controller(Core)?\\b/i", $sources);
-        }
+        $unknown = array_diff(array_map(strtolower(...), array_keys(Watchlist::CONTROLLERS)), array_map(strtolower(...), $classes[1]));
+
+        self::assertSame([], $unknown);
     }
 }

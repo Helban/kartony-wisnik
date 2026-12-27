@@ -2,6 +2,10 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="themes/wisnik" source-language="en-US" target-language="en-GB" datatype="plaintext">
     <body>
+      <trans-unit id="6280ed214163d6e214763ff970910cdc">
+        <source>Connected as [1]%firstname% %lastname%[/1].</source>
+        <target>Signed in as [1]%firstname% %lastname%[/1].</target>
+      </trans-unit>
       <trans-unit id="3e0b39c8cd14dd15fff36eecf9c19861">
         <source>If you sign out now, your cart will be emptied.</source>
         <target>If you sign out now, your basket will be emptied.</target>

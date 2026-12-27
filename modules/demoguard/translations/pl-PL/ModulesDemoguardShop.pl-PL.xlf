@@ -22,9 +22,9 @@
         <source>Sign in as a demo company</source>
         <target>Wejdź jako firma</target>
       </trans-unit>
-      <trans-unit id="4b10e377809240ce99c0588e033eb052">
-        <source>The button works once you have ticked both consent boxes and chosen a delivery option and a payment method.</source>
-        <target>Przycisk zadziała, gdy zaznaczysz obie zgody i wybierzesz dostawę oraz płatność.</target>
+      <trans-unit id="22ec03a54e7ee2113c9ebc6c7712471e">
+        <source>The button works once you have ticked every consent box and chosen a delivery option and a payment method.</source>
+        <target>Przycisk zadziała, gdy zaznaczysz wymagane zgody i wybierzesz dostawę oraz płatność.</target>
       </trans-unit>
       <trans-unit id="6c2ea456da345067dfb7fae78cf61474">
         <source>The company is made up. We fill in made-up details, you tick the consent boxes, choose a delivery option and make a test payment.</source>
