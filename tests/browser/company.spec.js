@@ -81,14 +81,17 @@ test.describe('a ready company', () => {
     await expect(page.locator('main, #wrapper').getByRole('link', { name: 'Zamówienie z listy' }).first()).toBeVisible();
     const addresses = new Set();
     for (const start of ['/moje-konto', '/zamowienie-z-listy', '/adresy', '/historia-zamowien']) {
-      await page.goto(start);
+      expect((await page.goto(start)).url(), 'no way round through the sign-in page').toContain(start);
       const links = await page.locator('a').evaluateAll((all) => all.map((link) => link.getAttribute('href')));
       expect(links.filter((href) => !href || href === '#'), `on ${start}`).toEqual([]);
       links.map((href) => new URL(href, page.url())).filter(({ origin, search }) => origin === new URL(page.url()).origin && !search.includes('logout'))
         .forEach(({ pathname, search }) => addresses.add(pathname + search));
     }
-    const statuses = await Promise.all([...addresses].map(async (address) => [address, (await page.request.get(address)).status()]));
-    expect(statuses.filter(([, status]) => status !== 200)).toEqual([]);
+    for (const address of addresses) {
+      const answer = await page.request.get(address);
+      expect(answer.status(), address).toBe(200);
+      expect(await answer.text(), `PHP complains on ${address}`).not.toMatch(/<b>(Warning|Notice|Deprecated)<\/b>/);
+    }
   });
 
   test('a row with markup is shown as text', { tag: '@once' }, async ({ page }) => {

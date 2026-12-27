@@ -303,3 +303,37 @@
     flex: none;
   }
 }
+
+/* A phone with the bars of its browser on: the carton has to be on the first screen as well. */
+@media (width < 560px) and (height < 760px) {
+  .carton-finder__ask {
+    display: contents;
+  }
+
+  .carton-finder h1 {
+    margin-top: 16px;
+    font-size: clamp(1.75rem, 8.8vw, 2.25rem);
+  }
+
+  .carton-finder h1 span + span {
+    display: inline;
+  }
+
+  .carton-finder__sides {
+    margin-top: 14px;
+  }
+
+  .carton-finder__scene {
+    height: 340px;
+  }
+
+  .carton-finder__stage,
+  .carton-finder__picture {
+    inset: -32px 0 0;
+  }
+
+  .carton-finder__rule {
+    order: 1;
+    margin: 0 0 36px;
+  }
+}

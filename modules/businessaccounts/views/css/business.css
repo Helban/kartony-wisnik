@@ -95,6 +95,12 @@
   margin: 6px 0 0;
 }
 
+/* The Classic theme greys paragraphs out. */
+.business-page__aside p,
+.business-promo__note p {
+  color: inherit;
+}
+
 .business-field__hint {
   color: var(--ink-soft, #6b5140);
 }

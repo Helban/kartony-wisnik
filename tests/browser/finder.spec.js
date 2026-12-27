@@ -15,6 +15,17 @@ test('the tightest carton for the item, with its locker and price', async ({ pag
   await expect(page.locator('.js-finder-locker')).toHaveText('Z zewnątrz 16 × 11 × 9 cm. Skrytka paczkomatu: B, średnia.');
 });
 
+test.describe('on a phone with the bars of its browser on', () => {
+  test.use({ viewport: { width: 390, height: 664 } });
+
+  test('the carton is on the first screen', { tag: '@once' }, async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.js-finder-fit')).toContainText('30 × 20 × 15 cm');
+    const top = await page.locator('.js-stage-picture').evaluate((picture) => picture.getBoundingClientRect().top);
+    expect(top).toBeLessThan(420);
+  });
+});
+
 test('an item too big gets an answer and nothing to order', async ({ page }) => {
   await page.goto('/');
   await measure(page, ['120', '40', '40']);

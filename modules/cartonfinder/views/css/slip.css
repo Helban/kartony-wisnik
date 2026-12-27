@@ -3,7 +3,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.05fr 1.15fr 1.7fr 1fr;
+  grid-template-columns: 1.15fr 1.2fr 1.55fr minmax(max-content, 1fr);
   min-height: 172px;
   margin-block: -84px -70px;
   border-radius: 6px;
@@ -134,7 +134,13 @@
 .carton-finder__sum .btn {
   width: 100%;
   padding-inline: 8px;
-  white-space: normal;
+  white-space: nowrap;
+}
+
+/* The button sets how narrow the column may get, a long total does not widen it. */
+.carton-finder__sum p {
+  width: 0;
+  min-width: 100%;
 }
 
 .carton-finder__sum p:first-child {
