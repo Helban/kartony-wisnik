@@ -18,6 +18,10 @@
         <source>If this is a recurring problem, please [1]contact us[/1].</source>
         <target>Jeśli to się powtarza, [1]napisz do nas[/1].</target>
       </trans-unit>
+      <trans-unit id="a4b05152a33a0c0b30e535471132c8d3">
+        <source>No search results for "%search_term%"</source>
+        <target>Nic nie znaleźliśmy dla „%search_term%”</target>
+      </trans-unit>
       <trans-unit id="99f0c07c3b8b3bc78f5f9733019ec3d5">
         <source>Order totals</source>
         <target>Podsumowanie</target>
@@ -89,6 +93,10 @@
       <trans-unit id="27c58e5a84e08e2f404d31c258946c90">
         <source>View product %product_name%, part of the pack.</source>
         <target>Zobacz produkt z zestawu: %product_name%.</target>
+      </trans-unit>
+      <trans-unit id="d7acc81f62ec462e0e35c78c1573b6b3">
+        <source>We couldn't find any matching products.</source>
+        <target>Takiego towaru nie mamy.</target>
       </trans-unit>
       <trans-unit id="f286999e8dee46f02dbd9f8f523220f5">
         <source>quick view</source>

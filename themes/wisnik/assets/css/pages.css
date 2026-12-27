@@ -151,6 +151,16 @@
   margin: 0;
 }
 
+/* The column of ps_contactinfo, which this shop has nothing to put into. */
+.page-contact .wrapper__left-column {
+  display: none;
+}
+
+.page-contact .center-column {
+  width: 100%;
+  max-width: 760px;
+}
+
 .page-authentication .page-content,
 .page-registration .page-content,
 .page-password .page-content {

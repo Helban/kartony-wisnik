@@ -44,7 +44,13 @@
 }
 
 body {
+  background: #fff;
   font-family: Rubik, sans-serif;
+}
+
+/* A page shorter than the window ends in the colour of the footer. */
+html {
+  background: var(--print-deep);
 }
 
 h1,
