@@ -30,8 +30,9 @@ export class Stage {
     this.waitForVisitor();
   }
 
-  show(carton, item) {
-    this.shown = { carton, item };
+  /** @param {{carton: string, item: string}} prints sizes to print on the carton and on the item */
+  show(carton, item, prints) {
+    this.shown = { carton, item, prints };
     if (this.isFlat) this.showPhoto(carton);
     else this.draw();
   }
@@ -77,10 +78,10 @@ export class Stage {
   /** @param {'moveTo'|'jumpTo'} manner a new carton moves into place, the very first one is there at once */
   draw(manner = 'moveTo') {
     if (!this.scene || !this.shown) return;
-    const { carton: { inside, size }, item } = this.shown;
+    const { carton: { inside }, item, prints } = this.shown;
     const [il, iw, ih] = standingIn(item, inside);
     const [l, w, h] = inside;
-    this.scene.label(size.replace(' cm', ''), `${item.join(' × ').replaceAll('.', ',')} cm`);
+    this.scene.label(prints.carton, prints.item);
     this.scene[manner]({ ...this.state, l, w, h, il, iw, ih });
   }
 

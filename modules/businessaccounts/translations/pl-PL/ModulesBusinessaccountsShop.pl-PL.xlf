@@ -2,40 +2,44 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="modules/businessaccounts" source-language="en-US" target-language="pl-PL" datatype="plaintext">
     <body>
-      <trans-unit id="9942c29d2cfcf4c17e37b245f291d71e">
-        <source>A lower price of a piece and one more step for the largest quantities.</source>
-        <target>Niższą cenę za sztukę i jeden próg więcej przy największych ilościach.</target>
-      </trans-unit>
-      <trans-unit id="643df8e0db52cf63ff855f1d40f4f289">
-        <source>A symbol and a number of pieces in each row</source>
-        <target>Symbol i liczba sztuk w każdym wierszu</target>
-      </trans-unit>
-      <trans-unit id="bd3f741ca87ebc3df8a47d91089d9e9a">
-        <source>A whole order pasted from a spreadsheet or sent as a CSV file.</source>
+      <trans-unit id="417ff5558756ddcaca8831368dc45bcc">
+        <source>A whole order pasted from a spreadsheet or uploaded as a CSV file.</source>
         <target>Zamówienie wklejone z arkusza albo z pliku CSV.</target>
+      </trans-unit>
+      <trans-unit id="9639e32cab248434a17ab32237cb3b71">
+        <source>Apply</source>
+        <target>Wyślij zgłoszenie</target>
+      </trans-unit>
+      <trans-unit id="7be7ee0c920f592c4cbd2c9fa7592b0d">
+        <source>Apply with your VAT number. Once we approve the account, you see prices ex. VAT and can paste a whole order from a spreadsheet, with one product code and quantity per row.</source>
+        <target>Podaj NIP i załóż konto. Po zatwierdzeniu widzisz ceny netto, a całe zamówienie wkleisz z arkusza: symbol i liczba sztuk w wierszu.</target>
       </trans-unit>
       <trans-unit id="e6dd2751096233ededb80a3c876ee7db">
         <source>At least 8 characters.</source>
         <target>Co najmniej 8 znaków.</target>
       </trans-unit>
+      <trans-unit id="7dc0bc73cbbf2ba602d540983b16e736">
+        <source>Buying for a business?</source>
+        <target>Zamawiasz na firmę?</target>
+      </trans-unit>
       <trans-unit id="d013ecc37608b65b0df69596ffef1709">
         <source>Check the list</source>
         <target>Sprawdź listę</target>
       </trans-unit>
-      <trans-unit id="dab090dbb20e51199c128e3f792e89fd">
-        <source>Company account</source>
-        <target>Konto firmowe</target>
+      <trans-unit id="ca0dbad92a874b2f69b549293387925e">
+        <source>Code</source>
+        <target>Symbol</target>
       </trans-unit>
-      <trans-unit id="93a0388efee26aa4133e1a99a105bf78">
-        <source>Copy two columns from Excel or Google Sheets, or separate them with a semicolon.</source>
+      <trans-unit id="c281f92b77ba329f692077d23636f5c9">
+        <source>Company name</source>
+        <target>Nazwa firmy</target>
+      </trans-unit>
+      <trans-unit id="765ff3b90b012b569809845dbd07ca75">
+        <source>Copy two columns from Excel or Google Sheets, or put a semicolon between them.</source>
         <target>Skopiuj dwie kolumny z Excela albo Arkuszy Google lub rozdziel je średnikiem.</target>
       </trans-unit>
-      <trans-unit id="716362076f2ba3f85bf00cdba56e185e">
-        <source>Enter a name made of letters.</source>
-        <target>Wpisz same litery.</target>
-      </trans-unit>
-      <trans-unit id="e5cc2fe4e4f8db77249270a13be450b0">
-        <source>Enter the name of the company.</source>
+      <trans-unit id="dac41d50c9cbe6da4d9a7de021fa05ff">
+        <source>Enter your company name.</source>
         <target>Podaj nazwę firmy.</target>
       </trans-unit>
       <trans-unit id="4b6b1f9529e2f54f3ded24f9e41d425e">
@@ -46,65 +50,57 @@
         <source>Fill in this field.</source>
         <target>Wypełnij to pole.</target>
       </trans-unit>
-      <trans-unit id="57ddf2b0f917d61296d981233eb27b6d">
-        <source>Give your tax number and open an account. Once it is approved you see net prices and paste a whole order from a spreadsheet: a symbol and a number of pieces in each row.</source>
-        <target>Podaj NIP i załóż konto. Po zatwierdzeniu widzisz ceny netto, a całe zamówienie wkleisz z arkusza: symbol i liczba sztuk w wierszu.</target>
-      </trans-unit>
       <trans-unit id="4f68a56d1c6a7bdba1050f2795e364cb">
         <source>Go shopping</source>
         <target>Przejdź do zakupów</target>
       </trans-unit>
-      <trans-unit id="17c666babaae9ed705ad57c5b29a7c95">
-        <source>Name of the company</source>
-        <target>Nazwa firmy</target>
+      <trans-unit id="ce9301da95caee4e295e94c2217daaf3">
+        <source>Lower prices, and one more price break for the largest orders.</source>
+        <target>Niższą cenę za sztukę i jeden próg więcej przy największych ilościach.</target>
       </trans-unit>
-      <trans-unit id="9554ce40e7959ce198210376c97150b3">
-        <source>Net price</source>
-        <target>Cena netto</target>
+      <trans-unit id="692b3ba2f8a1c1b86b9fd65e852b67d7">
+        <source>Nine digits, with or without GB.</source>
+        <target>Dziewięć cyfr, z literami GB albo bez.</target>
       </trans-unit>
-      <trans-unit id="080ca0a82ea2cc5adeb07dc3f350f4f8">
-        <source>Net prices in the whole shop and the gross total in the cart.</source>
-        <target>Ceny netto w całym sklepie, a w koszyku także kwotę brutto.</target>
+      <trans-unit id="0e2aaf8a5d2f76b45ab989490a71b44b">
+        <source>One product code and quantity per row</source>
+        <target>Symbol i liczba sztuk w każdym wierszu</target>
       </trans-unit>
-      <trans-unit id="0fe7480b6fcfefde837118f9986043b9">
-        <source>Net value</source>
-        <target>Wartość netto</target>
-      </trans-unit>
-      <trans-unit id="7d504050a9119b8bd0f98b4b4ff79e83">
-        <source>Only %quantity% more pcs. to order.</source>
+      <trans-unit id="773c1f18f9b389b4afc6c495cbf46d8a">
+        <source>Only %quantity% left to order.</source>
         <target>Możesz domówić jeszcze %quantity% szt.</target>
       </trans-unit>
-      <trans-unit id="1fb1096386ea6af34927f9ef57f2edf2">
-        <source>Open a company account</source>
+      <trans-unit id="c7f252f51d6b8000cd014abda116cdf7">
+        <source>Open a trade account</source>
         <target>Załóż konto firmowe</target>
       </trans-unit>
       <trans-unit id="28ccd2f9653f70fafd5319d9fa70fa22">
         <source>Order from a list</source>
         <target>Zamówienie z listy</target>
       </trans-unit>
-      <trans-unit id="d8737d34fa02caa14361de2731459f9d">
-        <source>Ordering for a company?</source>
-        <target>Zamawiasz na firmę?</target>
+      <trans-unit id="45929feb0d69102c080904b1f1d5973f">
+        <source>Order total ex. VAT</source>
+        <target>Razem netto</target>
       </trans-unit>
-      <trans-unit id="3f50bd7fdcdc7eccaa829f913fd2f9eb">
-        <source>Ordering from a list is for approved company accounts.</source>
+      <trans-unit id="ced5972a948ed4eae8b834ad1407cc8e">
+        <source>Ordering from a list is for approved trade accounts.</source>
         <target>Zamówienie z listy jest dla zatwierdzonych kont firmowych.</target>
       </trans-unit>
-      <trans-unit id="2785cd3dc5fd7af0107524e40e3e73c1">
-        <source>Pieces</source>
-        <target>Sztuk</target>
+      <trans-unit id="030c957c4d3f1b9c218a2c6a07054e7c">
+        <source>Price ex. VAT</source>
+        <target>Cena netto</target>
+      </trans-unit>
+      <trans-unit id="918898d0588764fe326e0b081fd74c8a">
+        <source>Prices ex. VAT across the shop, with the VAT added up in the basket.</source>
+        <target>Ceny netto w całym sklepie, a w koszyku także kwotę brutto.</target>
       </trans-unit>
       <trans-unit id="deb10517653c255364175796ace3553f">
         <source>Product</source>
         <target>Produkt</target>
       </trans-unit>
-      <trans-unit id="d5652858459867173d306322eafc03d6">
-        <source>Send the application</source>
-        <target>Wyślij zgłoszenie</target>
-      </trans-unit>
-      <trans-unit id="02c86eb2792f3262c21d030a87e19793">
-        <source>Symbol</source>
-        <target>Symbol</target>
+      <trans-unit id="694e8d1f2ee056f98ee488bdc4982d73">
+        <source>Quantity</source>
+        <target>Sztuk</target>
       </trans-unit>
       <trans-unit id="d574ea07cd6070540b5d38f0f7fb1be7">
         <source>Tax number (NIP)</source>
@@ -114,29 +110,25 @@
         <source>Ten digits, with or without dashes.</source>
         <target>Dziesięć cyfr, z kreskami albo bez.</target>
       </trans-unit>
-      <trans-unit id="67915c880bca43e6dc79ad73d6bfd17e">
-        <source>The cart did not take these, the rest is in it:</source>
-        <target>Tych pozycji koszyk nie przyjął, reszta już w nim jest:</target>
-      </trans-unit>
-      <trans-unit id="278b6e4b1720782491d4cfc03c107850">
-        <source>The form was open for too long. Send it once more.</source>
-        <target>Formularz był otwarty za długo. Wyślij go jeszcze raz.</target>
-      </trans-unit>
       <trans-unit id="5ebf968a9668049da2d389abfa8c34b2">
         <source>The list is too long. We read the first %number% rows.</source>
         <target>Lista jest za długa. Wczytaliśmy pierwsze %number% wierszy.</target>
       </trans-unit>
-      <trans-unit id="87cb3382c3baaf66f96ab6f2c9eeac7c">
-        <source>There is an account with this address. Sign in first, then ask for a company account.</source>
+      <trans-unit id="72035966829abf8a1b40fa3d4a3d7d5a">
+        <source>There is already an account with this email. Sign in, then apply for a trade account.</source>
         <target>Konto z tym adresem już istnieje. Najpierw się zaloguj, potem poproś o konto firmowe.</target>
       </trans-unit>
-      <trans-unit id="ddd21c52289468e78591700f6ab7924e">
-        <source>This file did not come through. Send a CSV file of up to 200 KB.</source>
-        <target>Plik nie doszedł. Wyślij CSV do 200 KB.</target>
+      <trans-unit id="214dbd1df5dbe9e8861c30afc26858db">
+        <source>This VAT number is not right. Check the digits, there are nine of them.</source>
+        <target>Ten numer VAT jest błędny. Sprawdź cyfry, ma ich być dziewięć.</target>
       </trans-unit>
-      <trans-unit id="876ae8af8aee9ccfda5121b93d7f803f">
-        <source>This is not an e-mail address.</source>
+      <trans-unit id="3ddc006ac0397a07ece338503e183b35">
+        <source>This does not look like an email address.</source>
         <target>To nie jest adres e-mail.</target>
+      </trans-unit>
+      <trans-unit id="f1a8c3bee1625afa5295622b59959888">
+        <source>This form was open for too long. Please send it again.</source>
+        <target>Formularz był otwarty za długo. Wyślij go jeszcze raz.</target>
       </trans-unit>
       <trans-unit id="aa8ec53e907d25a9bb3eff766f11130e">
         <source>This number is not right. Check the digits, a NIP has ten of them.</source>
@@ -146,41 +138,61 @@
         <source>This password is too easy to guess. Use at least 8 characters, for example three unrelated words.</source>
         <target>To hasło łatwo zgadnąć. Użyj co najmniej 8 znaków, na przykład trzech niepowiązanych słów.</target>
       </trans-unit>
-      <trans-unit id="4bad1dbaaf0cd9f92f0ca8e212c480aa">
-        <source>Together, net</source>
-        <target>Razem netto</target>
+      <trans-unit id="59a613879dfd0bd85d477bd339e90744">
+        <source>Total ex. VAT</source>
+        <target>Wartość netto</target>
       </trans-unit>
-      <trans-unit id="f78675db34c0ee0daf6cc6fdb9d68d9b">
-        <source>We check that the number is correct, but we do not ask any office about it. Somebody from the shop approves the account.</source>
+      <trans-unit id="cbb19910bb0b5c3c2f0b4f657e6e6f10">
+        <source>Trade account</source>
+        <target>Konto firmowe</target>
+      </trans-unit>
+      <trans-unit id="51a539d0ba96e4c651e906d31fe7d8c6">
+        <source>Use only letters in a name.</source>
+        <target>Wpisz same litery.</target>
+      </trans-unit>
+      <trans-unit id="7cb32e708d6b961d476baced73d362bb">
+        <source>VAT number</source>
+        <target>Numer VAT</target>
+      </trans-unit>
+      <trans-unit id="29dd23efa053e76d82da13d076ff5193">
+        <source>We check that the digits of the number add up, but we do not look it up with the tax office. Someone from the shop approves each account.</source>
         <target>Sprawdzamy, czy NIP jest poprawny, ale nie pytamy o niego urzędu. Konto zatwierdza ktoś ze sklepu.</target>
       </trans-unit>
-      <trans-unit id="988c3f5fa457dc3da044ccebf00a0686">
-        <source>We could not approve the previous application. Correct the details and send it again.</source>
+      <trans-unit id="a522f3a5fd6b9dfa404e10c1ebf25ed9">
+        <source>We could not add these, the rest is in your basket:</source>
+        <target>Tych pozycji koszyk nie przyjął, reszta już w nim jest:</target>
+      </trans-unit>
+      <trans-unit id="4873653ee1b4e612ee9c9ba94d35e4d1">
+        <source>We could not approve your last application. Check the details and send it again.</source>
         <target>Nie mogliśmy zatwierdzić poprzedniego zgłoszenia. Popraw dane i wyślij je jeszcze raz.</target>
       </trans-unit>
       <trans-unit id="06d89bf3a17e5b3e010fbe6a6aa6d042">
         <source>We could not read these rows:</source>
         <target>Tych wierszy nie udało się odczytać:</target>
       </trans-unit>
-      <trans-unit id="9d4baa2246c4d83b6dce81b40657f8da">
-        <source>We have no product with this symbol.</source>
+      <trans-unit id="0491f40b4966a406077e91aa119c5d73">
+        <source>We could not read this file. Send a CSV file of up to 200 KB.</source>
+        <target>Plik nie doszedł. Wyślij CSV do 200 KB.</target>
+      </trans-unit>
+      <trans-unit id="56ca6f496191e33ae7f64e755a5e50f6">
+        <source>We have no product with this code.</source>
         <target>Nie mamy produktu o tym symbolu.</target>
       </trans-unit>
-      <trans-unit id="fdfa1f6809dddd35431b6f70fab1af48">
-        <source>We have your application. Until it is approved you can shop at retail prices.</source>
+      <trans-unit id="5767d6b0e96c0586ccd707971df4794a">
+        <source>We have your application. Until we approve it, you can shop at retail prices.</source>
         <target>Mamy Twoje zgłoszenie. Do czasu zatwierdzenia możesz kupować w cenach detalicznych.</target>
       </trans-unit>
-      <trans-unit id="a936738ee80d4cd5cd77b6e9af7fe724">
-        <source>What a company gets</source>
+      <trans-unit id="b8293deab9a2e3ab63b8897eb8df655d">
+        <source>What you get with a trade account</source>
         <target>Co daje konto firmowe</target>
       </trans-unit>
-      <trans-unit id="bd7c6f5dc11f545e84618260927e0df6">
-        <source>You see net prices. Paste a whole order from a spreadsheet: a symbol and a number of pieces in each row.</source>
-        <target>Widzisz ceny netto. Całe zamówienie wkleisz z arkusza: symbol i liczba sztuk w wierszu.</target>
-      </trans-unit>
-      <trans-unit id="2695da5bfd65b777b663490f22df5623">
-        <source>Your account is approved. You see net prices in the whole shop.</source>
+      <trans-unit id="9548647a6d98623ec583607c3e19b540">
+        <source>Your account is approved. All prices in the shop are now ex. VAT.</source>
         <target>Konto jest zatwierdzone. W całym sklepie widzisz ceny netto.</target>
+      </trans-unit>
+      <trans-unit id="be0063243e778793f382061d438ee7c0">
+        <source>Your prices are ex. VAT. You can paste a whole order from a spreadsheet, with one product code and quantity per row.</source>
+        <target>Widzisz ceny netto. Całe zamówienie wkleisz z arkusza: symbol i liczba sztuk w wierszu.</target>
       </trans-unit>
       <trans-unit id="af64911b5bbf0d73f3097a5ef4f9bccd">
         <source>or a CSV file</source>

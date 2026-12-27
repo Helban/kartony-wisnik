@@ -2,77 +2,81 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="modules/cartonfinder" source-language="en-US" target-language="pl-PL" datatype="plaintext">
     <body>
+      <trans-unit id="dff5783abb73c145f2e1c44f3008010f">
+        <source>%price% each from %quantity%.</source>
+        <target>Od %quantity% sztuk %price%</target>
+      </trans-unit>
       <trans-unit id="124167a467b92751d94a02ceef56069c">
         <source>%price% each.</source>
         <target>%price% za sztukę.</target>
       </trans-unit>
-      <trans-unit id="1299f85f5230ca8d3b6b0b93e19afb26">
-        <source>%size% fits, %slack% cm to spare.</source>
-        <target>Pasuje %size%, zostaje %slack% cm luzu.</target>
+      <trans-unit id="ad549d6a8e75abef7d40b5043b49758c">
+        <source>%quantity%+</source>
+        <target>od %quantity%</target>
+      </trans-unit>
+      <trans-unit id="cc517d21b2eaf9d02e446f202387da34">
+        <source>%size% fits, with %slack% to spare.</source>
+        <target>Pasuje %size%, zostaje %slack% luzu.</target>
+      </trans-unit>
+      <trans-unit id="faa611475695569051dfb7b7b18fde65">
+        <source>%size% outside</source>
+        <target>z zewnątrz %size%</target>
       </trans-unit>
       <trans-unit id="c09fe4b26cc095376532ec8e9006f007">
         <source>%size% outside. Parcel locker: %locker%.</source>
         <target>Z zewnątrz %size%. Skrytka paczkomatu: %locker%.</target>
       </trans-unit>
-      <trans-unit id="7b20a2b66aa96aa0bb7898a310ce74b8">
-        <source>%size% outside. Too big for a parcel locker, a courier will take it.</source>
+      <trans-unit id="7eec6d7c319c6ec30ecded1ec8fce05a">
+        <source>%size% outside. Too big for a parcel locker, so it goes by courier.</source>
         <target>Z zewnątrz %size%. Nie wejdzie do paczkomatu, wyślesz go kurierem.</target>
       </trans-unit>
       <trans-unit id="1d0e26e12b3f5f92ce32eec3e1bfdae1">
         <source>%size%, up to %height% cm high</source>
         <target>%size%, do %height% cm wysokości</target>
       </trans-unit>
-      <trans-unit id="7c360c6f23795a8fdd61e32b734ccd2c">
-        <source>1 pc.</source>
+      <trans-unit id="c4ca4238a0b923820dcc509a6f75849b">
+        <source>1</source>
         <target>1 szt.</target>
       </trans-unit>
-      <trans-unit id="190dfca9cd2da8f7f6d87fade6fab11f">
-        <source>A carton with your item inside</source>
+      <trans-unit id="b4415330f1bbe4e24400294228b434e8">
+        <source>A box with your item inside</source>
         <target>Karton z Twoją rzeczą w środku</target>
-      </trans-unit>
-      <trans-unit id="e58aab0de4a0f33cd252a6526970607f">
-        <source>A locker takes the size outside, with the board and the flaps. Each is 38 × 64 cm, only the height differs: A 8 cm, B 19 cm, C 41 cm.</source>
-        <target>Do skrytki liczy się wymiar z zewnątrz, razem z tekturą i klapami. Każda ma 38 × 64 cm, różni je wysokość: A 8 cm, B 19 cm, C 41 cm.</target>
       </trans-unit>
       <trans-unit id="4a2785cc31f36e5caaa0b668a0d4116b">
         <source>Add %quantity%</source>
         <target>Dodaj %quantity%</target>
       </trans-unit>
-      <trans-unit id="b3a30085416fcf40f2528807e4405236">
-        <source>Add %quantity% pcs. of %size% to the cart</source>
+      <trans-unit id="bfc87947a703bdba7a62f813f4caec33">
+        <source>Add %quantity% boxes of %size% to the basket</source>
         <target>Dodaj do koszyka %quantity% szt., %size%</target>
       </trans-unit>
-      <trans-unit id="ed36a1ef76a59ee3f15180e0441188ad">
-        <source>Any</source>
+      <trans-unit id="b1c94ca2fbc3e78fc30069c8d0f01680">
+        <source>All</source>
         <target>Wszystkie</target>
       </trans-unit>
-      <trans-unit id="40db440a1992cb0d4ac8ba3548756014">
-        <source>Ask for a larger one</source>
+      <trans-unit id="e6aa7967c6ee3707c3dcbc3361963274">
+        <source>All our boxes at a glance</source>
+        <target>Wszystkie kartony klapowe</target>
+      </trans-unit>
+      <trans-unit id="68a7dc3dcf62da369dcd24306da59fda">
+        <source>Ask us for a bigger one</source>
         <target>Zapytaj o większy</target>
       </trans-unit>
-      <trans-unit id="dbda66b1f64620b42a7d56781b79c7c7">
-        <source>Cartons that fit</source>
+      <trans-unit id="7d4ecbf0f6b93c4a1fdd67b639141dd4">
+        <source>Boxes that fit</source>
         <target>Pasujące kartony</target>
-      </trans-unit>
-      <trans-unit id="6466969d810535ac62e785815ebbef59">
-        <source>Choosing a carton by size needs JavaScript. All of them are in the table below.</source>
-        <target>Dobieranie kartonu wymaga JavaScriptu. Wszystkie kartony są w tabeli niżej.</target>
       </trans-unit>
       <trans-unit id="8a5daa5206f5ad1240aa4ebd63285984">
         <source>Close and tape</source>
         <target>Zamknij i oklej</target>
       </trans-unit>
-      <trans-unit id="b5499a90156268ac22d4fd03f9f28b21">
-        <source>Every carton at a glance</source>
-        <target>Wszystkie kartony klapowe</target>
+      <trans-unit id="6573915c97ee3827ceeace2847690394">
+        <source>Enter each side as a number, for example 27 or 27.5.</source>
+        <target>Wpisz każdy bok w centymetrach, na przykład 27 albo 27,5.</target>
       </trans-unit>
-      <trans-unit id="f80c4bbac5de67e2da26f341b99950fd">
-        <source>Fits the locker:</source>
+      <trans-unit id="b81395e250b444186a47ccccc19e13cf">
+        <source>Fits a locker:</source>
         <target>Do skrytki paczkomatu:</target>
-      </trans-unit>
-      <trans-unit id="2d98a959e9f0f31ea591b2df682f29d9">
-        <source>From %quantity% pcs. %price%</source>
-        <target>Od %quantity% sztuk %price%</target>
       </trans-unit>
       <trans-unit id="eec6c4bdbd339edf8cbea68becb85244">
         <source>Height</source>
@@ -94,13 +98,21 @@
         <source>Inside</source>
         <target>W środku</target>
       </trans-unit>
-      <trans-unit id="35abe91609f648cc720f8f9b2062bb50">
-        <source>It does not get any lower.</source>
-        <target>To najniższa cena.</target>
+      <trans-unit id="37400672fa919f87133fb9b2c8109799">
+        <source>Inside size</source>
+        <target>Wymiar w środku</target>
       </trans-unit>
       <trans-unit id="ba2a9c6c8c77e03f83ef8bf543612275">
         <source>Length</source>
         <target>Długość</target>
+      </trans-unit>
+      <trans-unit id="94104336c1ad9afc3a9519c5a48e2cd5">
+        <source>Lockers go by the outside size, board and closed flaps included.</source>
+        <target>Skrytkę liczymy z wymiaru z zewnątrz, razem z tekturą i zamkniętymi klapami.</target>
+      </trans-unit>
+      <trans-unit id="de8d0f056af1086f21a904cfe1fab7ad">
+        <source>Lockers go by the outside size, board and flaps included. Every compartment is 38 × 64 cm and only the height changes: Small 8 cm, Medium 19 cm, Large 41 cm.</source>
+        <target>Do skrytki liczy się wymiar z zewnątrz, razem z tekturą i klapami. Każda ma 38 × 64 cm, różni je wysokość: A 8 cm, B 19 cm, C 41 cm.</target>
       </trans-unit>
       <trans-unit id="80d6702753eb09ed44bb3549be2f59a8">
         <source>Measure it.</source>
@@ -118,22 +130,6 @@
         <source>Outside</source>
         <target>Z zewnątrz</target>
       </trans-unit>
-      <trans-unit id="463f59d064adceab45f608f45ad5536f">
-        <source>Paper for the empty space (%litres% l a parcel), %number% bag</source>
-        <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worek</target>
-      </trans-unit>
-      <trans-unit id="0b4f850dfbc2a82bf0c6b4e053d3c30f">
-        <source>Paper for the empty space (%litres% l a parcel), %number% bags</source>
-        <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worka</target>
-      </trans-unit>
-      <trans-unit id="affedc6be654e8bbd9556a88bd6c70a3">
-        <source>Paper for the empty space (%litres% l a parcel), %number% bags (few)</source>
-        <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worki</target>
-      </trans-unit>
-      <trans-unit id="299921513672596b4e042413ce0653ed">
-        <source>Paper for the empty space (%litres% l a parcel), %number% bags (many)</source>
-        <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worków</target>
-      </trans-unit>
       <trans-unit id="5fd64725a27ba3acc37e3e6d23e54cd1">
         <source>Paper tape, %number% roll of %metres% m</source>
         <target>Taśma papierowa, %number% rolka po %metres% m</target>
@@ -150,17 +146,29 @@
         <source>Paper tape, %number% rolls of %metres% m (many)</source>
         <target>Taśma papierowa, %number% rolek po %metres% m</target>
       </trans-unit>
-      <trans-unit id="3b52e1925fb255a258804aa35fd04a68">
-        <source>Prices are net.</source>
+      <trans-unit id="b91c64b8f4fb883d427cd40497298557">
+        <source>Prices are ex. VAT.</source>
         <target>Ceny są netto.</target>
       </trans-unit>
-      <trans-unit id="a7c65e6f8f2df6a89a20c035fddde287">
-        <source>Show cartons that fit a parcel locker</source>
+      <trans-unit id="4dc4f6af4b019b913ecd258d34e78338">
+        <source>Show boxes that fit a parcel locker</source>
         <target>Pokaż kartony, które mieszczą się w skrytce paczkomatu</target>
       </trans-unit>
-      <trans-unit id="02954a8bb8b11fe0cc0c67e793593397">
-        <source>Size inside</source>
-        <target>Wymiar w środku</target>
+      <trans-unit id="85ec958412bdc19d7d6cc3cfa84bf3a2">
+        <source>Shredded paper for the gaps (%litres% l a box), %number% bag</source>
+        <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worek</target>
+      </trans-unit>
+      <trans-unit id="9c673e0b77efc2f411bf498c93f7423e">
+        <source>Shredded paper for the gaps (%litres% l a box), %number% bags</source>
+        <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worka</target>
+      </trans-unit>
+      <trans-unit id="6d7376527e27109093caf6e4858566f3">
+        <source>Shredded paper for the gaps (%litres% l a box), %number% bags (few)</source>
+        <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worki</target>
+      </trans-unit>
+      <trans-unit id="d608ddde04648c44dbadf64541f91238">
+        <source>Shredded paper for the gaps (%litres% l a box), %number% bags (many)</source>
+        <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worków</target>
       </trans-unit>
       <trans-unit id="269330508a57190a59de913c5a16126c">
         <source>Smallest locker</source>
@@ -170,44 +178,48 @@
         <source>Smallest parcel locker</source>
         <target>Najmniejsza skrytka paczkomatu</target>
       </trans-unit>
-      <trans-unit id="b617afb9c1b0721bbf334cd3d74405d9">
-        <source>The cart did not answer. Check your connection and try again.</source>
+      <trans-unit id="18759f33a5743592ed69898fa70a9eee">
+        <source>That is the lowest price.</source>
+        <target>To najniższa cena.</target>
+      </trans-unit>
+      <trans-unit id="00ec174ea1a25acaeaa0b2037e0681eb">
+        <source>The basket did not answer. Check your connection and try again.</source>
         <target>Koszyk nie odpowiedział. Sprawdź połączenie i spróbuj jeszcze raz.</target>
       </trans-unit>
-      <trans-unit id="a014f3e35310daf16775ecd8009c9dd8">
-        <source>The locker is chosen by the size outside, with the board and the closed flaps.</source>
-        <target>Skrytkę liczymy z wymiaru z zewnątrz, razem z tekturą i zamkniętymi klapami.</target>
+      <trans-unit id="975988b8e94d6c6750b5a6ce858291f0">
+        <source>The box finder needs JavaScript. Every box is in the table below.</source>
+        <target>Dobieranie kartonu wymaga JavaScriptu. Wszystkie kartony są w tabeli niżej.</target>
       </trans-unit>
-      <trans-unit id="2b221dadcf0fd7653c051d1950432792">
-        <source>To go with so many parcels</source>
+      <trans-unit id="970accd375903a2a474e3402b0d39edc">
+        <source>To pack that many</source>
         <target>Do kompletu na tyle paczek</target>
       </trans-unit>
-      <trans-unit id="95d83e986c620800da3d39ffa4caeaa8">
-        <source>Together</source>
+      <trans-unit id="96b0141273eabab320119c467cdcaf17">
+        <source>Total</source>
         <target>Razem</target>
       </trans-unit>
-      <trans-unit id="4bad1dbaaf0cd9f92f0ca8e212c480aa">
-        <source>Together, net</source>
+      <trans-unit id="59a613879dfd0bd85d477bd339e90744">
+        <source>Total ex. VAT</source>
         <target>Razem netto</target>
       </trans-unit>
       <trans-unit id="6b12be2513bab07567150f54467bc568">
         <source>Turn</source>
         <target>Obróć</target>
       </trans-unit>
-      <trans-unit id="f0b5b54e22dee8f575b577ecb09b7dbf">
-        <source>Type every side in centimetres, for example 27 or 27.5.</source>
-        <target>Wpisz każdy bok w centymetrach, na przykład 27 albo 27,5.</target>
+      <trans-unit id="e5771a362d88a71a657bfcd21ca54b3f">
+        <source>Units</source>
+        <target>Jednostki</target>
       </trans-unit>
-      <trans-unit id="e933e43246f57de39553b20778bb6ff5">
-        <source>We add 1 cm to every side for the filling.</source>
-        <target>Do każdego wymiaru doliczamy 1 cm na wypełnienie.</target>
+      <trans-unit id="ee74d169e6fdbe49c9242f2beb96488e">
+        <source>We allow an extra %room% each way for padding.</source>
+        <target>Do każdego wymiaru doliczamy %room% na wypełnienie.</target>
       </trans-unit>
       <trans-unit id="79138c6070cccf85bdf02ad7deddacd8">
         <source>We find</source>
         <target>Karton</target>
       </trans-unit>
-      <trans-unit id="19c8338cf72577fc3c5690bbbb11d43c">
-        <source>We have no carton this big. The largest one is %size% inside.</source>
+      <trans-unit id="7f0e4b20c03aa0b9b123e55e24885b1c">
+        <source>We have no box this big. The largest is %size% inside.</source>
         <target>Tak dużego kartonu nie mamy. Największy ma w środku %size%.</target>
       </trans-unit>
       <trans-unit id="32954654ac8fe66a1d09be19001de2d4">
@@ -218,24 +230,16 @@
         <source>Your item</source>
         <target>Twoja rzecz</target>
       </trans-unit>
+      <trans-unit id="549857591ffc4a3191221204b0cbafce">
+        <source>boxes</source>
+        <target>szt.</target>
+      </trans-unit>
       <trans-unit id="de143a5423db89d0cce660d696613845">
         <source>does not fit, courier only</source>
         <target>nie wejdzie, tylko kurier</target>
       </trans-unit>
-      <trans-unit id="712fd45b420265c2a283bb956d98cef3">
-        <source>from %quantity%</source>
-        <target>od %quantity%</target>
-      </trans-unit>
-      <trans-unit id="da4aadb390519ea5808bb3cbd4b0f3e1">
-        <source>outside %size%</source>
-        <target>z zewnątrz %size%</target>
-      </trans-unit>
-      <trans-unit id="dc6c32f4320d95f02c77e4fc7b7ea6e5">
-        <source>pcs.</source>
-        <target>szt.</target>
-      </trans-unit>
-      <trans-unit id="a40743b4ea0917db91cd667505297468">
-        <source>the carton.</source>
+      <trans-unit id="a516f77b23f1b8afca183cfa6efacd6e">
+        <source>the box.</source>
         <target>dobierzemy.</target>
       </trans-unit>
     </body>

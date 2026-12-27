@@ -4,7 +4,7 @@
     class="price js-product-prices"
     data-currency="{$currency.iso_code}"
     data-locale="{$language.locale}"
-    data-total="{l s='%quantity% pcs. cost %total%' d='Shop.Theme.Wisnik'}"
+    data-total="{l s='%quantity% for %total%' d='Shop.Theme.Wisnik'}"
   >
     {hook h='displayProductPriceBlock' product=$product type='before_price'}
     <p class="price__line">
@@ -14,7 +14,7 @@
         <s><span class="visually-hidden">{l s='Regular price: ' d='Shop.Theme.Catalog'}</span>{$product.regular_price}</s>
       {/if}
       <span class="price__unit">
-        {if $configuration.display_prices_tax_incl}{l s='per piece, with VAT' d='Shop.Theme.Wisnik'}{else}{l s='per piece, without VAT' d='Shop.Theme.Wisnik'}{/if}
+        {if $configuration.display_prices_tax_incl}{l s='each, inc. VAT' d='Shop.Theme.Wisnik'}{else}{l s='each, ex. VAT' d='Shop.Theme.Wisnik'}{/if}
       </span>
     </p>
     <p class="price__total" aria-live="polite"></p>

@@ -24,7 +24,7 @@
       {* Escaped here, because a wording prints its values as they are. *}
       {$fact = "<span>`$feature.value|escape:'htmlall'`</span>"}
       {if $feature.id_feature == Configuration::get('CARTONFINDER_FEATURE_OUTSIDE')}
-        <p class="card-product__note">{l s='outside %size%' sprintf=['%size%' => $fact] d='Shop.Theme.Wisnik'}</p>
+        <p class="card-product__note">{l s='%size% outside' sprintf=['%size%' => $fact] d='Shop.Theme.Wisnik'}</p>
       {elseif $feature.id_feature == Configuration::get('CARTONFINDER_FEATURE_LOCKER')}
         {$courier_only = {l s='courier only' d='Modules.Cartonfinder.Admin'}}
         <p class="card-product__note">
@@ -45,7 +45,7 @@
         {/if}
         {if !empty($product.price_tiers)}
           {$cheapest = $product.price_tiers|end}
-          <span>{l s='from %quantity% pcs. %price%' sprintf=['%quantity%' => $cheapest.from, '%price%' => $cheapest.price] d='Shop.Theme.Wisnik'}</span>
+          <span>{l s='%price% each for %quantity%+' sprintf=['%quantity%' => $cheapest.from, '%price%' => $cheapest.price] d='Shop.Theme.Wisnik'}</span>
         {/if}
       </p>
       {if !empty($product.lowest_price)}

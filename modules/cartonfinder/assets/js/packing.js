@@ -1,6 +1,6 @@
 /** Sizes are [length, width, height] in centimetres. Nothing here touches the page. */
 
-const CLEARANCE_CM = 1;
+export const CLEARANCE_CM = 1;
 const TAPE_OVERLAP_CM = 7;
 const STRIPS_PER_CARTON = 2;
 const CM_PER_METRE = 100;
@@ -8,6 +8,8 @@ const CM3_PER_LITRE = 1000;
 
 const ascending = (sides) => [...sides].sort((a, b) => a - b);
 export const litres = ([length, width, height]) => (length * width * height) / CM3_PER_LITRE;
+
+export const CM_PER_UNIT = { cm: 1, in: 2.54 };
 
 /** "12,5" and "12.5" both mean twelve and a half. NaN for anything that is not a length. */
 export const parseSide = (text) => {

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use KartonyWisnik\BusinessAccounts\Registration;
+use KartonyWisnik\BusinessAccounts\TaxSystem;
 
 /** @property BusinessAccounts $module */
 class BusinessaccountsRegisterModuleFrontController extends ModuleFrontController
@@ -18,7 +19,7 @@ class BusinessaccountsRegisterModuleFrontController extends ModuleFrontControlle
             return;
         }
         if (!$this->isTokenValid()) {
-            $this->errors[] = $this->trans('The form was open for too long. Send it once more.', [], 'Modules.Businessaccounts.Shop');
+            $this->errors[] = $this->trans('This form was open for too long. Please send it again.', [], 'Modules.Businessaccounts.Shop');
 
             return;
         }
@@ -36,6 +37,7 @@ class BusinessaccountsRegisterModuleFrontController extends ModuleFrontControlle
         $this->context->smarty->assign([
             'entered' => $this->registration->entered,
             'form_errors' => $this->formErrors,
+            'tax_country' => TaxSystem::ofShop()->value,
         ]);
         $this->setTemplate('module:businessaccounts/views/templates/front/register.tpl');
     }
@@ -44,7 +46,7 @@ class BusinessaccountsRegisterModuleFrontController extends ModuleFrontControlle
     public function getTemplateVarPage(): array
     {
         $page = parent::getTemplateVarPage();
-        $page['meta']['title'] = $this->trans('Company account', [], 'Modules.Businessaccounts.Shop');
+        $page['meta']['title'] = $this->trans('Trade account', [], 'Modules.Businessaccounts.Shop');
 
         return $page;
     }
@@ -54,7 +56,7 @@ class BusinessaccountsRegisterModuleFrontController extends ModuleFrontControlle
     {
         $breadcrumb = parent::getBreadcrumbLinks();
         $breadcrumb['links'][] = [
-            'title' => $this->trans('Company account', [], 'Modules.Businessaccounts.Shop'),
+            'title' => $this->trans('Trade account', [], 'Modules.Businessaccounts.Shop'),
             'url' => $this->context->link->getModuleLink('businessaccounts', 'register'),
         ];
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use KartonyWisnik\BusinessAccounts\Applications;
 use KartonyWisnik\BusinessAccounts\ApplicationStatus;
-use KartonyWisnik\BusinessAccounts\Nip;
+use KartonyWisnik\BusinessAccounts\TaxSystem;
 
 /** The list of applications in the panel, with approval and refusal. */
 class AdminBusinessAccountsController extends ModuleAdminController
@@ -25,7 +25,7 @@ class AdminBusinessAccountsController extends ModuleAdminController
         $this->fields_list = [
             'date_add' => ['title' => $this->trans('Sent', [], 'Modules.Businessaccounts.Admin'), 'type' => 'datetime', 'filter_key' => 'a!date_add'],
             'company' => ['title' => $this->trans('Company', [], 'Modules.Businessaccounts.Admin'), 'filter_key' => 'a!company'],
-            'nip' => ['title' => $this->trans('Tax number', [], 'Modules.Businessaccounts.Admin'), 'callback' => 'formatNip'],
+            'tax_number' => ['title' => $this->trans('Tax number', [], 'Modules.Businessaccounts.Admin'), 'callback' => 'formatTaxNumber'],
             'person' => ['title' => $this->trans('Customer', [], 'Modules.Businessaccounts.Admin'), 'havingFilter' => true],
             'email' => ['title' => $this->trans('E-mail', [], 'Modules.Businessaccounts.Admin'), 'filter_key' => 'c!email'],
             'status' => [
@@ -77,9 +77,9 @@ class AdminBusinessAccountsController extends ModuleAdminController
         }
     }
 
-    public function formatNip(string $digits): string
+    public function formatTaxNumber(string $digits): string
     {
-        return Nip::fromText($digits)?->formatted() ?? $digits;
+        return TaxSystem::ofShop()->read($digits)?->formatted() ?? $digits;
     }
 
     public function nameStatus(string $status): string

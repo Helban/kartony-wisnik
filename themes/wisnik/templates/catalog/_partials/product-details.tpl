@@ -4,7 +4,7 @@
   <dl class="product-facts">
     {if !empty($product.reference_to_display)}
       <div>
-        <dt>{l s='Symbol' d='Shop.Theme.Wisnik'}</dt>
+        <dt>{l s='Product code' d='Shop.Theme.Wisnik'}</dt>
         <dd>{$product.reference_to_display}</dd>
       </div>
     {/if}

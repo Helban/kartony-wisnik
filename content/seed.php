@@ -1,8 +1,11 @@
 <?php
 
 /**
- * Fills a shop with the content of this directory: settings, categories, products, prices, filters and pages.
- * Run it from the root of PrestaShop. Run again, it brings everything back to what the files say.
+ * Fills a shop with the content of one edition: settings, categories, products, prices, filters and pages. "pl" is Kartony
+ * Wiśnik, "en" is Cherrybarrow Boxes. Run it from the root of PrestaShop. Run again, it brings everything back to what the
+ * files say.
+ *
+ *     php /repo/content/seed.php [pl|en]
  */
 
 declare(strict_types=1);
@@ -14,6 +17,7 @@ use KartonyWisnik\Content\AddressSeeder;
 use KartonyWisnik\Content\Catalogue;
 use KartonyWisnik\Content\CategorySeeder;
 use KartonyWisnik\Content\DeliverySeeder;
+use KartonyWisnik\Content\Edition;
 use KartonyWisnik\Content\FeatureBook;
 use KartonyWisnik\Content\FilterSeeder;
 use KartonyWisnik\Content\HomePageSeeder;
@@ -47,18 +51,21 @@ $context = Context::getContext();
 $context->employee = new Employee(1);
 Shop::setContext(Shop::CONTEXT_SHOP, (int) Configuration::get('PS_SHOP_DEFAULT'));
 
-$catalogue = new Catalogue(__DIR__ . '/data');
-$language = (new ShopSettings(__DIR__ . '/brand'))->apply();
+$edition = new Edition(__DIR__ . '/' . basename($argv[1] ?? 'pl'));
+$facts = $edition->facts;
+$catalogue = new Catalogue($edition->path('data'));
+$language = (new ShopSettings($edition))->apply();
 $context->language = $language;
+$vat = new Vat($facts['vat_percent']);
 
 $features = new FeatureBook($language);
-Configuration::updateValue(CartonFeatures::INSIDE, $features->featureId('Wymiar w środku'));
-Configuration::updateValue(CartonFeatures::OUTSIDE, $features->featureId('Wymiar z zewnątrz'));
-Configuration::updateValue(CartonFeatures::LOCKER, $features->featureId('Najmniejsza skrytka paczkomatu'));
-Configuration::updateValue('WISNIK_RANGE_FEATURE', $features->featureId('Najdłuższy bok'));
+Configuration::updateValue(CartonFeatures::INSIDE, $features->featureId($facts['features']['inside']));
+Configuration::updateValue(CartonFeatures::OUTSIDE, $features->featureId($facts['features']['outside']));
+Configuration::updateValue(CartonFeatures::LOCKER, $features->featureId($facts['features']['locker']));
+Configuration::updateValue('WISNIK_RANGE_FEATURE', $features->featureId($facts['features']['range']));
 $categories = (new CategorySeeder($language))->seed($catalogue->categories());
-$products = new ProductSeeder($language, Vat::rulesId(), $features, $categories, __DIR__ . '/photos');
-$prices = new PriceSeeder();
+$products = new ProductSeeder($language, $vat, $features, $categories, __DIR__ . '/photos');
+$prices = new PriceSeeder($vat);
 $seeded = [];
 foreach ($catalogue->products() as $row) {
     $product = $products->seed($row, $catalogue->familyDescription($row['family']));
@@ -69,14 +76,15 @@ foreach ($catalogue->products() as $row) {
 foreach ($seeded as [$product, $references]) {
     $products->recommend($product, $references);
 }
-ExtraProduct::Tape->save((int) Product::getIdByReference('TP-BR-50'), 66);
-ExtraProduct::Filler->save((int) Product::getIdByReference('WP-NA-100'), 100);
+foreach (['tape' => ExtraProduct::Tape, 'filler' => ExtraProduct::Filler] as $kind => $extra) {
+    $extra->save((int) Product::getIdByReference($facts['extras'][$kind]['reference']), $facts['extras'][$kind]['holds']);
+}
 (new FilterSeeder($features))->seed($catalogue->categories(), $categories);
-(new DeliverySeeder($language, Vat::rulesId()))->seed(__DIR__ . '/data/deliveries.json');
-(new AddressSeeder($language))->seed();
-$pages = (new PageSeeder($language))->seed(__DIR__ . '/pages');
-Configuration::updateValue(SettingsForm::HELP_ADDRESS, parse_url((new Link())->getCMSLink($pages['jak-zmierzyc']), PHP_URL_PATH));
-(new HomePageSeeder($language, __DIR__ . '/home'))->seed($categories, $pages);
+(new DeliverySeeder($language, $vat))->seed($edition->path('data/deliveries.json'));
+(new AddressSeeder($language))->seed($facts['module_pages']);
+$pages = (new PageSeeder($language, $facts['pages'], $facts['consent']))->seed($edition->path('pages'));
+Configuration::updateValue(SettingsForm::HELP_ADDRESS, parse_url((new Link())->getCMSLink($pages[$facts['pages']['measuring']]), PHP_URL_PATH));
+(new HomePageSeeder($language, $edition))->seed($categories, $pages);
 Search::indexation(true);
 Tools::clearAllCache();
 Media::clearCache();

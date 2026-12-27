@@ -14,7 +14,7 @@ final class DeliverySeeder
     /** PrestaShop ends a range just before its upper limit, and "to 30 kg" includes 30 kg. */
     private const A_GRAM = 0.001;
 
-    public function __construct(private readonly \Language $language, private readonly int $taxRulesId)
+    public function __construct(private readonly \Language $language, private readonly Vat $vat)
     {
     }
 
@@ -29,8 +29,11 @@ final class DeliverySeeder
             $carrier->name = $row['name'];
             $carrier->delay = [(int) $this->language->id => $row['delay']];
             $carrier->range_behavior = self::HIDE_WHEN_TOO_HEAVY;
+            if (isset($row['module'])) {
+                $carrier->max_weight = end($row['prices'])['to_kg'];
+            }
             $carrier->update();
-            $carrier->setTaxRulesGroup($this->taxRulesId, true);
+            $carrier->setTaxRulesGroup($this->vat->rulesId(), true);
             $this->setPrices($carrier, $row['prices']);
             $this->dropLogo((int) $carrier->id);
             $kept[] = (int) $carrier->id;
@@ -93,7 +96,7 @@ final class DeliverySeeder
                 'id_range_weight' => (int) $range->id,
                 'id_range_price' => 0,
                 'id_zone' => $zoneId,
-                'price' => PriceSeeder::net($price['gross']),
+                'price' => $this->vat->net($price['gross']),
             ]]);
             $fromKg = $price['to_kg'];
         }

@@ -1,0 +1,35 @@
+[
+  {
+    "name": "InPost locker",
+    "module": "lockerdelivery",
+    "delay": "1 to 2 working days",
+    "prices": [
+      {
+        "to_kg": 15,
+        "gross": 2.99
+      }
+    ]
+  },
+  {
+    "name": "Courier",
+    "delay": "next working day",
+    "prices": [
+      {
+        "to_kg": 30,
+        "gross": 5.95
+      },
+      {
+        "to_kg": 60,
+        "gross": 11.95
+      },
+      {
+        "to_kg": 150,
+        "gross": 24.95
+      },
+      {
+        "to_kg": 1000,
+        "gross": 69
+      }
+    ]
+  }
+]

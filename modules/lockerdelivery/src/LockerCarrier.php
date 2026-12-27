@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace KartonyWisnik\LockerDelivery;
 
 /**
- * The carrier of this module. Its limits are those of the largest compartment of an InPost locker (inpost.pl, read on
- * 27 December 2026), so PrestaShop hides it by itself when a product in the cart is larger or the cart is heavier.
+ * The carrier of this module. Its limits are those of the largest compartment of an InPost locker (inpost.pl and
+ * inpost.co.uk, read on 27 December 2026; the weight is the Polish one, British lockers take 15 kg), so PrestaShop hides it by itself when a product in the cart is larger or the cart is heavier.
  */
 final class LockerCarrier
 {

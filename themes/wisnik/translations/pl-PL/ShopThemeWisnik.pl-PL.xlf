@@ -2,16 +2,32 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="themes/wisnik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
     <body>
-      <trans-unit id="ab60fdf5ecdece60444cc53c3495447c">
-        <source>%quantity% pcs. cost %total%</source>
+      <trans-unit id="9d548edea10025d1fde07ecc35e6bdc6">
+        <source>%price% each for %quantity%+</source>
+        <target>od %quantity% szt. %price%</target>
+      </trans-unit>
+      <trans-unit id="e76dcc298f4dee3f90b000769e19bcae">
+        <source>%quantity% for %total%</source>
         <target>%quantity% szt. to %total%</target>
       </trans-unit>
-      <trans-unit id="bbfc9d9c2d33f5e32ef1ec885c84fdc9">
-        <source>%quantity% pcs. × %price% = %total%</source>
+      <trans-unit id="3f1097d236b2cd8a2aeea74e6a1f960d">
+        <source>%quantity% × %price% = %total%</source>
         <target>%quantity% szt. × %price% = %total%</target>
       </trans-unit>
-      <trans-unit id="785867ffacf8b20dab8c6ca7ae44fd46">
-        <source>Cart: %number% pcs., %total%</source>
+      <trans-unit id="ad549d6a8e75abef7d40b5043b49758c">
+        <source>%quantity%+</source>
+        <target>od %quantity%</target>
+      </trans-unit>
+      <trans-unit id="faa611475695569051dfb7b7b18fde65">
+        <source>%size% outside</source>
+        <target>z zewnątrz %size%</target>
+      </trans-unit>
+      <trans-unit id="74259ce94a815f98a165df03bb54c1be">
+        <source>Basket total: %total%</source>
+        <target>Cały koszyk: %total%</target>
+      </trans-unit>
+      <trans-unit id="17447331765fd537f97fd575a8452f46">
+        <source>Basket: %number% items, %total%</source>
         <target>Koszyk: %number% szt., %total%</target>
       </trans-unit>
       <trans-unit id="6ff063fbc860a79759a7369ac32cee22">
@@ -26,20 +42,20 @@
         <source>Filters</source>
         <target>Filtry</target>
       </trans-unit>
-      <trans-unit id="b8242339c5fb0cb449796b12f2755c16">
-        <source>Find a carton</source>
+      <trans-unit id="224ad057431c2b19f2d37fc00171740a">
+        <source>Find a box</source>
         <target>Dobierz karton</target>
       </trans-unit>
-      <trans-unit id="5e136fae06a2284367755df5ebb89a80">
-        <source>Go to the cart</source>
+      <trans-unit id="eef2c2428508b71bc0a046960f27a384">
+        <source>Go to basket</source>
         <target>Przejdź do koszyka</target>
       </trans-unit>
       <trans-unit id="eba3dd6d8ff1f557ec09b0485f8d9861">
         <source>Lowest price of the 30 days before the reduction: %price%</source>
         <target>Najniższa cena z 30 dni przed obniżką: %price%</target>
       </trans-unit>
-      <trans-unit id="3e5cdf47f60110ee4bb6aefa2e97f7a5">
-        <source>Measure your item and we will find the carton, or look into one of the departments.</source>
+      <trans-unit id="ca36a3f01e54742e67ca2cd092e0ca61">
+        <source>Measure your item and we will find a box for it, or try one of the departments.</source>
         <target>Zmierz swoją rzecz, a dobierzemy karton. Możesz też zajrzeć do jednego z działów.</target>
       </trans-unit>
       <trans-unit id="d95cf4ab2cbf1dfb63f066b50558b07d">
@@ -58,9 +74,13 @@
         <source>Parcel locker: %locker%</source>
         <target>Skrytka paczkomatu: %locker%</target>
       </trans-unit>
-      <trans-unit id="eedce55c86197090c0501f0680a8d636">
-        <source>Price of a piece</source>
+      <trans-unit id="131597a3b436097388ce34b73b8338eb">
+        <source>Price each</source>
         <target>Cena za sztukę</target>
+      </trans-unit>
+      <trans-unit id="ba18a23e463283cff65865724e1e9600">
+        <source>Product code</source>
+        <target>Symbol</target>
       </trans-unit>
       <trans-unit id="cd81dbbb37060eb2de588bf095972c76">
         <source>Products: %number%</source>
@@ -78,17 +98,9 @@
         <source>Shop made by [1]helban.dev[/1]</source>
         <target>Sklep zrobił [1]helban.dev[/1]</target>
       </trans-unit>
-      <trans-unit id="02c86eb2792f3262c21d030a87e19793">
-        <source>Symbol</source>
-        <target>Symbol</target>
-      </trans-unit>
-      <trans-unit id="db0103e033c7a50927d4f115a1959a2d">
-        <source>The more pieces, the lower the price</source>
+      <trans-unit id="da1f3e24360c56681f99897f1dfb7513">
+        <source>The more you buy, the less each one costs</source>
         <target>Im więcej sztuk, tym niższa cena</target>
-      </trans-unit>
-      <trans-unit id="0fcceb6aed7f9856e6f5a4c8d7c821ce">
-        <source>The whole cart: %total%</source>
-        <target>Cały koszyk: %total%</target>
       </trans-unit>
       <trans-unit id="012d4ec9c4470866171a0c180c059384">
         <source>Too large for a parcel locker</source>
@@ -98,25 +110,13 @@
         <source>We have your order</source>
         <target>Mamy Twoje zamówienie</target>
       </trans-unit>
-      <trans-unit id="712fd45b420265c2a283bb956d98cef3">
-        <source>from %quantity%</source>
-        <target>od %quantity%</target>
-      </trans-unit>
-      <trans-unit id="6de1dd0fd31a5cf0ee0f5302cc65873f">
-        <source>from %quantity% pcs. %price%</source>
-        <target>od %quantity% szt. %price%</target>
-      </trans-unit>
-      <trans-unit id="da4aadb390519ea5808bb3cbd4b0f3e1">
-        <source>outside %size%</source>
-        <target>z zewnątrz %size%</target>
-      </trans-unit>
-      <trans-unit id="cacb23798a2531d2b4e3877a1d29ea81">
-        <source>per piece, with VAT</source>
-        <target>za sztukę, brutto</target>
-      </trans-unit>
-      <trans-unit id="ce7032de783e7d5589befef86687e270">
-        <source>per piece, without VAT</source>
+      <trans-unit id="4f4e9d170a515c5304b3fb0be27ae2a8">
+        <source>each, ex. VAT</source>
         <target>za sztukę, netto</target>
+      </trans-unit>
+      <trans-unit id="2f933de5b6fe41489354c58b333f4387">
+        <source>each, inc. VAT</source>
+        <target>za sztukę, brutto</target>
       </trans-unit>
     </body>
   </file>

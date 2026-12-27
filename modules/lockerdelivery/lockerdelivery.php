@@ -171,6 +171,6 @@ class LockerDelivery extends CarrierModule
 
     private function points(): Points
     {
-        return new Points(__DIR__ . '/data/points.json');
+        return Points::ofShop();
     }
 }

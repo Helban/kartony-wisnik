@@ -10,7 +10,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /** Reads and checks the form of a company account. A visitor gets a customer account at the same time. */
 final class Registration
 {
-    private const FIELDS = ['company', 'nip', 'firstname', 'lastname', 'email'];
+    private const FIELDS = ['company', 'tax_number', 'firstname', 'lastname', 'email'];
 
     /** The length of these columns in PrestaShop. */
     private const LONGEST_TEXT = 255;
@@ -35,19 +35,23 @@ final class Registration
     /** @return array<string, string> errors by field, empty when the application was sent */
     public function submit(): array
     {
-        $nip = Nip::fromText($this->entered['nip']);
-        if (!$nip) {
-            $this->errors['nip'] = $this->translator->trans('This number is not right. Check the digits, a NIP has ten of them.', [], 'Modules.Businessaccounts.Shop');
+        $system = TaxSystem::ofShop();
+        $number = $system->read($this->entered['tax_number']);
+        if (!$number) {
+            $this->errors['tax_number'] = match ($system) {
+                TaxSystem::Poland => $this->translator->trans('This number is not right. Check the digits, a NIP has ten of them.', [], 'Modules.Businessaccounts.Shop'),
+                TaxSystem::Britain => $this->translator->trans('This VAT number is not right. Check the digits, there are nine of them.', [], 'Modules.Businessaccounts.Shop'),
+            };
         }
         if ($this->entered['company'] === '' || !\Validate::isGenericName($this->entered['company'])) {
-            $this->errors['company'] = $this->translator->trans('Enter the name of the company.', [], 'Modules.Businessaccounts.Shop');
+            $this->errors['company'] = $this->translator->trans('Enter your company name.', [], 'Modules.Businessaccounts.Shop');
         }
         $customer = $this->context->customer->isLogged() ? $this->context->customer : $this->newCustomer();
-        if (!$nip || $this->errors || !$customer) {
+        if (!$number || $this->errors || !$customer) {
             return $this->errors;
         }
 
-        (new Applications())->submit($customer, $nip, $this->entered['company']);
+        (new Applications())->submit($customer, $number, $this->entered['company']);
 
         return [];
     }
@@ -84,16 +88,16 @@ final class Registration
             if ($this->entered[$field] === '') {
                 $this->errors[$field] = $this->translator->trans('Fill in this field.', [], 'Modules.Businessaccounts.Shop');
             } elseif ($field !== 'email' && !\Validate::isCustomerName($this->entered[$field])) {
-                $this->errors[$field] = $this->translator->trans('Enter a name made of letters.', [], 'Modules.Businessaccounts.Shop');
+                $this->errors[$field] = $this->translator->trans('Use only letters in a name.', [], 'Modules.Businessaccounts.Shop');
             }
         }
         if (isset($this->errors['email'])) {
             return;
         }
         if (!\Validate::isEmail($this->entered['email'])) {
-            $this->errors['email'] = $this->translator->trans('This is not an e-mail address.', [], 'Modules.Businessaccounts.Shop');
+            $this->errors['email'] = $this->translator->trans('This does not look like an email address.', [], 'Modules.Businessaccounts.Shop');
         } elseif (\Customer::customerExists($this->entered['email'], false, true)) {
-            $this->errors['email'] = $this->translator->trans('There is an account with this address. Sign in first, then ask for a company account.', [], 'Modules.Businessaccounts.Shop');
+            $this->errors['email'] = $this->translator->trans('There is already an account with this email. Sign in, then apply for a trade account.', [], 'Modules.Businessaccounts.Shop');
         }
     }
 }

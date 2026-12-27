@@ -1,0 +1,5 @@
+{
+  "person": { "firstname": "Anna", "lastname": "Pokazowa", "address1": "ul. Zmyślona 12", "postcode": "00-001", "city": "Warszawa", "phone": "500100200" },
+  "mailbox": "anna.pokazowa",
+  "company": { "name": "Firma Pokazowa sp. z o.o.", "tax_number": "1234563218", "mailbox": "firma", "address_name": "Firma" }
+}

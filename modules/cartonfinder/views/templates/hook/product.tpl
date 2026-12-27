@@ -19,5 +19,5 @@
       </dd>
     </div>
   </dl>
-  <p>{l s='The locker is chosen by the size outside, with the board and the closed flaps.' d='Modules.Cartonfinder.Shop'}</p>
+  <p>{l s='Lockers go by the outside size, board and closed flaps included.' d='Modules.Cartonfinder.Shop'}</p>
 </section>

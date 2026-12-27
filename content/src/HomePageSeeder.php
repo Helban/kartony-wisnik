@@ -7,12 +7,7 @@ namespace KartonyWisnik\Content;
 /** What the owner edits in the panel of the core modules: the menu, the departments on the home page and the footer. */
 final class HomePageSeeder
 {
-    private const FOOTER = [
-        'Pomoc' => ['jak-zmierzyc', 'dostawa-i-platnosc', 'zwroty-i-reklamacje'],
-        'Sklep' => ['o-tym-sklepie', 'regulamin', 'polityka-prywatnosci'],
-    ];
-
-    public function __construct(private readonly \Language $language, private readonly string $directory)
+    public function __construct(private readonly \Language $language, private readonly Edition $edition)
     {
     }
 
@@ -23,7 +18,7 @@ final class HomePageSeeder
     public function seed(array $categories, array $pages): void
     {
         $menu = array_map(static fn (int $id): string => 'CAT' . $id, array_values($categories));
-        $menu[] = 'LNK' . $this->addMenuLink('Dla firm', (string) parse_url((new \Link())->getModuleLink('businessaccounts', 'register'), PHP_URL_PATH));
+        $menu[] = 'LNK' . $this->addMenuLink($this->edition->facts['menu_link'], (string) parse_url((new \Link())->getModuleLink('businessaccounts', 'register'), PHP_URL_PATH));
         \Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', implode(',', $menu));
         $this->placeDepartments($categories);
         $this->linkFooter($categories, $pages);
@@ -51,7 +46,7 @@ final class HomePageSeeder
     /** @param array<string, int> $categories */
     private function placeDepartments(array $categories): void
     {
-        foreach (glob($this->directory . '/*.webp') ?: [] as $photo) {
+        foreach (glob($this->edition->path('home') . '/*.webp') ?: [] as $photo) {
             copy($photo, _PS_IMG_DIR_ . 'cms/' . basename($photo));
         }
         $replacements = ['{img}' => __PS_BASE_URI__ . 'img/cms'];
@@ -62,7 +57,7 @@ final class HomePageSeeder
         require_once _PS_MODULE_DIR_ . 'ps_customtext/classes/CustomText.php';
         $shopId = (int) \Configuration::get('PS_SHOP_DEFAULT');
         $text = new \CustomText((int) \CustomText::getCustomTextIdByShop($shopId) ?: null);
-        $text->text = [(int) $this->language->id => strtr((string) file_get_contents($this->directory . '/departments.html'), $replacements)];
+        $text->text = [(int) $this->language->id => strtr((string) file_get_contents($this->edition->path('home/departments.html')), $replacements)];
         $text->save();
     }
 
@@ -76,16 +71,12 @@ final class HomePageSeeder
         foreach (['link_block', 'link_block_lang', 'link_block_shop'] as $table) {
             $db->delete($table);
         }
-        $this->addBlock('Kupuj', 0, ['category' => array_map(strval(...), array_values($categories))]);
-        $position = 1;
-        foreach (self::FOOTER as $title => $slugs) {
-            $links = ['cms' => array_map(static fn (string $slug): string => (string) $pages[$slug], $slugs)];
-            if ($title === 'Pomoc') {
-                $links['static'] = ['contact'];
-            }
-            $company = ['title' => 'Konto firmowe', 'url' => (new \Link())->getModuleLink('businessaccounts', 'register')];
-            $this->addBlock($title, $position++, $links, $title === 'Sklep' ? [$company] : []);
-        }
+        ['departments' => $departments, 'help' => $help, 'shop' => $shop] = $this->edition->facts['footer'];
+        $idsOf = static fn (array $slugs): array => array_map(static fn (string $slug): string => (string) $pages[$slug], $slugs);
+        $company = ['title' => $shop['company'], 'url' => (new \Link())->getModuleLink('businessaccounts', 'register')];
+        $this->addBlock($departments, 0, ['category' => array_map(strval(...), array_values($categories))]);
+        $this->addBlock($help['title'], 1, ['cms' => $idsOf($help['pages']), 'static' => ['contact']]);
+        $this->addBlock($shop['title'], 2, ['cms' => $idsOf($shop['pages'])], [$company]);
     }
 
     /**

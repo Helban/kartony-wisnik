@@ -19,6 +19,7 @@
             "KartonyWisnik\\LockerDelivery\\": "modules/lockerdelivery/src/",
             "KartonyWisnik\\PriceNotes\\": "modules/pricenotes/src/",
             "KartonyWisnik\\SandboxBlik\\": "modules/sandboxblik/src/",
+            "KartonyWisnik\\SandboxCard\\": "modules/sandboxcard/src/",
             "KartonyWisnik\\Tests\\": "tests/unit/",
             "KartonyWisnik\\Tests\\Integration\\": "tests/integration/"
         }

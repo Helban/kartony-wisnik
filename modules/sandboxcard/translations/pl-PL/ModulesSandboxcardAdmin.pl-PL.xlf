@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/sandboxcard" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="7362e9c6b63eaa1d9c44be50b464f60b">
+        <source>A test key is saved. Paste another one to replace it.</source>
+        <target>Klucz testowy jest zapisany. Wklej inny, żeby go zamienić.</target>
+      </trans-unit>
+      <trans-unit id="b22c70ffc6c4b41b715d5d03620e02f9">
+        <source>Card (test mode)</source>
+        <target>Karta (tryb testowy)</target>
+      </trans-unit>
+      <trans-unit id="6914db5f674c4cc8d73e807a1f3fbe2d">
+        <source>Card payments on the page of a Stripe sandbox. It refuses a live key, so it never takes money.</source>
+        <target>Płatność kartą na stronie piaskownicy Stripe. Odrzuca klucz produkcyjny, więc nigdy nie pobierze pieniędzy.</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target>Zapisz</target>
+      </trans-unit>
+      <trans-unit id="9f4b9b01d7ea533b0bc2473e03ddfcf6">
+        <source>Secret test key</source>
+        <target>Tajny klucz testowy</target>
+      </trans-unit>
+      <trans-unit id="841d399e0b81e35037dc4edcfc4eabb6">
+        <source>Stripe sandbox</source>
+        <target>Piaskownica Stripe</target>
+      </trans-unit>
+      <trans-unit id="35e43408f2fefccd635366675d23ce19">
+        <source>The card shows up in the checkout once you paste a test key.</source>
+        <target>Karta pojawi się w kasie, gdy wkleisz klucz testowy.</target>
+      </trans-unit>
+      <trans-unit id="b0ac3397b26949363be3574c84f60c4b">
+        <source>The key is saved.</source>
+        <target>Klucz zapisany.</target>
+      </trans-unit>
+      <trans-unit id="55875eb70711975b5bc1d56e5c29c158">
+        <source>This is not a Stripe test key. It starts with "sk_test_" or "rk_test_".</source>
+        <target>To nie jest klucz testowy Stripe. Taki klucz zaczyna się od „sk_test_” albo „rk_test_”.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

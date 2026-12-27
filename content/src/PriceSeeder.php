@@ -13,17 +13,14 @@ use KartonyWisnik\PriceNotes\PriceHistory;
  */
 final class PriceSeeder
 {
-    private const VAT = 1.23;
     private const USE_BASE_PRICE = -1;
     private const EVERY_GROUP = 0;
     private const COMPANY_DISCOUNT = 0.92;
     private const COMPANY_LAST_STEP = 0.94;
     private const LONG_AGO = 0.85;
 
-    /** Six decimals are what PrestaShop keeps: fewer would not give the gross price back. */
-    public static function net(float $gross): float
+    public function __construct(private readonly Vat $vat)
     {
-        return round($gross / self::VAT, 6);
     }
 
     /**
@@ -34,7 +31,7 @@ final class PriceSeeder
     {
         \SpecificPrice::deleteByProductId((int) $product->id);
         foreach (array_slice($row['prices'], 1) as $step => $gross) {
-            $this->add($product, ['price' => self::net($gross), 'from_quantity' => $category['tiers'][$step + 1]]);
+            $this->add($product, ['price' => $this->vat->net($gross), 'from_quantity' => $category['tiers'][$step + 1]]);
         }
         $shownPrices = isset($row['promotion']) ? array_replace($row['prices'], [$row['promotion']['price']]) : $row['prices'];
         $this->addCompanyPrices($product, $shownPrices, $category);
@@ -45,14 +42,14 @@ final class PriceSeeder
 
     /**
      * Companies pay less than others at every step, promotions included, and have one step more. Their prices are net, in
-     * whole groszes.
+     * whole hundredths.
      *
      * @param list<float> $grossPrices
      * @param CategoryRow $category
      */
     private function addCompanyPrices(\Product $product, array $grossPrices, array $category): void
     {
-        $prices = array_map(static fn (float $gross): float => round($gross / self::VAT * self::COMPANY_DISCOUNT, 2), $grossPrices);
+        $prices = array_map(fn (float $gross): float => round($this->vat->net($gross) * self::COMPANY_DISCOUNT, 2), $grossPrices);
         $prices[] = round(end($prices) * self::COMPANY_LAST_STEP, 2);
         $quantities = [...$category['tiers'], $category['company_tier']];
         foreach ($prices as $step => $net) {

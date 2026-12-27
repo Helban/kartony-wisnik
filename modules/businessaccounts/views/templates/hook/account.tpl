@@ -1,7 +1,7 @@
 {if $business.status === 'approved'}
   {assign var='account_link' value=['url' => $business.order_url, 'icon' => '&#xE8CC;', 'text' => {l s='Order from a list' d='Modules.Businessaccounts.Shop'}]}
 {else}
-  {assign var='account_link' value=['url' => $business.register_url, 'icon' => '&#xE853;', 'text' => {l s='Company account' d='Modules.Businessaccounts.Shop'}]}
+  {assign var='account_link' value=['url' => $business.register_url, 'icon' => '&#xE853;', 'text' => {l s='Trade account' d='Modules.Businessaccounts.Shop'}]}
 {/if}
 {* The two themes PrestaShop ships with build the tiles of this page from different markup. *}
 {if $is_hummingbird}

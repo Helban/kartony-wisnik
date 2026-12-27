@@ -5,7 +5,7 @@
     href="{$cart_url}"
     rel="nofollow"
     data-refresh-url="{$refresh_url}"
-    aria-label="{l s='Cart: %number% pcs., %total%' sprintf=['%number%' => $cart.products_count, '%total%' => $cart.subtotals.products.value] d='Shop.Theme.Wisnik'}"
+    aria-label="{l s='Basket: %number% items, %total%' sprintf=['%number%' => $cart.products_count, '%total%' => $cart.subtotals.products.value] d='Shop.Theme.Wisnik'}"
   >
     <i class="material-icons shop-cart__icon" aria-hidden="true">&#xE8CC;</i>
     <span class="shop-cart__label">{l s='Cart' d='Shop.Theme.Checkout'}</span>

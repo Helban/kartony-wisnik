@@ -1,11 +1,12 @@
 import { addToCart } from './cart.js';
 import {
-  cartonsFor, emptyLitres, fillerBags, lineTotal, nextStep, parseSide, priceAt, slack, tapeRolls,
+  cartonsFor, CLEARANCE_CM, CM_PER_UNIT, emptyLitres, fillerBags, lineTotal, nextStep, parseSide, priceAt, slack, tapeRolls,
 } from './packing.js';
 import { Stage } from './stage.js';
 
 const COUNTS = [1, 5, 10, 25, 50, 100, 200, 300, 500];
 const SHOWN_CARTONS = 4;
+const UNBROKEN = '\u00a0';
 
 class Finder {
   constructor(root) {
@@ -18,6 +19,7 @@ class Finder {
     this.sides = [...root.querySelectorAll('.js-finder-side')];
     this.slip = this.find('slip');
     this.count = Number(this.find('count').value);
+    this.unit = 'cm';
     this.stage = new Stage(this.find('stage'), setup.scene);
     this.listen();
     this.look();
@@ -31,7 +33,18 @@ class Finder {
     return Object.entries(values).reduce((said, [name, value]) => said.replaceAll(`%${name}%`, value), this.texts[text]);
   }
 
+  /** Centimetres go in, the unit the visitor has chosen comes out. */
+  inUnit(centimetres) {
+    return this.decimal.format(centimetres / CM_PER_UNIT[this.unit]);
+  }
+
+  size(sides, { space = ' ', hasUnit = true } = {}) {
+    const text = sides.map((side) => this.inUnit(side)).join(`${space}×${space}`);
+    return hasUnit ? `${text}${space}${this.unit}` : text;
+  }
+
   listen() {
+    this.root.querySelectorAll('.js-finder-unit').forEach((button) => button.addEventListener('click', () => this.setUnit(button.value)));
     this.sides.forEach((side) => {
       side.addEventListener('input', () => this.look());
       side.addEventListener('change', () => this.look({ isFinished: true }));
@@ -54,6 +67,18 @@ class Finder {
     });
   }
 
+  /** The item stays as it was measured: reading it back from rounded fields would change it a little each time. */
+  setUnit(unit) {
+    this.unit = unit;
+    this.root.querySelectorAll('.js-finder-unit').forEach((button) => button.setAttribute('aria-pressed', String(button.value === unit)));
+    this.root.querySelectorAll('.js-finder-unit-name').forEach((name) => { name.textContent = unit; });
+    this.find('room').textContent = `${this.inUnit(CLEARANCE_CM)} ${unit}`;
+    const isReadable = this.sides.every((side) => !Number.isNaN(parseSide(side.value)));
+    if (!isReadable || !this.item) return;
+    this.sides.forEach((side, index) => { side.value = this.inUnit(this.item[index]); });
+    this.fit();
+  }
+
   setCount(count) {
     this.count = count;
     const field = this.find('count');
@@ -64,7 +89,7 @@ class Finder {
 
   /** Reads the three sides. An emptied field says nothing yet: the next digit is on its way. */
   look({ isFinished = false } = {}) {
-    const item = this.sides.map((side) => parseSide(side.value));
+    const item = this.sides.map((side) => parseSide(side.value) * CM_PER_UNIT[this.unit]);
     const isWrong = ({ value }, index) => Number.isNaN(item[index]) && (isFinished || value !== '');
     this.sides.forEach((side, index) => {
       if (isWrong(side, index)) side.setAttribute('aria-invalid', 'true');
@@ -74,9 +99,13 @@ class Finder {
     if (item.some(Number.isNaN)) return;
 
     this.item = item;
-    this.fitting = cartonsFor(item, this.cartons);
+    this.fit();
+  }
+
+  fit() {
+    this.fitting = cartonsFor(this.item, this.cartons);
     if (this.fitting.length) this.choose(this.fitting[0]);
-    else this.sayNoCarton(this.say('nothing_fits', { size: this.cartons.at(-1).size.replaceAll(' ', '\u00a0') }), { canAsk: true });
+    else this.sayNoCarton(this.say('nothing_fits', { size: this.size(this.cartons.at(-1).inside, { space: UNBROKEN }) }), { canAsk: true });
   }
 
   /** The slip must not offer the carton found before. */
@@ -95,23 +124,21 @@ class Finder {
     this.slip.classList.remove('is-empty');
     this.find('ask').hidden = true;
     this.find('add').hidden = false;
-    const name = Object.assign(document.createElement('b'), { textContent: carton.size });
-    const [before, after] = this.say('fits', {
-      slack: slack(this.item, carton.inside).map((side) => this.decimal.format(side)).join('\u00a0×\u00a0'),
-    }).split('%size%');
+    const name = Object.assign(document.createElement('b'), { textContent: this.size(carton.inside) });
+    const [before, after] = this.say('fits', { slack: this.size(slack(this.item, carton.inside), { space: UNBROKEN }) }).split('%size%');
     this.find('fit').replaceChildren(before, name, after);
     this.find('others').replaceChildren(...this.fitting.slice(0, SHOWN_CARTONS).map((other) => {
       const button = Object.assign(document.createElement('button'), {
-        type: 'button', value: other.id, textContent: other.size.replace(' cm', ''),
+        type: 'button', value: other.id, textContent: this.size(other.inside, { hasUnit: false }),
       });
       button.setAttribute('aria-pressed', String(other === carton));
       return button;
     }));
     const link = this.find('name');
-    link.textContent = carton.size;
+    link.textContent = this.size(carton.inside);
     link.href = carton.url;
-    this.find('locker').textContent = this.say(carton.locker ? 'locker' : 'courier', { size: carton.outside, locker: carton.locker });
-    this.stage.show(carton, this.item);
+    this.find('locker').textContent = this.say(carton.locker ? 'locker' : 'courier', { size: this.size(carton.outside), locker: carton.locker });
+    this.stage.show(carton, this.item, { carton: this.size(carton.inside, { hasUnit: false }), item: this.size(this.item) });
     this.reckon();
   }
 

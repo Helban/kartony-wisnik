@@ -13,14 +13,14 @@
         {/if}
         <div>
           <p class="added-product__name">{$product.name}</p>
-          <p>{l s='%quantity% pcs. × %price% = %total%' sprintf=['%quantity%' => $product.cart_quantity, '%price%' => $product.price, '%total%' => $product.total] d='Shop.Theme.Wisnik'}</p>
-          <p>{l s='The whole cart: %total%' sprintf=['%total%' => $cart.subtotals.products.value] d='Shop.Theme.Wisnik'}</p>
+          <p>{l s='%quantity% × %price% = %total%' sprintf=['%quantity%' => $product.cart_quantity, '%price%' => $product.price, '%total%' => $product.total] d='Shop.Theme.Wisnik'}</p>
+          <p>{l s='Basket total: %total%' sprintf=['%total%' => $cart.subtotals.products.value] d='Shop.Theme.Wisnik'}</p>
         </div>
         {hook h='displayCartModalContent' product=$product}
       </div>
       <div class="modal-footer added-product__next">
         <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">{l s='Continue shopping' d='Shop.Theme.Actions'}</button>
-        <a href="{$cart_url}" class="btn btn-primary">{l s='Go to the cart' d='Shop.Theme.Wisnik'}</a>
+        <a href="{$cart_url}" class="btn btn-primary">{l s='Go to basket' d='Shop.Theme.Wisnik'}</a>
         {hook h='displayCartModalFooter' product=$product}
       </div>
     </div>

@@ -7,23 +7,15 @@ namespace KartonyWisnik\Content;
 /** Friendly addresses of module pages, the ones the panel keeps under "SEO and URLs". */
 final class AddressSeeder
 {
-    private const PAGES = [
-        'module-businessaccounts-register' => [
-            'konto-firmowe',
-            'Konto firmowe',
-            'Załóż konto z NIP-em, zobacz ceny netto i zamawiaj z arkusza.',
-        ],
-        'module-businessaccounts-order' => ['zamowienie-z-listy', 'Zamówienie z listy', 'Wklej symbole i liczby sztuk z arkusza albo dodaj plik CSV.'],
-    ];
-
     public function __construct(private readonly \Language $language)
     {
     }
 
-    public function seed(): void
+    /** @param array<string, array{address: string, title: string, description: string}> $pages by the name PrestaShop gives them */
+    public function seed(array $pages): void
     {
         $languageId = (int) $this->language->id;
-        foreach (self::PAGES as $name => [$address, $title, $description]) {
+        foreach ($pages as $name => ['address' => $address, 'title' => $title, 'description' => $description]) {
             $known = \Meta::getMetaByPage($name, $languageId);
             $page = new \Meta($known ? (int) $known['id_meta'] : null);
             $page->page = $name;

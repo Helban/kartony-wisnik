@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace KartonyWisnik\BusinessAccounts;
 
 /** A Polish tax number: ten digits, the last of them checks the others. */
-final class Nip
+final class Nip implements TaxNumber
 {
     private const WEIGHTS = [6, 5, 7, 2, 3, 4, 5, 6, 7];
 
-    private function __construct(public readonly string $digits)
+    private function __construct(private readonly string $digits)
     {
     }
 
@@ -27,6 +27,11 @@ final class Nip
 
         // A remainder of 10 has no digit to stand for it: such numbers are never given out.
         return $sum % 11 === (int) $digits[9] ? new self($digits) : null;
+    }
+
+    public function digits(): string
+    {
+        return $this->digits;
     }
 
     public function formatted(): string

@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "how-to-measure",
+    "title": "How to measure an item and choose a box",
+    "description": "Three sides, 1 cm of extra room, and why the inside and the outside of a box are not the same."
+  },
+  {
+    "slug": "delivery-and-payment",
+    "title": "Delivery and payment",
+    "description": "Parcel lockers, courier prices and the test card in this demo shop."
+  },
+  {
+    "slug": "returns",
+    "title": "Returns and faulty goods",
+    "description": "What returns would look like if this shop really sent parcels."
+  },
+  {
+    "slug": "terms",
+    "title": "Terms",
+    "description": "The rules for using the demo shop Cherrybarrow Boxes."
+  },
+  {
+    "slug": "privacy",
+    "title": "Privacy",
+    "description": "What this demo shop stores and when it deletes it."
+  },
+  {
+    "slug": "about-this-shop",
+    "title": "About this shop",
+    "description": "Cherrybarrow Boxes is a demo shop on PrestaShop 9. Who made it and what you can try."
+  }
+]

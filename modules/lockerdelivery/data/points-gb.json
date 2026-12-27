@@ -1,0 +1,16 @@
+[
+  {"code": "DEMO-BIR01", "city": "Birmingham", "street": "14 Foundry Street", "postcode": "B1 4CV", "hint": "next to the supermarket entrance"},
+  {"code": "DEMO-BRI01", "city": "Bristol", "street": "3 Harbour Lane", "postcode": "BS1 4CV", "hint": "behind the bus stop"},
+  {"code": "DEMO-BRI02", "city": "Bristol", "street": "58 Orchard Road", "postcode": "BS3 4CV", "hint": "at the petrol station"},
+  {"code": "DEMO-CAR01", "city": "Cardiff", "street": "21 Mill Row", "postcode": "CF10 4CV", "hint": "by the car park"},
+  {"code": "DEMO-EDI01", "city": "Edinburgh", "street": "7 Weaver Close", "postcode": "EH1 4CV", "hint": "outside the library"},
+  {"code": "DEMO-GLA01", "city": "Glasgow", "street": "112 Kiln Street", "postcode": "G1 4CV", "hint": "by the station steps"},
+  {"code": "DEMO-LEE01", "city": "Leeds", "street": "9 Canal Yard", "postcode": "LS1 4CV", "hint": "under the railway arch"},
+  {"code": "DEMO-LEE02", "city": "Leeds", "street": "40 Station Parade", "postcode": "LS6 4CV", "hint": "next to the launderette"},
+  {"code": "DEMO-LON01", "city": "London", "street": "5 Cooper Lane", "postcode": "E1 4CV", "hint": "beside the post office"},
+  {"code": "DEMO-LON02", "city": "London", "street": "76 Chapel Road", "postcode": "SE1 4CV", "hint": "at the garden centre gate"},
+  {"code": "DEMO-MAN01", "city": "Manchester", "street": "18 Spinner Street", "postcode": "M1 4CV", "hint": "by the tram stop"},
+  {"code": "DEMO-NEW01", "city": "Newcastle", "street": "33 Quay Side Road", "postcode": "NE1 4CV", "hint": "outside the leisure centre"},
+  {"code": "DEMO-NOR01", "city": "Norwich", "street": "2 Market Hill", "postcode": "NR1 4CV", "hint": "by the bakery"},
+  {"code": "DEMO-YOR01", "city": "York", "street": "11 Tanner Row", "postcode": "YO1 4CV", "hint": "opposite the pharmacy"}
+]

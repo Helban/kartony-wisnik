@@ -15,14 +15,14 @@ final class Applications
             'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . self::TABLE . '` (
                 `id_application` INT UNSIGNED NOT NULL AUTO_INCREMENT,
                 `id_customer` INT UNSIGNED NOT NULL,
-                `nip` CHAR(10) NOT NULL,
+                `tax_number` CHAR(10) NOT NULL,
                 `company` VARCHAR(255) NOT NULL,
                 `status` VARCHAR(10) NOT NULL,
                 `date_add` DATETIME NOT NULL,
                 `date_upd` DATETIME NOT NULL,
                 PRIMARY KEY (`id_application`),
                 UNIQUE KEY `customer` (`id_customer`),
-                KEY `nip` (`nip`)
+                KEY `tax_number` (`tax_number`)
             ) ENGINE=' . _MYSQL_ENGINE_ . ' DEFAULT CHARSET=utf8mb4'
         );
     }
@@ -33,7 +33,7 @@ final class Applications
     }
 
     /** A customer who was turned down may ask again, one already approved keeps the approval. */
-    public function submit(\Customer $customer, Nip $nip, string $company): void
+    public function submit(\Customer $customer, TaxNumber $number, string $company): void
     {
         if ($this->statusOf((int) $customer->id) === ApplicationStatus::Approved) {
             return;
@@ -42,7 +42,7 @@ final class Applications
         $this->forget((int) $customer->id);
         \Db::getInstance()->insert(self::TABLE, [
             'id_customer' => (int) $customer->id,
-            'nip' => pSQL($nip->digits),
+            'tax_number' => pSQL($number->digits()),
             'company' => pSQL($company),
             'status' => ApplicationStatus::Waiting->value,
             'date_add' => $now,
@@ -73,7 +73,7 @@ final class Applications
         );
     }
 
-    /** @return array{id_application: string, id_customer: string, nip: string, company: string, status: string}|null */
+    /** @return array{id_application: string, id_customer: string, tax_number: string, company: string, status: string}|null */
     public function ofCustomer(int $customerId): ?array
     {
         return $customerId ? $this->row('id_customer = ' . $customerId) : null;
@@ -91,10 +91,10 @@ final class Applications
         \Db::getInstance()->delete(self::TABLE, 'id_customer = ' . $customerId);
     }
 
-    /** @return array{id_application: string, id_customer: string, nip: string, company: string, status: string}|null */
+    /** @return array{id_application: string, id_customer: string, tax_number: string, company: string, status: string}|null */
     private function row(string $where): ?array
     {
-        $query = (new \DbQuery())->select('id_application, id_customer, nip, company, status')->from(self::TABLE)->where($where);
+        $query = (new \DbQuery())->select('id_application, id_customer, tax_number, company, status')->from(self::TABLE)->where($where);
 
         return \Db::getInstance()->getRow($query) ?: null;
     }

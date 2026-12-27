@@ -1,1 +1,1 @@
-<p class="demo-notice">{l s='A demo shop: nothing is sent and nothing is charged.' d='Modules.Demoguard.Shop'}</p>
+<p class="demo-notice">{l s='Demo shop: nothing is sent and no money is taken.' d='Modules.Demoguard.Shop'}</p>

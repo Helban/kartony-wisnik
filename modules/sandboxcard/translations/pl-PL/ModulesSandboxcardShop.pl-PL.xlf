@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/sandboxcard" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="1d565b9e5303987bb1b1938d5d458bca">
+        <source>Card</source>
+        <target>Karta</target>
+      </trans-unit>
+      <trans-unit id="5d69a92cd2a5a544229bedfab1294dc5">
+        <source>Order at %shop%</source>
+        <target>Zamówienie w sklepie %shop%</target>
+      </trans-unit>
+      <trans-unit id="484ce0526f27512f296622abdceea6c0">
+        <source>Paid with a test card. In a real shop we would start packing now.</source>
+        <target>Zapłacone kartą testową. W prawdziwym sklepie zaczęlibyśmy teraz pakować.</target>
+      </trans-unit>
+      <trans-unit id="1105b36917f0c4dd17dd706398d58c2a">
+        <source>The basket changed while you were paying, so we did not take the order. Pay again for what is in it now.</source>
+        <target>Koszyk zmienił się w trakcie płacenia, więc nie przyjęliśmy zamówienia. Zapłać jeszcze raz za to, co jest w nim teraz.</target>
+      </trans-unit>
+      <trans-unit id="e6021e535f99dc9ce130cddd79f4b524">
+        <source>The payment did not go through. You can try again.</source>
+        <target>Płatność się nie udała. Możesz spróbować jeszcze raz.</target>
+      </trans-unit>
+      <trans-unit id="e69b47627860422788115bf1ee5c4a79">
+        <source>The payment page did not open. Try again in a moment.</source>
+        <target>Strona płatności się nie otworzyła. Spróbuj za chwilę.</target>
+      </trans-unit>
+      <trans-unit id="632365651cd78149cf4bdfc7626ff156">
+        <source>This is a test payment. You pay on the next page, which belongs to Stripe. Type the test card 4242 4242 4242 4242, any later date and any three digits. No money will leave any account.</source>
+        <target>To płatność testowa. Zapłacisz na następnej stronie, która należy do Stripe. Wpisz kartę testową 4242 4242 4242 4242, dowolną późniejszą datę i dowolne trzy cyfry. Z żadnego konta nic nie zniknie.</target>
+      </trans-unit>
+      <trans-unit id="e3f1cc1fc8796b5c27d1eb18fce214a2">
+        <source>We could not check the payment. Try again in a moment.</source>
+        <target>Nie udało się sprawdzić płatności. Spróbuj za chwilę.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

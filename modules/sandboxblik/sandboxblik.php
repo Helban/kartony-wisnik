@@ -128,7 +128,7 @@ class SandboxBlik extends PaymentModule
                 PaymentState::Waiting->value => $this->trans('Your code is accepted. We are waiting for the bank, it takes about 20 seconds.', [], 'Modules.Sandboxblik.Shop'),
                 self::LATE => $this->trans('The bank has not answered yet. We ask it every quarter of an hour, so come back to this page later.', [], 'Modules.Sandboxblik.Shop'),
                 PaymentState::Paid->value => $this->trans('Paid. In a real shop we would start packing now.', [], 'Modules.Sandboxblik.Shop'),
-                PaymentState::Failed->value => $this->trans('The bank refused the payment. Put the products into the cart again and use another code.', [], 'Modules.Sandboxblik.Shop'),
+                PaymentState::Failed->value => $this->trans('The bank refused the payment. Put the products in the basket again and use another code.', [], 'Modules.Sandboxblik.Shop'),
             ],
         ]);
 

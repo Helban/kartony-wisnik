@@ -10,16 +10,18 @@ final class ProductSeeder
     private const STOCK = 5000;
 
     private readonly int $languageId;
+    private readonly int $taxRulesId;
 
     /** @param array<string, int> $categories category ids by key */
     public function __construct(
         \Language $language,
-        private readonly int $taxRulesId,
+        private readonly Vat $vat,
         private readonly FeatureBook $features,
         private readonly array $categories,
         private readonly string $photoDirectory,
     ) {
         $this->languageId = (int) $language->id;
+        $this->taxRulesId = $vat->rulesId();
     }
 
     /** @param ProductRow $row */
@@ -34,7 +36,7 @@ final class ProductSeeder
         $product->description = [$this->languageId => $description];
         $product->id_category_default = $categoryId;
         $product->id_tax_rules_group = $this->taxRulesId;
-        $product->price = PriceSeeder::net($row['prices'][0]);
+        $product->price = $this->vat->net($row['prices'][0]);
         $product->weight = $row['weight_kg'];
         // The parcel as it is sent, cartons folded flat. PrestaShop compares width with width and height with height,
         // without turning the parcel, so the sides go in from the shortest, like the limits of the carriers.

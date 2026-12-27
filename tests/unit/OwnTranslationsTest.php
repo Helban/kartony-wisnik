@@ -19,17 +19,17 @@ final class OwnTranslationsTest extends TestCase
 
         OwnTranslations::load($translator);
 
-        self::assertSame('A, mała', $translator->trans('A, small', [], self::DOMAIN));
+        self::assertSame('A, mała', $translator->trans('Small', [], self::DOMAIN));
     }
 
     public function testAWordingChangedInThePanelStays(): void
     {
         $translator = new Translator('pl-PL');
         $translator->addLoader('array', new ArrayLoader());
-        $translator->addResource('array', ['A, small' => 'A, najmniejsza'], 'pl-PL', self::DOMAIN);
+        $translator->addResource('array', ['Small' => 'A, najmniejsza'], 'pl-PL', self::DOMAIN);
 
         OwnTranslations::load($translator);
 
-        self::assertSame('A, najmniejsza', $translator->trans('A, small', [], self::DOMAIN));
+        self::assertSame('A, najmniejsza', $translator->trans('Small', [], self::DOMAIN));
     }
 }

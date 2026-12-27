@@ -36,7 +36,7 @@ class CartonFinder extends Module
     {
         $this->name = 'cartonfinder';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.0';
+        $this->version = '1.1.0';
         $this->author = 'helban.dev';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -60,8 +60,8 @@ class CartonFinder extends Module
         return parent::install()
             && $this->registerHook(self::HOOKS)
             && CartonFeatures::install([
-                'inside' => $this->trans('Size inside', [], 'Modules.Cartonfinder.Admin'),
-                'outside' => $this->trans('Size outside', [], 'Modules.Cartonfinder.Admin'),
+                'inside' => $this->trans('Inside size', [], 'Modules.Cartonfinder.Admin'),
+                'outside' => $this->trans('Outside size', [], 'Modules.Cartonfinder.Admin'),
                 'locker' => $this->trans('Smallest parcel locker', [], 'Modules.Cartonfinder.Admin'),
             ]);
     }
@@ -71,6 +71,7 @@ class CartonFinder extends Module
         return CartonFeatures::uninstall()
             && ExtraProduct::removeSettings()
             && Configuration::deleteByName(SettingsForm::HELP_ADDRESS)
+            && Configuration::deleteByName(SettingsForm::INCHES)
             && parent::uninstall();
     }
 
@@ -121,7 +122,8 @@ class CartonFinder extends Module
                 ['label' => $this->trans('Height', [], 'Modules.Cartonfinder.Shop'), 'value' => $height],
             ],
             'help_url' => (string) Configuration::get(SettingsForm::HELP_ADDRESS),
-            'picture_url' => $this->getPathUri() . 'views/img/',
+            'has_inches' => (bool) Configuration::get(SettingsForm::INCHES),
+            'picture_url' => $this->pictureUrl(),
             'version' => $this->version,
             'script' => $this->scriptUrl('finder.js'),
             'is_net' => (new PriceLadder($this->context))->isNet(),
@@ -179,9 +181,9 @@ class CartonFinder extends Module
     public function lockerLabel(?Locker $locker): string
     {
         return match ($locker) {
-            Locker::Small => $this->trans('A, small', [], 'Modules.Cartonfinder.Admin'),
-            Locker::Medium => $this->trans('B, medium', [], 'Modules.Cartonfinder.Admin'),
-            Locker::Large => $this->trans('C, large', [], 'Modules.Cartonfinder.Admin'),
+            Locker::Small => $this->trans('Small', [], 'Modules.Cartonfinder.Admin'),
+            Locker::Medium => $this->trans('Medium', [], 'Modules.Cartonfinder.Admin'),
+            Locker::Large => $this->trans('Large', [], 'Modules.Cartonfinder.Admin'),
             null => $this->trans('courier only', [], 'Modules.Cartonfinder.Admin'),
         };
     }
@@ -197,6 +199,12 @@ class CartonFinder extends Module
             'logo' => _PS_IMG_ . Configuration::get('PS_LOGO'),
             'item' => $this->trans('Your item', [], 'Modules.Cartonfinder.Shop'),
         ];
+    }
+
+    /** Pictures of the carton with the logo of this shop, made with bin/make-poster.js, go before those of the module. */
+    private function pictureUrl(): string
+    {
+        return is_file(_PS_IMG_DIR_ . 'cartonfinder/poster.webp') ? _PS_IMG_ . 'cartonfinder/' : $this->getPathUri() . 'views/img/';
     }
 
     private function isHomePage(): bool

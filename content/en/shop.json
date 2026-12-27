@@ -1,0 +1,85 @@
+{
+  "language": "en",
+  "locale": "en-GB",
+  "date_format": "d/m/Y",
+  "country": "GB",
+  "currency": "GBP",
+  "vat_percent": 20,
+  "modules": [
+    "businessaccounts",
+    "cartonfinder",
+    "demoguard",
+    "lockerdelivery",
+    "pricenotes",
+    "sandboxcard"
+  ],
+  "settings": {
+    "PS_SHOP_NAME": "Cherrybarrow Boxes",
+    "PS_SHOP_EMAIL": "shop@example.com",
+    "PRICENOTES_LOWEST_PRICE": 0,
+    "CARTONFINDER_INCHES": 1
+  },
+  "in_stock": "In stock",
+  "logo": "cherrybarrow-logo.png",
+  "icon": "cherrybarrow.ico",
+  "card": "cherrybarrow-share.png",
+  "home": {
+    "title": "Cherrybarrow Boxes: find the box that fits your item",
+    "description": "Type in the size of your item and the shop shows the box that fits and the parcel locker it needs. A demo shop on PrestaShop, nothing is ever sent."
+  },
+  "features": {
+    "inside": "Inside size",
+    "outside": "Outside size",
+    "locker": "Smallest parcel locker",
+    "range": "Longest side"
+  },
+  "extras": {
+    "tape": {
+      "reference": "PT-BR-50",
+      "holds": 66
+    },
+    "filler": {
+      "reference": "SP-100",
+      "holds": 100
+    }
+  },
+  "menu_link": "Trade",
+  "footer": {
+    "departments": "Shop",
+    "help": {
+      "title": "Help",
+      "pages": [
+        "how-to-measure",
+        "delivery-and-payment",
+        "returns"
+      ]
+    },
+    "shop": {
+      "title": "About",
+      "pages": [
+        "about-this-shop",
+        "terms",
+        "privacy"
+      ],
+      "company": "Trade account"
+    }
+  },
+  "module_pages": {
+    "module-businessaccounts-register": {
+      "address": "trade-account",
+      "title": "Trade account",
+      "description": "Apply with your VAT number, see prices ex. VAT and order from a spreadsheet."
+    },
+    "module-businessaccounts-order": {
+      "address": "order-from-a-list",
+      "title": "Order from a list",
+      "description": "Paste product codes and quantities from a spreadsheet, or upload a CSV file."
+    }
+  },
+  "pages": {
+    "measuring": "how-to-measure",
+    "terms": "terms",
+    "privacy": "privacy"
+  },
+  "consent": "I have read the <a href=\"%s\">privacy notice</a>. The details of my order are deleted after 24 hours."
+}

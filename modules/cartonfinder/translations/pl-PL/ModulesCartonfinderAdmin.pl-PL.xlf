@@ -2,21 +2,9 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="modules/cartonfinder" source-language="en-US" target-language="pl-PL" datatype="plaintext">
     <body>
-      <trans-unit id="a282edbd0299f07ef024c3e0893f6f6a">
-        <source>A, small</source>
-        <target>A, mała</target>
-      </trans-unit>
       <trans-unit id="f9e9150b998dffe73596683cecabc394">
         <source>Address of the page linked under the three sides. Leave empty for no link.</source>
         <target>Adres strony podlinkowanej pod trzema wymiarami. Puste pole: bez linku.</target>
-      </trans-unit>
-      <trans-unit id="b924ccd11a26cc2c3c77893631c5217d">
-        <source>B, medium</source>
-        <target>B, średnia</target>
-      </trans-unit>
-      <trans-unit id="7023b7f9f73ebd06a135fcb896bc771a">
-        <source>C, large</source>
-        <target>C, duża</target>
       </trans-unit>
       <trans-unit id="ca3138ba03f9e43bbe3f3a2754f473a3">
         <source>Carton finder</source>
@@ -34,13 +22,29 @@
         <source>For example "30 × 20 × 15 cm". Products with both sizes filled in are cartons.</source>
         <target>Na przykład „30 × 20 × 15 cm”. Produkt z wypełnionymi oboma wymiarami jest kartonem.</target>
       </trans-unit>
+      <trans-unit id="37400672fa919f87133fb9b2c8109799">
+        <source>Inside size</source>
+        <target>Wymiar w środku</target>
+      </trans-unit>
+      <trans-unit id="3a69b34ce86dacb205936a8094f6c743">
+        <source>Large</source>
+        <target>C, duża</target>
+      </trans-unit>
       <trans-unit id="03d82124043c64726d55cf97dc56efa9">
         <source>Litres in a bag</source>
         <target>Litrów w worku</target>
       </trans-unit>
+      <trans-unit id="87f8a6ab85c9ced3702b4ea641ad4bb5">
+        <source>Medium</source>
+        <target>B, średnia</target>
+      </trans-unit>
       <trans-unit id="c4b2733d58ce7b2ccb4b38db20844f93">
         <source>Metres on a roll</source>
         <target>Metrów na rolce</target>
+      </trans-unit>
+      <trans-unit id="3f601b855fba028094962299f6fef3dd">
+        <source>Outside size</source>
+        <target>Wymiar z zewnątrz</target>
       </trans-unit>
       <trans-unit id="ee369c48738a1127f17ee2bc50945ac1">
         <source>Page about measuring</source>
@@ -66,13 +70,9 @@
         <source>Settings saved.</source>
         <target>Ustawienia zapisane.</target>
       </trans-unit>
-      <trans-unit id="02954a8bb8b11fe0cc0c67e793593397">
-        <source>Size inside</source>
-        <target>Wymiar w środku</target>
-      </trans-unit>
-      <trans-unit id="4c120e529d01f95d291237e93806030f">
-        <source>Size outside</source>
-        <target>Wymiar z zewnątrz</target>
+      <trans-unit id="2660064e68655415da2628c2ae2f7592">
+        <source>Small</source>
+        <target>A, mała</target>
       </trans-unit>
       <trans-unit id="eece08519a65446a77416f22d49e5a40">
         <source>Smallest parcel locker</source>
@@ -97,6 +97,10 @@
       <trans-unit id="5a3f0c8e3135b569fc3e738255b829cc">
         <source>There is no product with the reference %reference%.</source>
         <target>Nie ma produktu o symbolu %reference%.</target>
+      </trans-unit>
+      <trans-unit id="7bfe3db752f2bea2538901869aab857f">
+        <source>Visitors may switch to inches</source>
+        <target>Klient może przełączyć na cale</target>
       </trans-unit>
       <trans-unit id="62d95ae648acdf1b55035f74d7edfc8a">
         <source>courier only</source>

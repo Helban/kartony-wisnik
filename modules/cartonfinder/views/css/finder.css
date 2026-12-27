@@ -113,6 +113,37 @@
   }
 }
 
+.carton-finder__sides:has(.carton-finder__units) {
+  grid-template-columns: repeat(3, 1fr) auto;
+}
+
+.carton-finder__units {
+  display: grid;
+  border-left: 1px solid var(--finder-line);
+}
+
+.carton-finder__units button {
+  min-width: 44px;
+  border: 0;
+  padding: 0 12px;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+}
+
+.carton-finder__units button:first-child {
+  border-top-right-radius: 5px;
+}
+
+.carton-finder__units button:last-child {
+  border-bottom-right-radius: 5px;
+}
+
+.carton-finder__units button[aria-pressed="true"] {
+  background: var(--finder-deep);
+  color: #fff;
+}
+
 .carton-finder__rule {
   margin: 12px 0 0;
 }

@@ -33,7 +33,7 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
             return;
         }
         if (!$this->isTokenValid()) {
-            $this->errors[] = $this->trans('The form was open for too long. Send it once more.', [], 'Modules.Businessaccounts.Shop');
+            $this->errors[] = $this->trans('This form was open for too long. Please send it again.', [], 'Modules.Businessaccounts.Shop');
 
             return;
         }
@@ -69,6 +69,7 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
             'rows' => array_map($this->presentRow(...), $rows),
             'good_rows' => count($good),
             'total' => $this->money(array_sum(array_map(static fn (array $row): float => round($row['product']['price'] * $row['quantity'], 2), $good))),
+            'order_placeholder' => implode('', $this->references('p.id_product', 1)) . '; 100',
             'order_example_url' => $this->context->link->getModuleLink('businessaccounts', 'order', ['example' => 1]),
         ]);
         $this->setTemplate('module:businessaccounts/views/templates/front/order.tpl');
@@ -113,8 +114,8 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
             'price' => $product ? $this->money($product['price']) : null,
             'total' => $product ? $this->money(round($product['price'] * $row['quantity'], 2)) : null,
             'problem' => match ($row['problem']) {
-                OrderProblem::Unknown => $this->trans('We have no product with this symbol.', [], 'Modules.Businessaccounts.Shop'),
-                OrderProblem::TooFew => $this->trans('Only %quantity% more pcs. to order.', ['%quantity%' => max(0, (int) ($product['in_stock'] ?? 0))], 'Modules.Businessaccounts.Shop'),
+                OrderProblem::Unknown => $this->trans('We have no product with this code.', [], 'Modules.Businessaccounts.Shop'),
+                OrderProblem::TooFew => $this->trans('Only %quantity% left to order.', ['%quantity%' => max(0, (int) ($product['in_stock'] ?? 0))], 'Modules.Businessaccounts.Shop'),
                 null => null,
             },
         ];
@@ -127,7 +128,7 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
             return null;
         }
         if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > self::LARGEST_FILE_BYTES || !is_uploaded_file($file['tmp_name'])) {
-            $this->errors[] = $this->trans('This file did not come through. Send a CSV file of up to 200 KB.', [], 'Modules.Businessaccounts.Shop');
+            $this->errors[] = $this->trans('We could not read this file. Send a CSV file of up to 200 KB.', [], 'Modules.Businessaccounts.Shop');
 
             return '';
         }
@@ -135,21 +136,27 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
         return (string) file_get_contents($file['tmp_name']);
     }
 
-    /** A few real symbols of this shop and one mistake, so that the customer sees both answers. */
+    /** A few real codes of this shop and one mistake, so that the customer sees both answers. */
     private function exampleList(): string
+    {
+        $rows = array_map(static fn (string $reference): string => $reference . '; ' . random_int(1, 20) * 10, $this->references('RAND()', self::EXAMPLE_ROWS));
+        $rows[] = 'XX-000000; 5';
+
+        return implode("\n", $rows);
+    }
+
+    /** @return list<string> */
+    private function references(string $order, int $limit): array
     {
         $query = (new DbQuery())
             ->select('p.reference')
             ->from('product', 'p')
             ->innerJoin('product_shop', 's', 's.id_product = p.id_product AND s.active = 1 AND s.id_shop = ' . (int) $this->context->shop->id)
             ->where("p.reference != ''")
-            ->orderBy('RAND()')
-            ->limit(self::EXAMPLE_ROWS);
-        $references = array_column(Db::getInstance()->executeS($query) ?: [], 'reference');
-        $rows = array_map(static fn (string $reference): string => $reference . '; ' . random_int(1, 20) * 10, $references);
-        $rows[] = 'XX-000000; 5';
+            ->orderBy($order)
+            ->limit($limit);
 
-        return implode("\n", $rows);
+        return array_column(Db::getInstance()->executeS($query) ?: [], 'reference');
     }
 
     private function money(float $amount): string

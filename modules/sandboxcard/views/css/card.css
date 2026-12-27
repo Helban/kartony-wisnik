@@ -1,0 +1,14 @@
+.card-paid {
+  border-radius: 6px;
+  padding: 22px 26px;
+  background: #e3f1e6;
+}
+
+.card-paid h3,
+.card-paid p {
+  margin: 0;
+}
+
+.card-paid p {
+  margin-top: 6px;
+}

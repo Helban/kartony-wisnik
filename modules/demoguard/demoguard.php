@@ -5,6 +5,7 @@ declare(strict_types=1);
 use KartonyWisnik\DemoGuard\DemoCompany;
 use KartonyWisnik\DemoGuard\GuardedAction;
 use KartonyWisnik\DemoGuard\Limits;
+use KartonyWisnik\DemoGuard\MadeUpVisitor;
 use KartonyWisnik\DemoGuard\Shelves;
 use KartonyWisnik\DemoGuard\Watchlist;
 
@@ -96,9 +97,12 @@ class DemoGuard extends Module
         $controller = $this->context->controller;
         $controller->registerStylesheet('demoguard', 'modules/demoguard/views/css/demo.css');
         if ($controller instanceof OrderController) {
+            $visitor = MadeUpVisitor::ofShop();
             Media::addJsDef(['demoguard' => [
-                'fill' => $this->trans('Fill in for me', [], 'Modules.Demoguard.Shop'),
-                'explanation' => $this->trans('The company is made up. We fill in made-up details, you tick the consents, choose a delivery and type a BLIK code.', [], 'Modules.Demoguard.Shop'),
+                'person' => $visitor['person'],
+                'mailbox' => $visitor['mailbox'],
+                'fill' => $this->trans('Fill it in for me', [], 'Modules.Demoguard.Shop'),
+                'explanation' => $this->trans('The company is made up. We fill in made-up details, you tick the consents, choose a delivery and make a test payment.', [], 'Modules.Demoguard.Shop'),
             ]]);
             $controller->registerJavascript('demoguard-fill', 'modules/demoguard/views/js/fill.js', ['position' => 'bottom', 'priority' => 300]);
         }
@@ -165,6 +169,6 @@ class DemoGuard extends Module
 
     public function refusal(): string
     {
-        return $this->trans('This is a demo shop and it has had enough for this hour. Come back in the next one.', [], 'Modules.Demoguard.Shop');
+        return $this->trans('This demo shop has reached its limit for this hour. Please try again in the next one.', [], 'Modules.Demoguard.Shop');
     }
 }

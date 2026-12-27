@@ -1,0 +1,5 @@
+{
+  "person": { "firstname": "Alice", "lastname": "Example", "address1": "12 Madeup Lane", "postcode": "LS1 4CV", "city": "Leeds", "phone": "07700 900123" },
+  "mailbox": "alice.example",
+  "company": { "name": "Example Trading Company", "tax_number": "123456782", "mailbox": "company", "address_name": "Company" }
+}

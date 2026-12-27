@@ -7,9 +7,9 @@ namespace KartonyWisnik\Content;
 final class PageSeeder
 {
     private const CATEGORY = 1;
-    private const TERMS = 'regulamin';
 
-    public function __construct(private readonly \Language $language)
+    /** @param array{measuring: string, terms: string, privacy: string} $roles slugs of the pages the shop links to */
+    public function __construct(private readonly \Language $language, private readonly array $roles, private readonly string $consent)
     {
     }
 
@@ -43,15 +43,15 @@ final class PageSeeder
             $ids[$row['slug']] = (int) $page->id;
         }
         $this->fillIn($directory, $ids);
-        $this->askForConsent($ids['polityka-prywatnosci']);
+        $this->askForConsent($ids[$this->roles['privacy']]);
         \Configuration::updateValue('PS_CONDITIONS', 1);
-        \Configuration::updateValue('PS_CONDITIONS_CMS_ID', $ids[self::TERMS]);
+        \Configuration::updateValue('PS_CONDITIONS_CMS_ID', $ids[$this->roles['terms']]);
 
         return $ids;
     }
 
     /**
-     * Addresses of pages carry their ids, so "{page:regulamin}" in a file can be replaced only when every page exists.
+     * Addresses of pages carry their ids, so "{page:terms}" in a file can be replaced only when every page exists.
      *
      * @param array<string, int> $ids
      */
@@ -75,10 +75,7 @@ final class PageSeeder
     /** The one-page checkout goes no further without a consent box, and ps_dataprivacy is the module that adds one. */
     private function askForConsent(int $privacyPageId): void
     {
-        $sentence = sprintf(
-            'Znam <a href="%s">politykę prywatności</a>. Dane z zamówienia znikną po 24 godzinach.',
-            parse_url((new \Link())->getCMSLink($privacyPageId), PHP_URL_PATH),
-        );
+        $sentence = sprintf($this->consent, parse_url((new \Link())->getCMSLink($privacyPageId), PHP_URL_PATH));
         \Configuration::updateValue('CUSTPRIV_MSG_AUTH', [(int) $this->language->id => $sentence], true);
     }
 }

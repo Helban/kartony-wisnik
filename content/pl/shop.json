@@ -1,0 +1,83 @@
+{
+  "language": "pl",
+  "country": "PL",
+  "currency": "PLN",
+  "vat_percent": 23,
+  "modules": [
+    "businessaccounts",
+    "cartonfinder",
+    "demoguard",
+    "lockerdelivery",
+    "pricenotes",
+    "sandboxblik"
+  ],
+  "settings": {
+    "PS_SHOP_NAME": "Kartony Wiśnik",
+    "PS_SHOP_EMAIL": "sklep@example.com",
+    "PRICENOTES_LOWEST_PRICE": 1,
+    "CARTONFINDER_INCHES": 0
+  },
+  "in_stock": "W magazynie",
+  "logo": "wisnik-logo.png",
+  "icon": "wisnik.ico",
+  "card": "wisnik-share.png",
+  "home": {
+    "title": "Kartony Wiśnik: dobierz karton do swojej rzeczy",
+    "description": "Wpisz wymiary swojej rzeczy, a sklep pokaże pasujący karton i skrytkę paczkomatu. Sklep pokazowy na PrestaShop, niczego nie wysyła."
+  },
+  "features": {
+    "inside": "Wymiar w środku",
+    "outside": "Wymiar z zewnątrz",
+    "locker": "Najmniejsza skrytka paczkomatu",
+    "range": "Najdłuższy bok"
+  },
+  "extras": {
+    "tape": {
+      "reference": "TP-BR-50",
+      "holds": 66
+    },
+    "filler": {
+      "reference": "WP-NA-100",
+      "holds": 100
+    }
+  },
+  "menu_link": "Dla firm",
+  "footer": {
+    "departments": "Kupuj",
+    "help": {
+      "title": "Pomoc",
+      "pages": [
+        "jak-zmierzyc",
+        "dostawa-i-platnosc",
+        "zwroty-i-reklamacje"
+      ]
+    },
+    "shop": {
+      "title": "Sklep",
+      "pages": [
+        "o-tym-sklepie",
+        "regulamin",
+        "polityka-prywatnosci"
+      ],
+      "company": "Konto firmowe"
+    }
+  },
+  "module_pages": {
+    "module-businessaccounts-register": {
+      "address": "konto-firmowe",
+      "title": "Konto firmowe",
+      "description": "Załóż konto z NIP-em, zobacz ceny netto i zamawiaj z arkusza."
+    },
+    "module-businessaccounts-order": {
+      "address": "zamowienie-z-listy",
+      "title": "Zamówienie z listy",
+      "description": "Wklej symbole i liczby sztuk z arkusza albo dodaj plik CSV."
+    }
+  },
+  "pages": {
+    "measuring": "jak-zmierzyc",
+    "terms": "regulamin",
+    "privacy": "polityka-prywatnosci"
+  },
+  "consent": "Znam <a href=\"%s\">politykę prywatności</a>. Dane z zamówienia znikną po 24 godzinach."
+}

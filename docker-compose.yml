@@ -1,4 +1,4 @@
-# Local shop only. The passwords are the image's public defaults and every port is bound to this machine.
+# Local shops only, bin/edition.sh gives the second one its own name and ports. The passwords are the image's public defaults and every port is bound to this machine.
 name: kartony-wisnik
 
 services:
@@ -18,7 +18,7 @@ services:
   mail:
     image: axllent/mailpit:v1.31.4
     ports:
-      - "127.0.0.1:8881:8025"
+      - "127.0.0.1:${MAIL_PORT:-8881}:8025"
 
   shop:
     image: prestashop/prestashop:9.2.2-8.4
@@ -26,7 +26,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:8880:80"
+      - "127.0.0.1:${SHOP_PORT:-8880}:80"
     environment:
       DB_SERVER: db
       DB_NAME: prestashop
@@ -42,6 +42,7 @@ services:
       - ./modules/demoguard:/var/www/html/modules/demoguard
       - ./modules/lockerdelivery:/var/www/html/modules/lockerdelivery
       - ./modules/sandboxblik:/var/www/html/modules/sandboxblik
+      - ./modules/sandboxcard:/var/www/html/modules/sandboxcard
       - ./modules/pricenotes:/var/www/html/modules/pricenotes
       - ./themes/wisnik:/var/www/html/themes/wisnik
       - .:/repo

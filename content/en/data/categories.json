@@ -1,0 +1,83 @@
+[
+  {
+    "key": "boxes",
+    "name": "Cardboard boxes",
+    "description": "<p>Thirteen sizes in corrugated board. The size in the name is the inside. Parcel lockers go by the outside, so every box shows both.</p>",
+    "tiers": [
+      1,
+      25,
+      100
+    ],
+    "company_tier": 300,
+    "filters": [
+      "Smallest parcel locker",
+      "Longest side",
+      "Board"
+    ],
+    "goes_with": [
+      "PT-BR-50",
+      "SP-100",
+      "BW-30-10",
+      "PR-FR-48"
+    ]
+  },
+  {
+    "key": "tape",
+    "name": "Tape",
+    "description": "<p>Acrylic, paper, printed and hazard tape. The price drops at 6 rolls and again at a full case of 36.</p>",
+    "tiers": [
+      1,
+      6,
+      36
+    ],
+    "company_tier": 144,
+    "filters": [
+      "Type of tape",
+      "Colour",
+      "Tape width",
+      "Roll length"
+    ],
+    "goes_with": [
+      "BX-302015",
+      "SP-100"
+    ]
+  },
+  {
+    "key": "void-fill",
+    "name": "Void fill",
+    "description": "<p>Shredded paper, bubble wrap, packing peanuts and air pillows. Shake the box: nothing inside should move.</p>",
+    "tiers": [
+      1,
+      3,
+      10
+    ],
+    "company_tier": 25,
+    "filters": [
+      "Type of filling"
+    ],
+    "goes_with": [
+      "PT-BR-50",
+      "BX-403020"
+    ]
+  },
+  {
+    "key": "mailers",
+    "name": "Mailers",
+    "description": "<p>Padded envelopes for things that need protection, and cardboard ones for things that have to arrive flat. They take paper from A6 to B3.</p>",
+    "tiers": [
+      1,
+      25,
+      100
+    ],
+    "company_tier": 500,
+    "filters": [
+      "Type of mailer",
+      "Fits paper size",
+      "Colour"
+    ],
+    "goes_with": [
+      "PR-FR-48",
+      "BW-30-10"
+    ]
+  }
+]

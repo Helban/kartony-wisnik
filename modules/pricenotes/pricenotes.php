@@ -18,6 +18,8 @@ require_once __DIR__ . '/vendor/autoload.php';
  */
 class PriceNotes extends Module
 {
+    /** The note is a rule of the European Union. A shop elsewhere turns it off. */
+    public const LOWEST_PRICE = 'PRICENOTES_LOWEST_PRICE';
     private const HOOKS = ['actionPresentProduct', 'actionPresentProductListing', 'actionObjectProductAddAfter'];
 
     public function __construct()
@@ -42,12 +44,12 @@ class PriceNotes extends Module
 
     public function install(): bool
     {
-        return parent::install() && PriceHistory::createTable() && $this->registerHook(self::HOOKS) && $this->recordPresentPrices();
+        return parent::install() && Configuration::updateValue(self::LOWEST_PRICE, 1) && PriceHistory::createTable() && $this->registerHook(self::HOOKS) && $this->recordPresentPrices();
     }
 
     public function uninstall(): bool
     {
-        return PriceHistory::dropTable() && parent::uninstall();
+        return Configuration::deleteByName(self::LOWEST_PRICE) && PriceHistory::dropTable() && parent::uninstall();
     }
 
     /** @param array{object: Product} $params */
@@ -104,7 +106,8 @@ class PriceNotes extends Module
             $history->recordIfChanged($productId, $price);
         }
         // The history is about the ordinary price. A customer with a price of their own gets no note about it.
-        $lowest = $product['has_discount'] && $history->isLatest($productId, $price) ? $history->lowestBeforeReduction($productId) : null;
+        $isNoted = $product['has_discount'] && Configuration::get(self::LOWEST_PRICE);
+        $lowest = $isNoted && $history->isLatest($productId, $price) ? $history->lowestBeforeReduction($productId) : null;
 
         return $lowest === null ? null : $this->money($lowest);
     }
