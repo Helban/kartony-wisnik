@@ -87,6 +87,8 @@ takes the pictures shown before the 3D code arrives.
   the longest. PrestaShop compares each with the same limit of a carrier and never turns the parcel, so the order matters.
   That is how a large carton stops offering a parcel locker.
 - Locker sizes come from inpost.pl, read on 27 December 2026. XS is left out: only the InPost app offers it.
+- A module named in `modules_to_hook` of `theme.yml` loses every other display hook when the theme is enabled. Name all of
+  them there, `tests/integration/HooksTest.php` checks it.
 - Install modules before enabling the theme: it places them in hooks and fails in the console when one is missing.
 - The one-page checkout (0.6.7) shows no delivery and no payment to a guest until a required consent next to the e-mail
   is ticked, and waits for ever when there is none. `ps_dataprivacy` adds it, so that module has to stay.

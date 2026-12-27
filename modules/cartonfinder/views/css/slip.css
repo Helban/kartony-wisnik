@@ -131,9 +131,16 @@
   gap: 14px;
 }
 
+.carton-finder__sum .btn {
+  width: 100%;
+  padding-inline: 8px;
+  white-space: normal;
+}
+
 .carton-finder__sum p:first-child {
   display: flex;
   flex-wrap: wrap;
+  gap: 0 12px;
   align-items: baseline;
   justify-content: space-between;
   margin: 0;

@@ -80,6 +80,9 @@ global_settings:
       displayContentWrapperBottom:
         - cartonfinder
         - businessaccounts
+      # A module named in this list loses every display hook that is not here.
+      displayCustomerAccount:
+        - businessaccounts
       displayLeftColumn:
         - ps_facetedsearch
       displayFooter:

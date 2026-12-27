@@ -16,6 +16,15 @@
   display: none;
 }
 
+/* The Classic theme aligns labels to the right and greys paragraphs out. */
+.carton-finder label {
+  text-align: left;
+}
+
+.carton-finder p:not(.carton-finder__trouble) {
+  color: inherit;
+}
+
 .carton-finder__top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);

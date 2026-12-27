@@ -244,7 +244,7 @@
   }
 
   .header.is-compact:not(:focus-within) {
-    clip-path: inset(0 0 60px);
+    clip-path: inset(0 0 62px);
     pointer-events: none;
   }
 

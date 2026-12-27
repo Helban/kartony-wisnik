@@ -99,6 +99,20 @@
   font-size: 1.625rem;
 }
 
+/* A picture of a wide table: on a phone it is moved sideways, a tap opens it whole. */
+@media (width < 700px) {
+  .page-content--cms p:has(> a > img) {
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+  }
+
+  .page-content--cms p > a > img {
+    width: 860px;
+    max-width: none;
+  }
+}
+
 .nothing-here {
   max-width: 72ch;
   padding-block: 8px 40px;

@@ -76,6 +76,21 @@ test.describe('a ready company', () => {
     await page.locator('[name="submitCheck"]').click();
   };
 
+  test('the pages of an account lead somewhere, the order from a list too', { tag: '@once' }, async ({ page }) => {
+    await page.goto('/moje-konto');
+    await expect(page.locator('main, #wrapper').getByRole('link', { name: 'Zamówienie z listy' }).first()).toBeVisible();
+    const addresses = new Set();
+    for (const start of ['/moje-konto', '/zamowienie-z-listy', '/adresy', '/historia-zamowien']) {
+      await page.goto(start);
+      const links = await page.locator('a').evaluateAll((all) => all.map((link) => link.getAttribute('href')));
+      expect(links.filter((href) => !href || href === '#'), `on ${start}`).toEqual([]);
+      links.map((href) => new URL(href, page.url())).filter(({ origin, search }) => origin === new URL(page.url()).origin && !search.includes('logout'))
+        .forEach(({ pathname, search }) => addresses.add(pathname + search));
+    }
+    const statuses = await Promise.all([...addresses].map(async (address) => [address, (await page.request.get(address)).status()]));
+    expect(statuses.filter(([, status]) => status !== 200)).toEqual([]);
+  });
+
   test('a row with markup is shown as text', { tag: '@once' }, async ({ page }) => {
     await send(page, 'KK-302015;1\n<img src=x onerror=alert(1)>');
     await expect(page.locator('.business-check li')).toContainText('<img src=x onerror=alert(1)>');
