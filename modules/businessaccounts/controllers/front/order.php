@@ -16,6 +16,8 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
 
     private string $entered = '';
     private ?OrderList $list = null;
+    /** @var list<string> */
+    private array $leftOut = [];
 
     public function postProcess(): void
     {
@@ -37,9 +39,18 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
         }
         $this->entered = $this->uploadedList() ?? substr((string) Tools::getValue('list'), 0, self::LARGEST_TEXT_BYTES);
         $this->list = OrderList::fromText($this->entered);
-        if (Tools::isSubmit('submitAdd') && (new QuickOrder($this->context))->addToCart($this->list->quantities)) {
+        if (!Tools::isSubmit('submitAdd')) {
+            return;
+        }
+        $this->leftOut = (new QuickOrder($this->context))->addToCart($this->list->quantities);
+        if (!$this->leftOut) {
             Tools::redirect($this->context->link->getPageLink('cart', null, null, ['action' => 'show']));
         }
+        // What went in is in the cart now: only the refused rows stay on the list.
+        $this->list = OrderList::fromText(implode("\n", array_map(
+            fn (string $reference): string => $reference . ';' . $this->list->quantities[$reference],
+            $this->leftOut,
+        )));
     }
 
     public function initContent(): void
@@ -53,6 +64,7 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
             'is_checked' => $this->list !== null,
             'is_cut' => (bool) $this->list?->isCut,
             'most_rows' => OrderList::MOST_ROWS,
+            'left_out' => $this->leftOut,
             'unreadable' => $this->list->unreadable ?? [],
             'rows' => array_map($this->presentRow(...), $rows),
             'good_rows' => count($good),
@@ -102,7 +114,7 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
             'total' => $product ? $this->money(round($product['price'] * $row['quantity'], 2)) : null,
             'problem' => match ($row['problem']) {
                 OrderProblem::Unknown => $this->trans('We have no product with this symbol.', [], 'Modules.Businessaccounts.Shop'),
-                OrderProblem::TooFew => $this->trans('Only %quantity% pcs. in stock.', ['%quantity%' => max(0, (int) ($product['in_stock'] ?? 0))], 'Modules.Businessaccounts.Shop'),
+                OrderProblem::TooFew => $this->trans('Only %quantity% more pcs. to order.', ['%quantity%' => max(0, (int) ($product['in_stock'] ?? 0))], 'Modules.Businessaccounts.Shop'),
                 null => null,
             },
         ];

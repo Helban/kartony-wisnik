@@ -47,6 +47,13 @@ final class PriceHistory
         }
     }
 
+    public function isLatest(int $productId, float $price): bool
+    {
+        $changes = $this->changes($productId);
+
+        return $changes && abs(end($changes)['price'] - $price) < 0.01;
+    }
+
     /** The lowest price of the 30 days before the present one came in, or null when there was no other price before it. */
     public function lowestBeforeReduction(int $productId): ?float
     {

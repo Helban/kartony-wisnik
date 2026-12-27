@@ -7,32 +7,26 @@ const add = async ({ url, token }, { id, quantity }) => {
     body: new URLSearchParams({ token, id_product: id, qty: quantity, add: 1, action: 'update', ajax: 1 }),
   });
   if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
-  const change = await answer.json();
-  if (change.hasError) throw new CartRefusal(change.errors);
-  return change;
+  return answer.json();
 };
 
-/** The shop said no and gave the reason, for example too few pieces in stock. */
-export class CartRefusal extends Error {
-  constructor(errors) {
-    super(Object.values(errors).join(' '));
-  }
-}
-
+/**
+ * Returns what the shop had against single lines, for example too few pieces in stock. The first line is what the others
+ * go with: when it is refused, nothing is added.
+ */
 export const addToCart = async (cart, lines) => {
+  const refusals = [];
   let first;
-  try {
-    for (const line of lines) {
-      // One request at a time: two at once would each start a cart of their own.
-      const change = await add(cart, line);
-      first ??= change;
-    }
-  } finally {
-    if (first) {
-      window.prestashop.emit('updateCart', {
-        reason: { idProduct: lines[0].id, idProductAttribute: 0, idCustomization: 0, linkAction: 'add-to-cart', cart: first.cart },
-        resp: first,
-      });
-    }
+  for (const line of lines) {
+    // One request at a time: two at once would each start a cart of their own.
+    const change = await add(cart, line);
+    if (change.hasError) refusals.push(...Object.values(change.errors));
+    else first ??= change;
+    if (!first) return refusals;
   }
+  window.prestashop.emit('updateCart', {
+    reason: { idProduct: lines[0].id, idProductAttribute: 0, idCustomization: 0, linkAction: 'add-to-cart', cart: first.cart },
+    resp: first,
+  });
+  return refusals;
 };

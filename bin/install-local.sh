@@ -25,5 +25,7 @@ for module in modules/*/; do
   in_shop php bin/console prestashop:module install "$(basename "$module")"
 done
 in_shop php bin/console prestashop:theme:enable wisnik
+# The console leaves translations put together before our modules came.
+in_shop sh -c 'rm -rf var/cache/*'
 in_shop php /repo/content/seed.php
 echo "http://$DOMAIN is ready, the panel is at /admin-dev (admin@example.com, local-only-panel)"

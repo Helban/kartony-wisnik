@@ -8,6 +8,7 @@ use KartonyWisnik\CartonFinder\ExtraProduct;
 use KartonyWisnik\CartonFinder\FinderPresenter;
 use KartonyWisnik\CartonFinder\FinderWordings;
 use KartonyWisnik\CartonFinder\Locker;
+use KartonyWisnik\CartonFinder\OwnTranslations;
 use KartonyWisnik\CartonFinder\SettingsForm;
 use KartonyWisnik\CartonFinder\TablePresenter;
 
@@ -53,6 +54,8 @@ class CartonFinder extends Module
 
     public function install(): bool
     {
+        OwnTranslations::load($this->getTranslator());
+
         return parent::install()
             && $this->registerHook(self::HOOKS)
             && CartonFeatures::install([

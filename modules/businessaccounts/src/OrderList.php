@@ -8,7 +8,6 @@ namespace KartonyWisnik\BusinessAccounts;
 final class OrderList
 {
     public const MOST_ROWS = 300;
-    private const MOST_PIECES = 100000;
 
     /**
      * @param array<string, int> $quantities by reference, in the order of the first appearance
@@ -35,7 +34,7 @@ final class OrderList
             $line = self::readRow($row);
             if ($line) {
                 [$reference, $quantity] = $line;
-                $quantities[$reference] = min(self::MOST_PIECES, ($quantities[$reference] ?? 0) + $quantity);
+                $quantities[$reference] = ($quantities[$reference] ?? 0) + $quantity;
             } elseif ($read > 1 || !self::isHeading($row)) {
                 $unreadable[] = ['row' => $index + 1, 'text' => mb_substr($row, 0, 80)];
             }
@@ -68,16 +67,16 @@ final class OrderList
         return ';';
     }
 
-    /** "1 000", "25 szt." and the "25,00" of a spreadsheet are whole pieces, "2,5" is not. */
+    /** "1 000", "25 szt." and the "25,00" of a spreadsheet are whole pieces. "2,5" is not, and "1,000" could be both. */
     private static function readQuantity(string $text): ?int
     {
         $digits = (string) preg_replace('/[\s\x{00A0}\x{202F}]|szt\.?$/ui', '', trim($text));
-        if (!preg_match('/^(\d{1,6})(?:[.,]0+)?$/', $digits, $match)) {
+        if (!preg_match('/^(\d{1,6})(?:[.,]0{1,2})?$/', $digits, $match)) {
             return null;
         }
         $quantity = (int) $match[1];
 
-        return $quantity > 0 ? min($quantity, self::MOST_PIECES) : null;
+        return $quantity ?: null;
     }
 
     private static function isHeading(string $row): bool

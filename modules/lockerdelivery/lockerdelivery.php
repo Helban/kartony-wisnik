@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use KartonyWisnik\LockerDelivery\Choice;
 use KartonyWisnik\LockerDelivery\LockerCarrier;
+use KartonyWisnik\LockerDelivery\OwnTranslations;
 use KartonyWisnik\LockerDelivery\Points;
 
 if (!defined('_PS_VERSION_')) {
@@ -46,6 +47,7 @@ class LockerDelivery extends CarrierModule
 
     public function install(): bool
     {
+        OwnTranslations::load($this->getTranslator());
         $delay = [];
         foreach (Language::getLanguages(false) as $language) {
             $delay[(int) $language['id_lang']] = $this->trans('A locker you choose below', [], 'Modules.Lockerdelivery.Admin', $language['locale']);

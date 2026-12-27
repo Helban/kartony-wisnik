@@ -44,6 +44,15 @@ test('tape and filling are left for the customer to choose, then go to the cart 
   expect(zlotys(await page.locator('.cart-summary__subtotals .cart-summary__value').first().innerText())).toBeCloseTo(promised, 2);
 });
 
+test('an emptied number goes back to the one the prices are for', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.js-finder-count').fill('');
+  await page.locator('.js-finder-slip [type="submit"]').click();
+  await expect(page.locator('#blockcart-modal')).toBeVisible();
+  await expect(page.locator('.js-finder-count')).toHaveValue('25');
+  await expect(page.locator('.shop-cart__link')).toContainText('47,25');
+});
+
 test('three.js waits for the visitor', async ({ page }) => {
   const scripts = [];
   page.on('request', (request) => { if (request.url().includes('carton-scene')) scripts.push(request.url()); });
@@ -74,5 +83,9 @@ test.describe('without WebGL', () => {
     const picture = page.locator('.js-stage-picture img');
     await expect(picture).toHaveAttribute('src', /large_default/);
     await expect.poll(() => picture.evaluate((image) => image.naturalWidth)).toBeGreaterThan(400);
+    const larger = await picture.getAttribute('src');
+    await measure(page, ['27', '17', '12']);
+    await expect(page.locator('.js-finder-fit')).toContainText('30 × 20 × 15 cm');
+    await expect(picture).not.toHaveAttribute('src', larger);
   });
 });

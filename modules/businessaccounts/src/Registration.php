@@ -12,6 +12,9 @@ final class Registration
 {
     private const FIELDS = ['company', 'nip', 'firstname', 'lastname', 'email'];
 
+    /** The length of these columns in PrestaShop. */
+    private const LONGEST_TEXT = 255;
+
     private readonly TranslatorInterface $translator;
 
     /** @var array<string, string> */
@@ -24,7 +27,7 @@ final class Registration
         $this->translator = $context->getTranslator();
         $entered = [];
         foreach (self::FIELDS as $field) {
-            $entered[$field] = trim((string) \Tools::getValue($field));
+            $entered[$field] = mb_substr(trim((string) \Tools::getValue($field)), 0, self::LONGEST_TEXT);
         }
         $this->entered = $entered;
     }

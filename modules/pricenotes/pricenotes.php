@@ -18,7 +18,7 @@ require_once __DIR__ . '/vendor/autoload.php';
  */
 class PriceNotes extends Module
 {
-    private const HOOKS = ['actionPresentProduct', 'actionPresentProductListing'];
+    private const HOOKS = ['actionPresentProduct', 'actionPresentProductListing', 'actionObjectProductAddAfter'];
 
     public function __construct()
     {
@@ -42,12 +42,18 @@ class PriceNotes extends Module
 
     public function install(): bool
     {
-        return parent::install() && PriceHistory::createTable() && $this->registerHook(self::HOOKS);
+        return parent::install() && PriceHistory::createTable() && $this->registerHook(self::HOOKS) && $this->recordPresentPrices();
     }
 
     public function uninstall(): bool
     {
         return PriceHistory::dropTable() && parent::uninstall();
+    }
+
+    /** @param array{object: Product} $params */
+    public function hookActionObjectProductAddAfter(array $params): void
+    {
+        $this->recordPrice((int) $params['object']->id);
     }
 
     /** @param array{presentedProduct: AbstractLazyArray} $params */
@@ -60,6 +66,22 @@ class PriceNotes extends Module
     public function hookActionPresentProductListing(array $params): void
     {
         $this->annotate($params['presentedProduct']);
+    }
+
+    /** A promotion may start on a product nobody has opened yet, so the first price is written down here. */
+    private function recordPresentPrices(): bool
+    {
+        // One price at a time: a few minutes for 100 000 products, move it to a queue above that.
+        foreach (Db::getInstance()->executeS('SELECT id_product FROM ' . _DB_PREFIX_ . 'product WHERE active = 1') ?: [] as $row) {
+            $this->recordPrice((int) $row['id_product']);
+        }
+
+        return true;
+    }
+
+    private function recordPrice(int $productId): void
+    {
+        (new PriceHistory())->recordIfChanged($productId, (float) Product::getPriceStatic($productId, true, null, 2));
     }
 
     private function annotate(AbstractLazyArray $product): void
@@ -77,13 +99,12 @@ class PriceNotes extends Module
 
     private function lowestPrice(AbstractLazyArray $product, int $productId, float $price): ?string
     {
-        // The history is about the ordinary price: a signed-in customer may see one of their own.
-        if ($this->context->customer->isLogged()) {
-            return null;
-        }
         $history = new PriceHistory();
-        $history->recordIfChanged($productId, $price);
-        $lowest = $product['has_discount'] ? $history->lowestBeforeReduction($productId) : null;
+        if (!$this->context->customer->isLogged()) {
+            $history->recordIfChanged($productId, $price);
+        }
+        // The history is about the ordinary price. A customer with a price of their own gets no note about it.
+        $lowest = $product['has_discount'] && $history->isLatest($productId, $price) ? $history->lowestBeforeReduction($productId) : null;
 
         return $lowest === null ? null : $this->money($lowest);
     }

@@ -30,6 +30,10 @@
         <source>Product availability:</source>
         <target>Dostępność:</target>
       </trans-unit>
+      <trans-unit id="9d4eaa9c941d7d5bbdb0547255e7fd0b">
+        <source>Product filters</source>
+        <target>Filtry produktów</target>
+      </trans-unit>
       <trans-unit id="cc367b544fab23df0ddaf982fb1445b5">
         <source>Skip to main content</source>
         <target>Przejdź do treści</target>

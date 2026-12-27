@@ -1,0 +1,38 @@
+# The same shop on PrestaShop 8.2.9, to rehearse the update to 9.2.2. Local only.
+name: kartony-wisnik-upgrade
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: local-only
+      MARIADB_DATABASE: prestashop
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  shop:
+    image: prestashop/prestashop:8.2.9-8.1-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8882:80"
+    environment:
+      DB_SERVER: db
+      DB_NAME: prestashop
+      DB_USER: root
+      DB_PASSWD: local-only
+      PS_FOLDER_ADMIN: admin-dev
+      PS_FOLDER_INSTALL: install-done
+    volumes:
+      - shop:/var/www/html
+      - ..:/repo:ro
+
+volumes:
+  db:
+  shop:

@@ -62,13 +62,13 @@ final class ShopSettings
             throw new \RuntimeException('Install the shop in Polish first');
         }
         \Configuration::updateValue('PS_LANG_DEFAULT', (int) $language->id);
+        $this->removeOtherModules();
         $this->keepOnlyLanguage((int) $language->id);
         $this->sellInPoland();
         foreach (self::CONFIGURATION as $name => $setting) {
             \Configuration::updateValue($name, in_array($name, self::TRANSLATED, true) ? [$language->id => $setting] : $setting);
         }
         $this->placeBrandFiles();
-        $this->removeOtherModules();
 
         return $language;
     }
@@ -81,6 +81,8 @@ final class ShopSettings
                 $module->uninstall();
             }
         }
+        // Without this the modules just removed would still be called while the products are being saved.
+        \Cache::clean('hook*');
     }
 
     private function keepOnlyLanguage(int $languageId): void

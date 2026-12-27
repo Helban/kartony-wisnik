@@ -1,4 +1,4 @@
-import { CartRefusal, addToCart } from './cart.js';
+import { addToCart } from './cart.js';
 import {
   cartonsFor, emptyLitres, fillerBags, lineTotal, nextStep, parseSide, priceAt, slack, tapeRolls,
 } from './packing.js';
@@ -17,6 +17,7 @@ class Finder {
     this.root = root;
     this.sides = [...root.querySelectorAll('.js-finder-side')];
     this.slip = this.find('slip');
+    this.count = Number(this.find('count').value);
     this.stage = new Stage(this.find('stage'), setup.scene);
     this.listen();
     this.look();
@@ -41,6 +42,8 @@ class Finder {
       const count = parseInt(event.target.value, 10);
       if (count > 0) this.setCount(count);
     });
+    // An emptied field goes back to the number the prices are for.
+    this.find('count').addEventListener('change', (event) => { event.target.value = this.count; });
     this.root.querySelectorAll('.js-finder-extra').forEach((extra) => extra.addEventListener('change', () => this.reckon()));
     this.slip.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -48,11 +51,8 @@ class Finder {
     });
   }
 
-  get count() {
-    return parseInt(this.find('count').value, 10) || 1;
-  }
-
   setCount(count) {
+    this.count = count;
     const field = this.find('count');
     if (Number(field.value) !== count) field.value = count;
     this.find('steps').value = COUNTS.findLastIndex((step) => step <= count);
@@ -143,9 +143,10 @@ class Finder {
     button.disabled = true;
     try {
       const wanted = this.lines().filter(({ isWanted }) => isWanted);
-      await addToCart(this.cart, wanted.map(({ product, quantity }) => ({ id: product.id, quantity })));
-    } catch (error) {
-      trouble.textContent = error instanceof CartRefusal ? error.message : this.say('trouble');
+      const refusals = await addToCart(this.cart, wanted.map(({ product, quantity }) => ({ id: product.id, quantity })));
+      trouble.textContent = refusals.join(' ');
+    } catch {
+      trouble.textContent = this.say('trouble');
     } finally {
       button.disabled = false;
     }

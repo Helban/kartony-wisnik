@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use KartonyWisnik\SandboxBlik\OwnTranslations;
 use KartonyWisnik\SandboxBlik\Payments;
 use KartonyWisnik\SandboxBlik\PaymentState;
 use KartonyWisnik\SandboxBlik\StripeClient;
@@ -43,6 +44,7 @@ class SandboxBlik extends PaymentModule
 
     public function install(): bool
     {
+        OwnTranslations::load($this->getTranslator());
         $names = [];
         foreach (Language::getLanguages(false) as $language) {
             $names[(int) $language['id_lang']] = $this->trans('Waiting for BLIK', [], 'Modules.Sandboxblik.Admin', $language['locale']);

@@ -19,7 +19,7 @@ final class PriceTiers
             (int) $this->context->shop->id,
             (int) $this->context->currency->id,
             (int) $this->context->country->id,
-            (int) $this->context->customer->id_default_group ?: (int) \Configuration::get('PS_UNIDENTIFIED_GROUP'),
+            (int) \Group::getCurrent()->id,
             null,
             true,
             (int) $this->context->customer->id,
@@ -31,7 +31,7 @@ final class PriceTiers
         $tiers = [];
         foreach ([$minimalQuantity, ...array_map(intval(...), array_column($discounts, 'from_quantity'))] as $quantity) {
             $price = $this->priceOf($productId, $quantity);
-            if (!$tiers || $price < end($tiers)['price']) {
+            if (!$tiers || $price !== end($tiers)['price']) {
                 $tiers[] = ['from' => $quantity, 'price' => $price];
             }
         }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use KartonyWisnik\BusinessAccounts\Applications;
 use KartonyWisnik\BusinessAccounts\ApplicationStatus;
 use KartonyWisnik\BusinessAccounts\CompanyGroup;
+use KartonyWisnik\BusinessAccounts\OwnTranslations;
 
 if (!defined('_PS_VERSION_')) {
     exit;
@@ -57,6 +58,7 @@ class BusinessAccounts extends Module
 
     public function install(): bool
     {
+        OwnTranslations::load($this->getTranslator());
         $names = [];
         foreach (Language::getLanguages(false) as $language) {
             $names[(int) $language['id_lang']] = $this->trans('Companies', [], 'Modules.Businessaccounts.Admin', $language['locale']);

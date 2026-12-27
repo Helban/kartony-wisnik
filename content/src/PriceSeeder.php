@@ -18,6 +18,7 @@ final class PriceSeeder
     private const EVERY_GROUP = 0;
     private const COMPANY_DISCOUNT = 0.92;
     private const COMPANY_LAST_STEP = 0.94;
+    private const LONG_AGO = 0.85;
 
     /** Six decimals are what PrestaShop keeps: fewer would not give the gross price back. */
     public static function net(float $gross): float
@@ -35,14 +36,16 @@ final class PriceSeeder
         foreach (array_slice($row['prices'], 1) as $step => $gross) {
             $this->add($product, ['price' => self::net($gross), 'from_quantity' => $category['tiers'][$step + 1]]);
         }
-        $this->addCompanyPrices($product, $row['prices'], $category);
+        $shownPrices = isset($row['promotion']) ? array_replace($row['prices'], [$row['promotion']['price']]) : $row['prices'];
+        $this->addCompanyPrices($product, $shownPrices, $category);
         if (isset($row['promotion'])) {
             $this->promote($product, $row['prices'][0], $row['promotion']);
         }
     }
 
     /**
-     * Companies pay less at every step and have one step more. Their prices are net, in whole groszes.
+     * Companies pay less than others at every step, promotions included, and have one step more. Their prices are net, in
+     * whole groszes.
      *
      * @param list<float> $grossPrices
      * @param CategoryRow $category
@@ -69,8 +72,11 @@ final class PriceSeeder
         $history = new PriceHistory();
         \Db::getInstance()->delete(PriceHistory::TABLE, 'id_product = ' . (int) $product->id);
         $now = new \DateTimeImmutable();
-        // The price went down for a week, came back and only then was reduced: the lowest one is not the crossed-out one.
+        // It was cheaper within the 30 days before the reduction, so the lowest price is not the crossed-out one, and
+        // cheaper still before them, which no longer counts.
         $history->record((int) $product->id, $gross, $now->modify('-60 days'));
+        $history->record((int) $product->id, round($promotion['price'] * self::LONG_AGO, 2), $now->modify('-55 days'));
+        $history->record((int) $product->id, $gross, $now->modify('-48 days'));
         $history->record((int) $product->id, $promotion['earlier_price'], $now->modify('-20 days'));
         $history->record((int) $product->id, $gross, $now->modify('-13 days'));
         $history->record((int) $product->id, $promotion['price'], $now->modify('-5 days'));

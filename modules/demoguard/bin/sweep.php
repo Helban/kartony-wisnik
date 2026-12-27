@@ -17,7 +17,9 @@ if (PHP_SAPI !== 'cli') {
 
 require dirname(__DIR__, 3) . '/config/config.inc.php';
 if (!isset($kernel)) {
-    $kernelClass = class_exists(AdminKernel::class) ? AdminKernel::class : 'AppKernel'; // the one of 8.2
+    // PrestaShop 8 has one kernel, 9 has one for each application.
+    /** @var class-string<AppKernel> $kernelClass */
+    $kernelClass = class_exists(AdminKernel::class) ? AdminKernel::class : 'AppKernel';
     $kernel = new $kernelClass('prod', false);
     $kernel->boot();
 }

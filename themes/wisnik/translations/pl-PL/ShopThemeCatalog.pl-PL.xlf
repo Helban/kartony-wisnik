@@ -26,6 +26,10 @@
         <source>Payment method: %payment_method%</source>
         <target>Płatność: %payment_method%</target>
       </trans-unit>
+      <trans-unit id="75edf643d9f66f0f905722da73da0a94">
+        <source>Price: </source>
+        <target>Cena: </target>
+      </trans-unit>
       <trans-unit id="682084614bc1e7dabd510796a1536631">
         <source>Price: %price%.</source>
         <target>Cena: %price%.</target>
@@ -45,6 +49,10 @@
       <trans-unit id="15876a65ebf38e9cac21039e04bee5be">
         <source>Reference: %reference%</source>
         <target>Symbol: %reference%</target>
+      </trans-unit>
+      <trans-unit id="9bbd21b823a4dcab93bfec753e48b418">
+        <source>Regular price: </source>
+        <target>Cena regularna: </target>
       </trans-unit>
       <trans-unit id="ad24ffca4f9e9c0c7e80fe1512df6db9">
         <source>Relevance</source>

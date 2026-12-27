@@ -35,10 +35,10 @@ final class OrderListTest extends TestCase
 
     public function testSaysWhichRowsItCouldNotRead(): void
     {
-        $list = OrderList::fromText("KK-302015;100\nTP-BR-50;sześć\nTP-BR-50;2,5\nKK-1;0\nKK-2;-5\nKK-3");
+        $list = OrderList::fromText("KK-302015;100\nTP-BR-50;sześć\nTP-BR-50;2,5\nKK-1;0\nKK-2;-5\nKK-3\nKK-4;1,000\nKK-5;1.000\nKK-6;2500000");
 
         self::assertSame(['KK-302015' => 100], $list->quantities);
-        self::assertSame([2, 3, 4, 5, 6], array_column($list->unreadable, 'row'));
+        self::assertSame([2, 3, 4, 5, 6, 7, 8, 9], array_column($list->unreadable, 'row'));
     }
 
     public function testReadsPolishLettersFromExcel(): void

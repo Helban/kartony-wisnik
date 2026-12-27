@@ -45,12 +45,17 @@ test('the table on the home page hides cartons too big for a locker', async ({ p
   await expect(rows).toHaveCount(13);
 });
 
-for (const phrase of ['40 × 30', '40x30', 'taśma papierowa', 'KK-302015']) {
-  test(`search finds "${phrase}"`, async ({ page }) => {
+for (const [phrase, found] of [
+  ['40 × 30', /40 × 30/],
+  ['40x30', /40 × 30/],
+  ['taśma papierowa', /Taśma papierowa/],
+  ['KK-302015', /30 × 20 × 15/],
+]) {
+  test(`search for "${phrase}" starts with what was meant`, async ({ page }) => {
     await page.goto('/');
     await page.locator('#ps_searchbar_input').fill(phrase);
     await page.locator('#ps_searchbar_input').press('Enter');
-    await expect(page.locator('.card-product').first()).toBeVisible();
+    await expect(page.locator('.card-product__name').first()).toHaveText(found);
   });
 }
 

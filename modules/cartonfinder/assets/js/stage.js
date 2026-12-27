@@ -84,7 +84,8 @@ export class Stage {
   }
 
   showPhoto(carton) {
-    if (!carton.photo || carton.isOnPicture) return;
+    const isUntouched = !this.picture.classList.contains('is-photo');
+    if (!carton.photo || (carton.isOnPicture && isUntouched)) return;
     this.picture.querySelectorAll('source').forEach((source) => source.remove());
     this.picture.querySelector('img').src = carton.photo;
     this.picture.classList.add('is-photo');

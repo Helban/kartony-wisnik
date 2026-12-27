@@ -54,6 +54,11 @@
   color: #fff;
 }
 
+.carton-table__unseen {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
 .carton-table__hint {
   max-width: 72ch;
   margin: 0 0 14px;

@@ -34,25 +34,30 @@ final class QuickOrder
         return $rows;
     }
 
-    /** @param array<string, int> $quantities by reference */
-    public function addToCart(array $quantities): int
+    /**
+     * @param array<string, int> $quantities by reference
+     *
+     * @return list<string> references the cart refused
+     */
+    public function addToCart(array $quantities): array
     {
         $cart = $this->context->cart;
-        $added = 0;
+        $refused = [];
         foreach ($this->match($quantities) as $row) {
             if ($row['problem'] || !$row['product']) {
+                $refused[] = $row['reference'];
                 continue;
             }
             if (!$cart->id) {
                 $cart->add();
                 $this->context->cookie->__set('id_cart', (int) $cart->id);
             }
-            if ($cart->updateQty($row['quantity'], $row['product']['id'], $row['product']['combination'], false, 'up') === true) {
-                ++$added;
+            if ($cart->updateQty($row['quantity'], $row['product']['id'], $row['product']['combination'], false, 'up') !== true) {
+                $refused[] = $row['reference'];
             }
         }
 
-        return $added;
+        return $refused;
     }
 
     /**
@@ -104,8 +109,15 @@ final class QuickOrder
             'name' => \Product::getProductName($productId, $combinationId, (int) $this->context->language->id),
             'url' => $this->context->link->getProductLink($productId, null, null, null, null, null, $combinationId),
             'price' => (float) \Product::getPriceStatic($productId, $withTax, $combinationId, 2, null, false, true, $quantity),
-            'in_stock' => $canOversell ? PHP_INT_MAX : \StockAvailable::getQuantityAvailableByProduct($productId, $combinationId),
+            'in_stock' => $canOversell ? PHP_INT_MAX : \StockAvailable::getQuantityAvailableByProduct($productId, $combinationId) - $this->alreadyInCart($productId, $combinationId),
         ];
+    }
+
+    private function alreadyInCart(int $productId, int $combinationId): int
+    {
+        $cart = $this->context->cart;
+
+        return $cart->id ? (int) $cart->getProductQuantity($productId, $combinationId)['quantity'] : 0;
     }
 
     /** @param array{in_stock: int} $product */

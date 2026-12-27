@@ -70,9 +70,9 @@
         <source>Net value</source>
         <target>Wartość netto</target>
       </trans-unit>
-      <trans-unit id="a60cc0f5420fa7bf7316771fcf400acf">
-        <source>Only %quantity% pcs. in stock.</source>
-        <target>W magazynie jest %quantity% szt.</target>
+      <trans-unit id="7d504050a9119b8bd0f98b4b4ff79e83">
+        <source>Only %quantity% more pcs. to order.</source>
+        <target>Możesz domówić jeszcze %quantity% szt.</target>
       </trans-unit>
       <trans-unit id="1fb1096386ea6af34927f9ef57f2edf2">
         <source>Open a company account</source>
@@ -113,6 +113,10 @@
       <trans-unit id="1b37772eae44a0c5c6042b56e03952f5">
         <source>Ten digits, with or without dashes.</source>
         <target>Dziesięć cyfr, z kreskami albo bez.</target>
+      </trans-unit>
+      <trans-unit id="67915c880bca43e6dc79ad73d6bfd17e">
+        <source>The cart did not take these, the rest is in it:</source>
+        <target>Tych pozycji koszyk nie przyjął, reszta już w nim jest:</target>
       </trans-unit>
       <trans-unit id="278b6e4b1720782491d4cfc03c107850">
         <source>The form was open for too long. Send it once more.</source>
@@ -182,9 +186,9 @@
         <source>or a CSV file</source>
         <target>albo plik CSV</target>
       </trans-unit>
-      <trans-unit id="aa9a1e7cf0fff3f16fe660da2146bc98">
-        <source>row %row%: %text%</source>
-        <target>wiersz %row%: %text%</target>
+      <trans-unit id="99a40dae6a16b694c401545f55cfeb1f">
+        <source>row %row%:</source>
+        <target>wiersz %row%:</target>
       </trans-unit>
     </body>
   </file>

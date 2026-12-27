@@ -22,7 +22,7 @@
             {foreach from=$quantities item='quantity'}
               <th scope="col">{if $quantity === 1}{l s='1 pc.' d='Modules.Cartonfinder.Shop'}{else}{l s='from %quantity%' sprintf=['%quantity%' => $quantity] d='Modules.Cartonfinder.Shop'}{/if}</th>
             {/foreach}
-            <th scope="col"><span class="visually-hidden">{l s='Order' d='Modules.Cartonfinder.Shop'}</span></th>
+            <th scope="col"><span class="carton-table__unseen">{l s='Order' d='Modules.Cartonfinder.Shop'}</span></th>
           </tr>
         </thead>
         <tbody>

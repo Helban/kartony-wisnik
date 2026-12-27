@@ -54,8 +54,45 @@ test('a company waits for approval, then sees net prices and orders from a list'
   expect(zlotys(await page.locator('.cart-summary__subtotals .cart-summary__value').first().innerText())).toBeCloseTo(promised, 2);
 });
 
-test('the list is closed to visitors, also when the form is sent straight to it', async ({ request }) => {
-  const answer = await request.post('/zamowienie-z-listy', { form: { list: 'KK-302015;10', submitAdd: '1' } });
+test('a company that waits cannot order from a list, also when the form is sent straight to it', async ({ page }, info) => {
+  await applyForAccount(page, `czeka-${info.project.name}-${Date.now()}@example.com`);
+  await expect(page.locator('.business-state')).toContainText('Mamy Twoje zgłoszenie');
+  const token = await page.evaluate(() => window.prestashop.static_token);
+  const answer = await page.request.post('/zamowienie-z-listy', { form: { token, list: 'KK-302015;10', submitAdd: '1' } });
   expect(await answer.text()).toContain('Zamówienie z listy jest dla zatwierdzonych kont firmowych');
-  expect(await (await request.get('/koszyk?action=show')).text()).not.toContain('Karton klapowy 30');
+  expect(await (await page.request.get('/koszyk?action=show')).text()).not.toContain('Karton klapowy 30');
+});
+
+test.describe('a ready company', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/konto-firmowe');
+    await page.getByRole('button', { name: 'Wejdź jako firma' }).click();
+    await expect(page.locator('#business-list')).toBeVisible();
+  });
+
+  const send = async (page, list) => {
+    await page.goto('/zamowienie-z-listy');
+    await page.locator('#business-list').fill(list);
+    await page.locator('[name="submitCheck"]').click();
+  };
+
+  test('a row with markup is shown as text', async ({ page }) => {
+    await send(page, 'KK-302015;1\n<img src=x onerror=alert(1)>');
+    await expect(page.locator('.business-check li')).toContainText('<img src=x onerror=alert(1)>');
+    await expect(page.locator('.business-check img')).toHaveCount(0);
+  });
+
+  test('pieces already in the cart count against the stock', async ({ page }) => {
+    await send(page, 'KK-302015;3000');
+    await page.locator('[name="submitAdd"]').click();
+    await expect(page.locator('.product-line')).toHaveCount(1);
+    await send(page, 'KK-302015;3000\nTP-BR-50;6');
+    await expect(page.locator('.business-check__problem')).toContainText(/jeszcze (1\d{3}|2000) szt\./);
+  });
+
+  test('a promotion never makes a company pay more than a visitor', async ({ page }) => {
+    await page.goto('/18-tasma-papierowa-biala-50-mm-x-66-m.html');
+    const net = zlotys(await page.locator('.price__amount').innerText());
+    expect(net).toBeLessThan(6.59 / 1.23);
+  });
 });
