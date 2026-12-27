@@ -102,6 +102,10 @@
         <source>Inside size</source>
         <target>Wymiar w środku</target>
       </trans-unit>
+      <trans-unit id="3a69b34ce86dacb205936a8094f6c743">
+        <source>Large</source>
+        <target>C</target>
+      </trans-unit>
       <trans-unit id="ba2a9c6c8c77e03f83ef8bf543612275">
         <source>Length</source>
         <target>Długość</target>
@@ -117,6 +121,10 @@
       <trans-unit id="80d6702753eb09ed44bb3549be2f59a8">
         <source>Measure it.</source>
         <target>Zmierz rzecz.</target>
+      </trans-unit>
+      <trans-unit id="87f8a6ab85c9ced3702b4ea641ad4bb5">
+        <source>Medium</source>
+        <target>B</target>
       </trans-unit>
       <trans-unit id="c3bf447eabe632720a3aa1a7ce401274">
         <source>Open</source>
@@ -169,6 +177,10 @@
       <trans-unit id="d608ddde04648c44dbadf64541f91238">
         <source>Shredded paper for the gaps (%litres% l a box), %number% bags (many)</source>
         <target>Papier do wypełnienia luzu (%litres% l na paczkę), %number% worków</target>
+      </trans-unit>
+      <trans-unit id="2660064e68655415da2628c2ae2f7592">
+        <source>Small</source>
+        <target>A</target>
       </trans-unit>
       <trans-unit id="269330508a57190a59de913c5a16126c">
         <source>Smallest locker</source>

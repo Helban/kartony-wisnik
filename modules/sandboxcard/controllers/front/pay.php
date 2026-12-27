@@ -39,7 +39,8 @@ class SandboxcardPayModuleFrontController extends ModuleFrontController
         $back = $this->context->link->getModuleLink($this->module->name, 'back');
         $session = SandboxCard::stripe()->open(
             [
-                'name' => $this->trans('Order at %shop%', ['%shop%' => Configuration::get('PS_SHOP_NAME')], 'Modules.Sandboxcard.Shop'),
+                'shop' => (string) Configuration::get('PS_SHOP_NAME'),
+                'name' => $this->trans('Your order', [], 'Modules.Sandboxcard.Shop'),
                 'pence' => StripeCheckout::inPence($total),
                 'currency' => $this->context->currency->iso_code,
                 'cart_id' => (int) $cart->id,

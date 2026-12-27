@@ -6,10 +6,6 @@
         <source>Card</source>
         <target>Karta</target>
       </trans-unit>
-      <trans-unit id="5d69a92cd2a5a544229bedfab1294dc5">
-        <source>Order at %shop%</source>
-        <target>Zamówienie w sklepie %shop%</target>
-      </trans-unit>
       <trans-unit id="484ce0526f27512f296622abdceea6c0">
         <source>Paid with a test card. In a real shop we would start packing now.</source>
         <target>Zapłacone kartą testową. W prawdziwym sklepie zaczęlibyśmy teraz pakować.</target>
@@ -33,6 +29,10 @@
       <trans-unit id="e3f1cc1fc8796b5c27d1eb18fce214a2">
         <source>We could not check the payment. Try again in a moment.</source>
         <target>Nie udało się sprawdzić płatności. Spróbuj za chwilę.</target>
+      </trans-unit>
+      <trans-unit id="5238bd0d26ee4c221badd6e6c6475412">
+        <source>Your order</source>
+        <target>Twoje zamówienie</target>
       </trans-unit>
     </body>
   </file>

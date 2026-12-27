@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="en-GB" datatype="plaintext">
+    <body>
+      <trans-unit id="464f47d6975750e4cbd91c90ccf1791e">
+        <source>%price% tax incl.</source>
+        <target>%price% inc. VAT</target>
+      </trans-unit>
+      <trans-unit id="f6250369904838dbfc6729e8003f4ef9">
+        <source>%product_name% has been added to your cart.</source>
+        <target>%product_name% has been added to your basket.</target>
+      </trans-unit>
+      <trans-unit id="c76d2d60b05d8699841bde3d088d91ce">
+        <source>Added to your cart</source>
+        <target>Added to your basket</target>
+      </trans-unit>
+      <trans-unit id="823e713a0e72b5dc3d75a71a7bbc6274">
+        <source>I agree to the [terms of service] and will adhere to them unconditionally.</source>
+        <target>I agree to the [terms].</target>
+      </trans-unit>
+      <trans-unit id="3e0b39c8cd14dd15fff36eecf9c19861">
+        <source>If you sign out now, your cart will be emptied.</source>
+        <target>If you sign out now, your basket will be emptied.</target>
+      </trans-unit>
+      <trans-unit id="5486191906ec27c1c4bb5bd3e46b3442">
+        <source>Order with an obligation to pay</source>
+        <target>Place order and pay</target>
+      </trans-unit>
+      <trans-unit id="e2121483e5e6c879ecef260a7f72e959">
+        <source>Product Successfully Added to Your Shopping Cart</source>
+        <target>Added to your basket</target>
+      </trans-unit>
+      <trans-unit id="827f841b53cd7847c66891e252165e6d">
+        <source>Products in cart</source>
+        <target>Products in the basket</target>
+      </trans-unit>
+      <trans-unit id="d4da09d07e0911986f8a742aeeb6f6d3">
+        <source>Remove %productName% from cart</source>
+        <target>Remove %productName% from the basket</target>
+      </trans-unit>
+      <trans-unit id="ea9cf7e47ff33b2be14e6dd07cbcefc6">
+        <source>Shipping</source>
+        <target>Delivery</target>
+      </trans-unit>
+      <trans-unit id="7589dfa9a5a899e9701335164c9ab520">
+        <source>Shipping and handling</source>
+        <target>Delivery</target>
+      </trans-unit>
+      <trans-unit id="552a0d8c17d95d5dbdc0c28217024f5a">
+        <source>Shipping cost</source>
+        <target>Delivery cost</target>
+      </trans-unit>
+      <trans-unit id="83d893ae1e34a74ab9a068e1d190c764">
+        <source>Shipping method</source>
+        <target>Delivery method</target>
+      </trans-unit>
+      <trans-unit id="080753487a8bc0bb9a5275bcb9951516">
+        <source>Shipping method: %method%</source>
+        <target>Delivery: %method%</target>
+      </trans-unit>
+      <trans-unit id="66f51e43606e2baebb8e9c3bfe965da4">
+        <source>Shipping:</source>
+        <target>Delivery:</target>
+      </trans-unit>
+      <trans-unit id="b75443a19207ed3a3552edda86536857">
+        <source>Shopping Cart</source>
+        <target>Your basket</target>
+      </trans-unit>
+      <trans-unit id="2f0dca8966242e58b83e0afc012b178b">
+        <source>There are no more items in your cart</source>
+        <target>There is nothing in your basket</target>
+      </trans-unit>
+      <trans-unit id="adc852563bca51fb6b10c7905010406d">
+        <source>Total (tax incl.)</source>
+        <target>Total (inc. VAT)</target>
+      </trans-unit>
+      <trans-unit id="5c74d926c4b89517ad64133990d04413">
+        <source>Use this address for invoice too</source>
+        <target>Use this address for the invoice too</target>
+      </trans-unit>
+      <trans-unit id="e2e79605fc9450ec17957cf0e910f5c6">
+        <source>tax incl.</source>
+        <target>inc. VAT</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

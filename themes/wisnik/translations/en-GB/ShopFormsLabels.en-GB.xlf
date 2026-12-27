@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="en-GB" datatype="plaintext">
+    <body>
+      <trans-unit id="57d056ed0984166336b7879c2af3657f">
+        <source>City</source>
+        <target>Town or city</target>
+      </trans-unit>
+      <trans-unit id="e4eb5dadb6ee84c5c55a8edf53f6e554">
+        <source>Zip/Postal Code</source>
+        <target>Postcode</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

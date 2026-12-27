@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="en-GB" datatype="plaintext">
+    <body>
+      <trans-unit id="8c53e9fa4e0e1e815c90f48657d17f05">
+        <source>Add to cart %product_name%</source>
+        <target>Add %product_name% to the basket</target>
+      </trans-unit>
+      <trans-unit id="1d180af757ea01d8aef777e1463b83db">
+        <source>Edit your cart</source>
+        <target>Edit your basket</target>
+      </trans-unit>
+      <trans-unit id="e5b64119ff1eb538f059c653eb8d2dc6">
+        <source>Show cart details</source>
+        <target>Show basket details</target>
+      </trans-unit>
+      <trans-unit id="16e40bb742babecad2f87554b3c29a7c">
+        <source>has been removed from the cart.</source>
+        <target>has been removed from the basket.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

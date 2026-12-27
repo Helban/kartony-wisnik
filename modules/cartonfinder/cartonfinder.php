@@ -158,11 +158,17 @@ class CartonFinder extends Module
         if (!$inside || !$outside) {
             return '';
         }
+        $locker = Locker::smallestFor($outside);
         $this->context->smarty->assign('carton', [
             'inside' => $inside->label(),
             'outside' => $outside->label(),
-            'locker' => Locker::smallestFor($outside)?->value,
-            'locker_height' => Locker::smallestFor($outside)?->heightCm(),
+            'locker' => match ($locker) {
+                Locker::Small => $this->trans('Small', [], 'Modules.Cartonfinder.Shop'),
+                Locker::Medium => $this->trans('Medium', [], 'Modules.Cartonfinder.Shop'),
+                Locker::Large => $this->trans('Large', [], 'Modules.Cartonfinder.Shop'),
+                null => null,
+            },
+            'locker_height' => $locker?->heightCm(),
         ]);
 
         return $this->fetch('module:cartonfinder/views/templates/hook/product.tpl');

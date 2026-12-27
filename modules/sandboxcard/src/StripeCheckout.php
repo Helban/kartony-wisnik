@@ -44,7 +44,7 @@ final class StripeCheckout
     /**
      * Stripe gets the amount and the number of the cart, nothing about the customer.
      *
-     * @param array{name: string, pence: int, currency: string, cart_id: int} $order
+     * @param array{shop: string, name: string, pence: int, currency: string, cart_id: int} $order
      * @param array{paid: string, left: string} $addresses where the customer comes back to
      * @param string $onceKey the same key sent twice opens one page
      *
@@ -54,8 +54,11 @@ final class StripeCheckout
     {
         return $this->call(self::ADDRESS, ['Idempotency-Key: ' . $onceKey], [
             'mode' => 'payment',
-            'payment_method_types' => ['card'],
+            'allowed_payment_method_types' => ['card'],
             'wallet_options' => ['link' => ['display' => 'never']],
+            // Stripe would offer to pay in the money of the visitor's country, and the amount has to match the cart.
+            'adaptive_pricing' => ['enabled' => 'false'],
+            'branding_settings' => ['display_name' => $order['shop']],
             'line_items' => [[
                 'quantity' => 1,
                 'price_data' => [
