@@ -7,7 +7,7 @@ const measure = async (page, sides) => {
 
 test('the tightest carton for the item, with its locker and price', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.js-finder-fit')).toHaveText(/Pasuje 30 × 20 × 15 cm, zostaje 3\s×\s3\s×\s3 cm luzu/);
+  await expect(page.locator('.js-finder-fit')).toHaveText(/Pasuje 30 × 20 × 15 cm, zostaje 3\s×\s3\s×\s3\scm luzu/);
   await measure(page, ['32', '22', '4,5']);
   await expect(page.locator('.js-finder-fit')).toContainText('35 × 25 × 6 cm');
   await expect(page.locator('.js-finder-locker')).toContainText('A, mała');

@@ -7,6 +7,7 @@ namespace KartonyWisnik\Tests\Integration;
 use KartonyWisnik\DemoGuard\DemoCompany;
 use KartonyWisnik\DemoGuard\Sweeper;
 use KartonyWisnik\LockerDelivery\Choice;
+use KartonyWisnik\LockerDelivery\Points;
 use KartonyWisnik\SandboxBlik\Payments;
 use PHPUnit\Framework\TestCase;
 
@@ -61,7 +62,7 @@ final class SweeperTest extends TestCase
 
     public function testAnOrderLeavesTheShelvesFull(): void
     {
-        $productId = (int) \Product::getIdByReference('KK-302015');
+        $productId = (int) \Configuration::get('CARTONFINDER_TAPE_PRODUCT');
         \StockAvailable::setQuantity($productId, 0, 300);
 
         $this->placeOrder();
@@ -102,14 +103,18 @@ final class SweeperTest extends TestCase
         $cart->secure_key = $customer->secure_key;
         $cart->add();
         $context->cart = $cart;
-        $cart->updateQty(100, (int) \Product::getIdByReference('KK-302015'));
+        $cart->updateQty(100, (int) \Configuration::get('CARTONFINDER_TAPE_PRODUCT'));
         $cart->setDeliveryOption([$addressId => array_key_first($cart->getDeliveryOptionList()[$addressId])]);
         $cart->update();
-        (new Choice())->save((int) $cart->id, 'POKAZ-LOD01');
+        (new Choice())->save((int) $cart->id, array_values(Points::ofShop()->byCity())[0][0]['code']);
 
-        $module = \Module::getInstanceByName('sandboxblik');
-        $module->validateOrder((int) $cart->id, Payments::waitingOrderState(), $cart->getOrderTotal(), 'BLIK', null, [], null, false, $customer->secure_key);
-        (new Payments())->remember((int) $module->currentOrder, 'pi_test');
+        $isBlik = \Module::isInstalled('sandboxblik');
+        $module = \Module::getInstanceByName($isBlik ? 'sandboxblik' : 'sandboxcard');
+        $state = $isBlik ? Payments::waitingOrderState() : (int) \Configuration::get('PS_OS_PAYMENT');
+        $module->validateOrder((int) $cart->id, $state, $cart->getOrderTotal(), $module->displayName, null, [], null, false, $customer->secure_key);
+        if ($isBlik) {
+            (new Payments())->remember((int) $module->currentOrder, 'pi_test');
+        }
         $order = new \Order((int) $module->currentOrder);
 
         return ['id_customer' => (int) $customer->id, 'id_order' => (int) $order->id, 'id_cart' => (int) $cart->id, 'reference' => $order->reference];

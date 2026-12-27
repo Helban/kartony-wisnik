@@ -1,8 +1,11 @@
 import { execFileSync } from 'node:child_process';
 
-/** Every run comes from one address and would hit the hourly limits of the demo shop after a few rounds. */
+const SHOPS = ['kartony-wisnik', 'cherrybarrow-boxes'];
+
+/** Every run comes from one address and would hit the hourly limits of a demo shop after a few rounds. */
 export default () => {
-  execFileSync('docker', [
-    'compose', 'exec', '-T', 'db', 'mariadb', '-uroot', '-plocal-only', 'prestashop', '-e', 'DELETE FROM ps_demoguard_counter',
-  ]);
+  const running = execFileSync('docker', ['compose', 'ls', '--quiet'], { encoding: 'utf8' }).split('\n');
+  SHOPS.filter((shop) => running.includes(shop)).forEach((shop) => execFileSync('docker', [
+    'compose', '-p', shop, 'exec', '-T', 'db', 'mariadb', '-uroot', '-plocal-only', 'prestashop', '-e', 'DELETE FROM ps_demoguard_counter',
+  ]));
 };

@@ -9,8 +9,9 @@ use KartonyWisnik\SandboxCard\StripeError;
  * Where Stripe sends a customer who has paid. The address proves nothing by itself: Stripe is asked about the payment, and
  * the order is placed only for the cart, the customer and the amount it was made for.
  *
- * Known limit: somebody who pays and closes the page before coming back has no order. In a sandbox no money is lost by
- * that. With real cards a webhook has to place the order.
+ * Known limits: somebody who pays and closes the page before coming back has no order, and a payment for a basket that has
+ * changed is not returned. In a sandbox no money is lost by that. With real cards a webhook has to place the order, and a
+ * refused one needs a refund.
  *
  * @property SandboxCard $module
  *

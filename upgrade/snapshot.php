@@ -24,7 +24,7 @@ const TABLES = [
 /** Columns whose content is compared, by table. */
 const CONTENT = [
     'address' => 'id_customer, firstname, lastname, address1, postcode, city, phone, vat_number',
-    'businessaccounts_application' => 'id_customer, nip, company, status, date_add',
+    'businessaccounts_application' => 'id_customer, tax_number, company, status, date_add',
     'category_lang' => 'id_category, name, description, link_rewrite',
     'cms_lang' => 'id_cms, meta_title, link_rewrite, content',
     'customer' => 'email, passwd, firstname, lastname, company, id_default_group, secure_key',

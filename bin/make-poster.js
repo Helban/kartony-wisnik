@@ -1,9 +1,16 @@
-/** Takes the pictures that stand in for the 3D carton. Run it after a change of the scene, with the shop running. */
+/**
+ * Takes the pictures that stand in for the 3D carton. Run it after a change of the scene, with the shop running:
+ *     node bin/make-poster.js       Kartony Wiśnik, whose pictures come with the module
+ *     node bin/make-poster.js en    Cherrybarrow Boxes, put in place by content/seed.php
+ */
 import { writeFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 
-const SHOP = process.env.SHOP_URL ?? 'http://localhost:8880';
-const PICTURES = 'modules/cartonfinder/views/img';
+const SHOPS = {
+  pl: { url: 'http://localhost:8880', pictures: 'modules/cartonfinder/views/img' },
+  en: { url: 'http://localhost:8890', pictures: 'content/en/brand' },
+};
+const { url: SHOP, pictures: PICTURES } = SHOPS[process.argv[2] ?? 'pl'];
 const SHOTS = [
   { file: 'poster.webp', viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 },
   { file: 'poster-phone.webp', viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 },

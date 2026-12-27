@@ -5,7 +5,7 @@ const zlotys = (text) => Number(text.replace(/[^\d,]/g, '').replace(',', '.'));
 
 const applyForAccount = async (page, email, nip = '123-456-32-18') => {
   await page.goto('/konto-firmowe');
-  const answers = { nip, company: 'Sklep Testowy sp. z o.o.', firstname: 'Anna', lastname: 'Nowak', email, password: 'kartony-na-wtorek-7' };
+  const answers = { tax_number: nip, company: 'Sklep Testowy sp. z o.o.', firstname: 'Anna', lastname: 'Nowak', email, password: 'kartony-na-wtorek-7' };
   for (const [field, answer] of Object.entries(answers)) await page.locator(`.business-form [name="${field}"]`).fill(answer);
   await page.locator('[name="submitApplication"]').click();
 };
@@ -25,7 +25,7 @@ const approve = async (browser, email) => {
 
 test('a wrong tax number stops the application', async ({ page }) => {
   await applyForAccount(page, 'nikt@example.com', '123-456-32-19');
-  await expect(page.locator('#business-nip-note')).toContainText('błędny');
+  await expect(page.locator('#business-tax_number-note')).toContainText('błędny');
   await expect(page.locator('[name="company"]')).toHaveValue('Sklep Testowy sp. z o.o.');
 });
 

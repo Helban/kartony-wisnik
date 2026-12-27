@@ -152,5 +152,12 @@ final class ShopSettings
             }
             \Configuration::updateValue($setting, $file);
         }
+        $posters = glob($this->edition->path('brand/poster*.webp')) ?: [];
+        if ($posters && !is_dir(_PS_IMG_DIR_ . 'cartonfinder')) {
+            mkdir(_PS_IMG_DIR_ . 'cartonfinder', 0755);
+        }
+        foreach ($posters as $poster) {
+            copy($poster, _PS_IMG_DIR_ . 'cartonfinder/' . basename($poster));
+        }
     }
 }
