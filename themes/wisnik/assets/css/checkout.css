@@ -1,0 +1,49 @@
+/* The one-page checkout and the thank-you page. */
+.page-order .wrapper {
+  padding-top: 28px;
+}
+
+/* A guest has no list of addresses to name them in. */
+.one-page-checkout [class*="col"]:has(> [name="alias"], > div > [name="alias"], > [name="invoice_alias"], > div > [name="invoice_alias"]),
+.one-page-checkout .mb-3:has(> [name="alias"], > [name="invoice_alias"]) {
+  display: none;
+}
+
+.one-page-checkout__title {
+  font-size: 1.625rem;
+}
+
+.delivery-option__item {
+  border-color: var(--line);
+}
+
+.delivery-options__list {
+  background: var(--tint);
+}
+
+.delivery-option__price {
+  font-weight: 700;
+}
+
+.locker-choice label {
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.alert-info {
+  --bs-alert-color: var(--ink);
+  --bs-alert-bg: var(--tint);
+  --bs-alert-border-color: var(--line);
+}
+
+.locker-point {
+  margin-block: 22px;
+}
+
+.order-received {
+  margin-bottom: 22px;
+}
+
+.locker-point h3 {
+  font-size: 1.25rem;
+}

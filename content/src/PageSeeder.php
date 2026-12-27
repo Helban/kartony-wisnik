@@ -43,6 +43,7 @@ final class PageSeeder
             $ids[$row['slug']] = (int) $page->id;
         }
         $this->fillIn($directory, $ids);
+        $this->askForConsent($ids['polityka-prywatnosci']);
         \Configuration::updateValue('PS_CONDITIONS', 1);
         \Configuration::updateValue('PS_CONDITIONS_CMS_ID', $ids[self::TERMS]);
 
@@ -66,5 +67,15 @@ final class PageSeeder
             $page->content = [(int) $this->language->id => strtr((string) file_get_contents("$directory/$slug.html"), $addresses)];
             $page->save();
         }
+    }
+
+    /** The one-page checkout goes no further without a consent box, and ps_dataprivacy is the module that adds one. */
+    private function askForConsent(int $privacyPageId): void
+    {
+        $sentence = sprintf(
+            'Znam <a href="%s">politykę prywatności</a>. Dane z zamówienia znikną po 24 godzinach.',
+            (new \Link())->getCMSLink($privacyPageId),
+        );
+        \Configuration::updateValue('CUSTPRIV_MSG_AUTH', [(int) $this->language->id => $sentence], true);
     }
 }

@@ -23,20 +23,36 @@ changed in the panel:
 |---|---|
 | `modules/cartonfinder` | the finder with a 3D carton, sizes of a carton, the parcel locker it needs |
 | `modules/businessaccounts` | company accounts: tax number, approval in the panel, net prices, orders from a list |
+| `modules/lockerdelivery` | a carrier with a list of (made-up) parcel lockers |
+| `modules/sandboxblik` | BLIK through a Stripe sandbox, refuses a live key |
+| `modules/demoguard` | limits, clean-up after a day, notices, the ready company account |
 | `modules/pricenotes` | price tiers in lists, the lowest price of the 30 days before a reduction |
 | `themes/wisnik` | child theme of Hummingbird: colours, header, product page, missing Polish translations |
 | `content` | products, categories, pages and photos with the script that loads them |
 | `bin` | local installation and upkeep |
-| `tests/unit`, `tests/browser` | PHPUnit, Playwright |
+| `tests/unit`, `tests/integration`, `tests/js`, `tests/browser` | PHPUnit, PHPUnit inside the shop, node:test, Playwright |
 
 ## Checks
 
     docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 test
     docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 vendor/bin/php-cs-fixer fix --dry-run --diff
     docker compose exec -e _PS_ROOT_DIR_=/var/www/html -w /repo shop vendor/bin/phpstan analyse --configuration=tests/phpstan/phpstan.neon
+    docker compose exec -u www-data -w /repo shop vendor/bin/phpunit -c tests/integration/phpunit.xml
     npm run lint
     npm test
     npm run test:browser
+
+BLIK shows up in the checkout once the panel (Modules, BLIK, Configure) has the secret key of a Stripe sandbox. The browser
+tests of the checkout need it too.
+
+## On a server
+
+Call the hourly round from cron every 15 minutes: it finishes payments of customers who closed the page, deletes customers,
+orders and carts older than a day and fills the shelves again.
+
+    php modules/demoguard/bin/sweep.php
+
+Mail is switched off with PrestaShop's own setting (Advanced Parameters, E-mail, "Never send emails").
 
 ## Scripts of the carton finder
 
@@ -53,10 +69,14 @@ takes the pictures shown before the 3D code arrives.
 
 - The size in the name of a carton is the size inside. A parcel locker is chosen by the size outside, which is a feature
   of its own; the module writes the locker next to it whenever the product is saved.
-- Width, height and depth of a product are the parcel as it is sent, with cartons folded flat. PrestaShop compares them
-  with the limits of a carrier, so a large carton does not offer a parcel locker.
+- Width, height and depth of a product are the parcel as it is sent, with cartons folded flat, from the shortest side to
+  the longest. PrestaShop compares each with the same limit of a carrier and never turns the parcel, so the order matters.
+  That is how a large carton stops offering a parcel locker.
 - Locker sizes come from inpost.pl, read on 27 December 2026. XS is left out: only the InPost app offers it.
 - Install modules before enabling the theme: it places them in hooks and fails in the console when one is missing.
+- The one-page checkout (0.6.7) shows no delivery and no payment to a guest until a required consent next to the e-mail
+  is ticked, and waits for ever when there is none. `ps_dataprivacy` adds it, so that module has to stay.
 - PrestaShop reads `%count%` in a wording as a plural form and drops a word before a colon. Use another name.
 - 112 of the 378 wordings of Hummingbird 2.1.3 had no Polish translation in the package for 9.2.2 on 27 December 2026.
-  The ones this shop shows are in `themes/wisnik/translations`.
+  The ones this shop shows are in `themes/wisnik/translations`. So are the wordings of `ps_onepagecheckout`: its version
+  0.6.7 ships a Polish file under another domain than its code asks for.

@@ -27,6 +27,9 @@ assets:
       - id: wisnik-pages
         path: assets/css/pages.css
         priority: 240
+      - id: wisnik-checkout
+        path: assets/css/checkout.css
+        priority: 250
   js:
     product:
       - id: wisnik-price-tiers

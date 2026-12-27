@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/lockerdelivery" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="a52ede449fd9acbe09245295197b3190">
+        <source>A carrier with a list of parcel lockers in the checkout.</source>
+        <target>Dostawa z listą paczkomatów w kasie.</target>
+      </trans-unit>
+      <trans-unit id="da9d831a1f171c5f65d5bfd74fc41910">
+        <source>A locker you choose below</source>
+        <target>Punkt wybierzesz z listy poniżej</target>
+      </trans-unit>
+      <trans-unit id="c5824aabdfcfe98d5950818bab0260e6">
+        <source>Parcel locker</source>
+        <target>Paczkomat</target>
+      </trans-unit>
+      <trans-unit id="478e4803d6456a48b38ceae61d09b4c9">
+        <source>Parcel locker delivery</source>
+        <target>Dostawa do paczkomatu</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

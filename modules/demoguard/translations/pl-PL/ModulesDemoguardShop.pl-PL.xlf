@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/demoguard" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="69e446b3bc89da6a7b5068cd4ccfdf5d">
+        <source>%shop% is a demo shop. The company is made up, nothing is ever sent.</source>
+        <target>%shop% to sklep pokazowy. Firma jest wymyślona, niczego nie wysyłamy.</target>
+      </trans-unit>
+      <trans-unit id="f9351663da9c8ea1e1a459cc6de20bfc">
+        <source>A demo shop: nothing is sent and nothing is charged.</source>
+        <target>Sklep pokazowy: nic nie wyślemy i nic nie pobierzemy z konta.</target>
+      </trans-unit>
+      <trans-unit id="8d205355ca43545f985f590e9a0a4098">
+        <source>Come in as a company</source>
+        <target>Wejdź jako firma</target>
+      </trans-unit>
+      <trans-unit id="bc208378bc2ccdb52f24b1028f5b3b07">
+        <source>Fill in for me</source>
+        <target>Wypełnij za mnie</target>
+      </trans-unit>
+      <trans-unit id="fdc886d4b0e5789ac31fbabfe3e8c99f">
+        <source>Only looking around? Come in as a company that is already approved.</source>
+        <target>Tylko się rozglądasz? Wejdź jako firma, która jest już zatwierdzona.</target>
+      </trans-unit>
+      <trans-unit id="f58e1a261f132b7a35b15e129b326690">
+        <source>This is a demo shop and it has had enough for this hour. Come back in the next one.</source>
+        <target>To sklep pokazowy i na tę godzinę ma już dość. Wróć w następnej.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

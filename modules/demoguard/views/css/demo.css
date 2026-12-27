@@ -1,0 +1,26 @@
+.demo-notice {
+  margin: 0;
+  padding: 7px 20px;
+  background: var(--print-deep, #5c0a1d);
+  color: #fff;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.demo-footer {
+  margin: 0;
+}
+
+.demo-company {
+  margin-top: 22px;
+  border-top: 2px dashed #dcc7ae;
+  padding-top: 18px;
+}
+
+.demo-company p {
+  margin-bottom: 12px;
+}
+
+.demo-fill {
+  margin-bottom: 22px;
+}

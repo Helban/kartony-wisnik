@@ -10,6 +10,10 @@
         <source>Return notes</source>
         <target>Uwagi do zwrotu</target>
       </trans-unit>
+      <trans-unit id="7cb32e708d6b961d476baced73d362bb">
+        <source>VAT number</source>
+        <target>NIP</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

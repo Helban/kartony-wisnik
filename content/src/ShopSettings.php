@@ -34,13 +34,21 @@ final class ShopSettings
         'PS_DISPLAY_MANUFACTURERS' => 0,
         'PS_QUICK_VIEW' => 0,
         'PS_NB_DAYS_NEW_PRODUCT' => 0,
+        'PS_ONE_PAGE_CHECKOUT_ENABLED' => 1,
+        'PS_SHIPPING_HANDLING' => 0,
+        'PS_INVOICE' => 0,
+        'PS_CUSTOMER_OPTIN' => 0,
+        'PS_CUSTOMER_SERVICE_FILE_UPLOAD' => 0,
+        // PrestaShop's own switch: no mail leaves a demo shop.
+        'PS_MAIL_METHOD' => \Mail::METHOD_DISABLE,
     ];
     /** Hummingbird installs more modules than this shop needs. */
     private const CORE_MODULES = [
-        'contactform', 'gsitemap', 'ps_customersignin', 'ps_customtext', 'ps_facetedsearch', 'ps_linklist',
+        'contactform', 'gsitemap', 'ps_customersignin', 'ps_customtext', 'ps_dataprivacy', 'ps_facetedsearch', 'ps_linklist',
         'ps_mainmenu', 'ps_onepagecheckout', 'ps_searchbar', 'ps_shoppingcart',
     ];
     private const OWN_AUTHOR = 'helban.dev';
+    private const ADDRESS_FORMAT = "firstname lastname\ncompany\nvat_number\naddress1\npostcode city\nCountry:name\nphone";
     private const TRANSLATED = ['PS_LABEL_IN_STOCK_PRODUCTS'];
 
     public function __construct(private readonly string $brandDirectory)
@@ -104,6 +112,7 @@ final class ShopSettings
         \Configuration::updateValue('PS_COUNTRY_DEFAULT', $poland);
         \Db::getInstance()->update('country', ['active' => 0], 'id_country != ' . $poland);
         \Db::getInstance()->update('country', ['active' => 1], 'id_country = ' . $poland);
+        \Db::getInstance()->update('address_format', ['format' => pSQL(self::ADDRESS_FORMAT)], 'id_country = ' . $poland);
     }
 
     private function placeBrandFiles(): void

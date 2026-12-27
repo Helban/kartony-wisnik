@@ -12,6 +12,7 @@ use KartonyWisnik\CartonFinder\ExtraProduct;
 use KartonyWisnik\Content\AddressSeeder;
 use KartonyWisnik\Content\Catalogue;
 use KartonyWisnik\Content\CategorySeeder;
+use KartonyWisnik\Content\DeliverySeeder;
 use KartonyWisnik\Content\FeatureBook;
 use KartonyWisnik\Content\FilterSeeder;
 use KartonyWisnik\Content\HomePageSeeder;
@@ -19,13 +20,14 @@ use KartonyWisnik\Content\PageSeeder;
 use KartonyWisnik\Content\PriceSeeder;
 use KartonyWisnik\Content\ProductSeeder;
 use KartonyWisnik\Content\ShopSettings;
+use KartonyWisnik\Content\Vat;
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
 require getcwd() . '/config/config.inc.php';
-foreach (['businessaccounts', 'cartonfinder', 'pricenotes'] as $module) {
+foreach (['businessaccounts', 'cartonfinder', 'lockerdelivery', 'pricenotes'] as $module) {
     require_once _PS_MODULE_DIR_ . $module . '/vendor/autoload.php';
 }
 spl_autoload_register(static function (string $class): void {
@@ -36,7 +38,7 @@ spl_autoload_register(static function (string $class): void {
 });
 
 if (!isset($kernel)) {
-    $kernelClass = class_exists(AdminKernel::class) ? AdminKernel::class : AppKernel::class;
+    $kernelClass = class_exists(AdminKernel::class) ? AdminKernel::class : 'AppKernel'; // the one of 8.2
     $kernel = new $kernelClass('prod', false);
     $kernel->boot();
 }
@@ -53,7 +55,7 @@ Configuration::updateValue(CartonFeatures::INSIDE, $features->featureId('Wymiar 
 Configuration::updateValue(CartonFeatures::OUTSIDE, $features->featureId('Wymiar z zewnątrz'));
 Configuration::updateValue(CartonFeatures::LOCKER, $features->featureId('Najmniejsza skrytka paczkomatu'));
 $categories = (new CategorySeeder($language))->seed($catalogue->categories());
-$products = new ProductSeeder($language, $features, $categories, __DIR__ . '/photos');
+$products = new ProductSeeder($language, Vat::rulesId(), $features, $categories, __DIR__ . '/photos');
 $prices = new PriceSeeder();
 $seeded = [];
 foreach ($catalogue->products() as $row) {
@@ -68,6 +70,7 @@ foreach ($seeded as [$product, $references]) {
 ExtraProduct::Tape->save((int) Product::getIdByReference('TP-BR-50'), 66);
 ExtraProduct::Filler->save((int) Product::getIdByReference('WP-NA-100'), 100);
 (new FilterSeeder($features))->seed($catalogue->categories(), $categories);
+(new DeliverySeeder($language, Vat::rulesId()))->seed(__DIR__ . '/data/deliveries.json');
 (new AddressSeeder($language))->seed();
 $pages = (new PageSeeder($language))->seed(__DIR__ . '/pages');
 (new HomePageSeeder($language, __DIR__ . '/home'))->seed($categories, $pages);

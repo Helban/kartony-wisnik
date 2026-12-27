@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/demoguard" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="dfbd2a3c5b39b8a63ddc2da19258e4dc">
+        <source>Demo shop guard</source>
+        <target>Ochrona sklepu pokazowego</target>
+      </trans-unit>
+      <trans-unit id="7e51bfef8934a9e3840fbed21a75f255">
+        <source>Limits orders and accounts, deletes what visitors leave after a day and says on every page that this is a demo.</source>
+        <target>Ogranicza zamówienia i konta, kasuje po dobie to, co zostawili goście, i na każdej stronie mówi, że to pokaz.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

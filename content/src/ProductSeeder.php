@@ -8,20 +8,18 @@ namespace KartonyWisnik\Content;
 final class ProductSeeder
 {
     private const STOCK = 5000;
-    private const VAT_PERCENT = 23;
 
     private readonly int $languageId;
-    private readonly int $taxRulesId;
 
     /** @param array<string, int> $categories category ids by key */
     public function __construct(
         \Language $language,
+        private readonly int $taxRulesId,
         private readonly FeatureBook $features,
         private readonly array $categories,
         private readonly string $photoDirectory,
     ) {
         $this->languageId = (int) $language->id;
-        $this->taxRulesId = $this->findTaxRules();
     }
 
     /** @param ProductRow $row */
@@ -38,8 +36,11 @@ final class ProductSeeder
         $product->id_tax_rules_group = $this->taxRulesId;
         $product->price = PriceSeeder::net($row['prices'][0]);
         $product->weight = $row['weight_kg'];
-        // The parcel as it is sent, cartons folded flat: PrestaShop compares it with the size limits of the carriers.
-        [$product->width, $product->height, $product->depth] = $row['package_cm'];
+        // The parcel as it is sent, cartons folded flat. PrestaShop compares width with width and height with height,
+        // without turning the parcel, so the sides go in from the shortest, like the limits of the carriers.
+        $sides = $row['package_cm'];
+        sort($sides);
+        [$product->width, $product->height, $product->depth] = $sides;
         $product->state = \Product::STATE_SAVED;
         $product->active = true;
         $product->save();
@@ -62,20 +63,6 @@ final class ProductSeeder
         $product->deleteAccessories();
         $ids = array_map(static fn (string $reference): int => (int) \Product::getIdByReference($reference), $references);
         $product->changeAccessories(array_values(array_diff($ids, [(int) $product->id])));
-    }
-
-    private function findTaxRules(): int
-    {
-        $address = new \Address();
-        $address->id_country = (int) \Configuration::get('PS_COUNTRY_DEFAULT');
-        foreach (\TaxRulesGroup::getTaxRulesGroups() as $group) {
-            $rate = \TaxManagerFactory::getManager($address, (int) $group['id_tax_rules_group'])->getTaxCalculator()->getTotalRate();
-            if ((int) $rate === self::VAT_PERCENT) {
-                return (int) $group['id_tax_rules_group'];
-            }
-        }
-
-        throw new \RuntimeException('No tax rule with ' . self::VAT_PERCENT . '% for the default country');
     }
 
     private function placePhoto(\Product $product, string $file, string $caption): void

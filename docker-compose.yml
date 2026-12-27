@@ -39,6 +39,9 @@ services:
       - shop:/var/www/html
       - ./modules/businessaccounts:/var/www/html/modules/businessaccounts
       - ./modules/cartonfinder:/var/www/html/modules/cartonfinder
+      - ./modules/demoguard:/var/www/html/modules/demoguard
+      - ./modules/lockerdelivery:/var/www/html/modules/lockerdelivery
+      - ./modules/sandboxblik:/var/www/html/modules/sandboxblik
       - ./modules/pricenotes:/var/www/html/modules/pricenotes
       - ./themes/wisnik:/var/www/html/themes/wisnik
       - .:/repo

@@ -4,7 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 readonly DOMAIN="localhost:8880"
-readonly CORE_MODULES="contactform,ps_contactinfo,ps_customeraccountlinks,ps_customersignin,ps_customtext,ps_facetedsearch,ps_linklist,ps_mainmenu,ps_onepagecheckout,ps_searchbar,ps_shoppingcart,gsitemap"
+readonly CORE_MODULES="contactform,ps_contactinfo,ps_customersignin,ps_customtext,ps_dataprivacy,ps_facetedsearch,ps_linklist,ps_mainmenu,ps_onepagecheckout,ps_searchbar,ps_shoppingcart,gsitemap"
 
 in_shop() {
   docker compose exec -T -u www-data shop "$@"

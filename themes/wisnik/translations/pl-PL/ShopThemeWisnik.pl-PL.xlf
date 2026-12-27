@@ -58,6 +58,10 @@
         <source>The more pieces, the lower the price</source>
         <target>Im więcej sztuk, tym niższa cena</target>
       </trans-unit>
+      <trans-unit id="6f1bd26f8a612b03db23aa140f4848fc">
+        <source>We have your order</source>
+        <target>Mamy Twoje zamówienie</target>
+      </trans-unit>
       <trans-unit id="712fd45b420265c2a283bb956d98cef3">
         <source>from %quantity%</source>
         <target>od %quantity%</target>

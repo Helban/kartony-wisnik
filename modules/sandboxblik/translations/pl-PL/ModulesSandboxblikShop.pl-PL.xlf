@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/sandboxblik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="0e0aaf7248d743c50bff564265473850">
+        <source>A BLIK code has six digits. Here any will do, for example 123456.</source>
+        <target>Kod BLIK ma sześć cyfr. Tu może być dowolny, na przykład 123456.</target>
+      </trans-unit>
+      <trans-unit id="d2171f86cc8b21fe0168a719d39d2999">
+        <source>BLIK</source>
+        <target>BLIK</target>
+      </trans-unit>
+      <trans-unit id="91d1fc4990d4fff923bde3c6c70b7e16">
+        <source>BLIK code</source>
+        <target>Kod BLIK</target>
+      </trans-unit>
+      <trans-unit id="590687752176aa4c354309624529b27c">
+        <source>Paid. In a real shop we would start packing now.</source>
+        <target>Zapłacone. W prawdziwym sklepie zaczęlibyśmy teraz pakować.</target>
+      </trans-unit>
+      <trans-unit id="402018f966ec172f5e6f5c69ae7baba6">
+        <source>The bank refused the payment. Place the order again with a new code.</source>
+        <target>Bank odrzucił płatność. Złóż zamówienie jeszcze raz z nowym kodem.</target>
+      </trans-unit>
+      <trans-unit id="390f9b7aaffbe6c38c82bbf0b263e9e9">
+        <source>The test bank did not answer. Try again in a moment.</source>
+        <target>Testowy bank nie odpowiedział. Spróbuj za chwilę.</target>
+      </trans-unit>
+      <trans-unit id="9bc13124d33c5b2e529663c8c6406385">
+        <source>This is a test payment. Type any six digits, for example 123456. Do not open the app of your bank, no money will leave your account.</source>
+        <target>To płatność testowa. Wpisz dowolne sześć cyfr, na przykład 123456. Nie otwieraj aplikacji banku, z konta nic nie zniknie.</target>
+      </trans-unit>
+      <trans-unit id="a4561a808122156d8ffebc8d5a57a429">
+        <source>Your code is accepted. We are waiting for the bank, it takes about 20 seconds.</source>
+        <target>Kod przyjęty. Czekamy na bank, to trwa około 20 sekund.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

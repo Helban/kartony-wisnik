@@ -1,0 +1,38 @@
+.blik-form {
+  max-width: 460px;
+}
+
+.blik-form label {
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.blik-form input[name="blik_code"] {
+  max-width: 220px;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+.blik-status {
+  border-radius: 6px;
+  padding: 22px 26px;
+  background: var(--tint, #fbf5ee);
+}
+
+.blik-status h3,
+.blik-status p {
+  margin: 0;
+}
+
+.blik-status p {
+  margin-top: 6px;
+}
+
+.blik-status[data-state="paid"] {
+  background: #e3f1e6;
+}
+
+.blik-status[data-state="failed"] {
+  background: #f9e1e4;
+}

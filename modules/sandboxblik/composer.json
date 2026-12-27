@@ -1,0 +1,17 @@
+{
+    "name": "kartony-wisnik/sandboxblik",
+    "description": "BLIK through a Stripe sandbox, for a demo or a test shop",
+    "license": "AFL-3.0",
+    "type": "prestashop-module",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "KartonyWisnik\\SandboxBlik\\": "src/"
+        }
+    },
+    "config": {
+        "prepend-autoloader": false
+    }
+}

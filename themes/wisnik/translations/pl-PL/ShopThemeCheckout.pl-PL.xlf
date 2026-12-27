@@ -38,6 +38,10 @@
         <source>Gift(s)</source>
         <target>Prezent</target>
       </trans-unit>
+      <trans-unit id="823e713a0e72b5dc3d75a71a7bbc6274">
+        <source>I agree to the [terms of service] and will adhere to them unconditionally.</source>
+        <target>Akceptuję [regulamin].</target>
+      </trans-unit>
       <trans-unit id="a1d0ec6d56f8833a078b5a7ac4caf2d4">
         <source>Minimum</source>
         <target>Minimum</target>

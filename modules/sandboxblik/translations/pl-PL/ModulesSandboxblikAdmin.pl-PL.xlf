@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/sandboxblik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="7362e9c6b63eaa1d9c44be50b464f60b">
+        <source>A test key is saved. Paste another one to replace it.</source>
+        <target>Klucz testowy jest zapisany. Wklej inny, żeby go zamienić.</target>
+      </trans-unit>
+      <trans-unit id="7ab635bcbfd06e0cb90a40415cb2d4c2">
+        <source>BLIK (test mode)</source>
+        <target>BLIK (tryb testowy)</target>
+      </trans-unit>
+      <trans-unit id="2d80783c271febb21c5c07d9208f8ad6">
+        <source>BLIK shows up in the checkout once you paste a test key.</source>
+        <target>BLIK pojawi się w kasie, gdy wkleisz klucz testowy.</target>
+      </trans-unit>
+      <trans-unit id="0f1516196121282d5a5434ace0742e11">
+        <source>BLIK through a Stripe sandbox. It refuses a live key, so it never takes money.</source>
+        <target>BLIK przez piaskownicę Stripe. Odrzuca prawdziwy klucz, więc nigdy nie pobierze pieniędzy.</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target>Zapisz</target>
+      </trans-unit>
+      <trans-unit id="9f4b9b01d7ea533b0bc2473e03ddfcf6">
+        <source>Secret test key</source>
+        <target>Tajny klucz testowy</target>
+      </trans-unit>
+      <trans-unit id="841d399e0b81e35037dc4edcfc4eabb6">
+        <source>Stripe sandbox</source>
+        <target>Piaskownica Stripe</target>
+      </trans-unit>
+      <trans-unit id="b0ac3397b26949363be3574c84f60c4b">
+        <source>The key is saved.</source>
+        <target>Klucz zapisany.</target>
+      </trans-unit>
+      <trans-unit id="55875eb70711975b5bc1d56e5c29c158">
+        <source>This is not a Stripe test key. It starts with "sk_test_" or "rk_test_".</source>
+        <target>To nie jest testowy klucz Stripe. Taki klucz zaczyna się od „sk_test_” albo „rk_test_”.</target>
+      </trans-unit>
+      <trans-unit id="14a1149c89b89858d1f8608a41a03677">
+        <source>Waiting for BLIK</source>
+        <target>Czeka na BLIK</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -13,8 +13,12 @@
         "psr-4": {
             "KartonyWisnik\\BusinessAccounts\\": "modules/businessaccounts/src/",
             "KartonyWisnik\\CartonFinder\\": "modules/cartonfinder/src/",
+            "KartonyWisnik\\DemoGuard\\": "modules/demoguard/src/",
+            "KartonyWisnik\\LockerDelivery\\": "modules/lockerdelivery/src/",
             "KartonyWisnik\\PriceNotes\\": "modules/pricenotes/src/",
-            "KartonyWisnik\\Tests\\": "tests/unit/"
+            "KartonyWisnik\\SandboxBlik\\": "modules/sandboxblik/src/",
+            "KartonyWisnik\\Tests\\": "tests/unit/",
+            "KartonyWisnik\\Tests\\Integration\\": "tests/integration/"
         }
     },
     "scripts": {
