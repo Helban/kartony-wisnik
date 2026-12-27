@@ -15,7 +15,7 @@ final class Applications
             'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . self::TABLE . '` (
                 `id_application` INT UNSIGNED NOT NULL AUTO_INCREMENT,
                 `id_customer` INT UNSIGNED NOT NULL,
-                `tax_number` CHAR(10) NOT NULL,
+                `tax_number` VARCHAR(15) NOT NULL,
                 `company` VARCHAR(255) NOT NULL,
                 `status` VARCHAR(10) NOT NULL,
                 `date_add` DATETIME NOT NULL,

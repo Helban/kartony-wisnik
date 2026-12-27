@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const BOX = '/5-cardboard-box-30-x-20-x-15-cm.html';
-const START = ['/', '/3-cardboard-boxes', BOX, '/trade-account', '/contact-us', '/login', '/basket?action=show', '/search?s=chair', '/no-such-page'];
+const START = ['/', '/3-cardboard-boxes', '/4-tape', '/5-void-fill', '/6-mailers', BOX, '/trade-account', '/contact-us', '/login', '/basket?action=show', '/search?s=chair', '/no-such-page'];
 /** Polish letters, and words that belong to the other shop or to American English. */
 const FOREIGN = /\S*[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]\S*|\b(carts?|cartons?|pcs|BLIK|NIP|tax (in|ex)cl|taxes)\b/i;
 
@@ -12,6 +12,9 @@ const everyWordOf = (page) => page.evaluate(() => [
     ['aria-label', 'title', 'placeholder', 'alt'].map((name) => element.getAttribute(name)))),
 ].filter(Boolean).join('\n'));
 
+/** Links that sign the company out or take a product out of the basket. */
+const CHANGES_SOMETHING = /mylogout|[?&](delete|update|op)=/;
+
 const pounds = (text) => Number(text.replace(/[^\d.]/g, ''));
 
 test('every page speaks British English and every link leads somewhere', async ({ page, request }) => {
@@ -19,6 +22,7 @@ test('every page speaks British English and every link leads somewhere', async (
   const addresses = new Set();
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en-GB');
+  await expect(page.locator('.shop-credit a')).toHaveAttribute('href', 'https://helban.dev/en/');
   const texts = await page.locator('footer a[href*="/content/"]').evaluateAll((all) => all.map((link) => link.getAttribute('href')));
   expect(texts).toHaveLength(6);
   for (const start of [...START, ...texts]) {
@@ -69,8 +73,13 @@ test.describe('trade accounts', () => {
       await page.goto(address);
       await page.waitForLoadState('networkidle');
       expect((await everyWordOf(page)).match(FOREIGN)?.[0], `on ${address}`).toBeUndefined();
+      const links = await page.locator('a[href]').evaluateAll((all) => all.map((link) => link.href).filter((href) => href.startsWith(window.location.origin)));
+      for (const link of new Set(links.filter((href) => !CHANGES_SOMETHING.test(href)).map((href) => href.split('#')[0]))) {
+        expect((await page.request.get(link)).status(), `${link}, on ${address}`).toBeLessThan(400);
+      }
     }
     await page.goto('/order');
+    await expect(page.locator('.opc-address-item').first()).toContainText('Leeds LS1 4CV');
     const withVat = page.locator('.js-cart-summary-totals .cart-summary__line', { hasText: 'inc. VAT' }).locator('.cart-summary__value');
     await expect(page.locator('#opc-pay-amount')).toHaveText(await withVat.textContent());
   });

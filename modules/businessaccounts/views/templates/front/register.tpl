@@ -19,6 +19,8 @@
           <input type="hidden" name="token" value="{$static_token}">
           {if $tax_country === 'GB'}
             {include file='module:businessaccounts/views/templates/front/field.tpl' name='tax_number' label={l s='VAT number' d='Modules.Businessaccounts.Shop'} autocomplete='off' hint={l s='Nine digits, with or without GB.' d='Modules.Businessaccounts.Shop'}}
+          {elseif $tax_country === ''}
+            {include file='module:businessaccounts/views/templates/front/field.tpl' name='tax_number' label={l s='Tax number' d='Modules.Businessaccounts.Shop'} autocomplete='off'}
           {else}
             {include file='module:businessaccounts/views/templates/front/field.tpl' name='tax_number' label={l s='Tax number (NIP)' d='Modules.Businessaccounts.Shop'} autocomplete='off' inputmode='numeric' hint={l s='Ten digits, with or without dashes.' d='Modules.Businessaccounts.Shop'}}
           {/if}
@@ -41,7 +43,11 @@
         <li>{l s='Lower prices, and one more price break for the largest orders.' d='Modules.Businessaccounts.Shop'}</li>
         <li>{l s='A whole order pasted from a spreadsheet or uploaded as a CSV file.' d='Modules.Businessaccounts.Shop'}</li>
       </ul>
-      <p>{l s='We check that the digits of the number add up, but we don\'t look it up with HMRC. Someone from the shop approves each account.' d='Modules.Businessaccounts.Shop'}</p>
+      {if $tax_country === ''}
+        <p>{l s='Someone from the shop checks the number and approves each account.' d='Modules.Businessaccounts.Shop'}</p>
+      {else}
+        <p>{l s='We check that the digits of the number add up, but we don\'t look it up with HMRC. Someone from the shop approves each account.' d='Modules.Businessaccounts.Shop'}</p>
+      {/if}
       {hook h='displayBusinessAccountEntry'}
     </aside>
   </div>

@@ -164,7 +164,7 @@ class LockerDelivery extends CarrierModule
         if (!$point) {
             return '';
         }
-        $this->context->smarty->assign('locker_point', $point);
+        $this->context->smarty->assign('locker_point', $point + ['address' => $this->points()->addressOf($point)]);
 
         return $this->fetch('module:lockerdelivery/views/templates/hook/' . $template);
     }

@@ -35,7 +35,7 @@
   <div class="container">
     <form class="carton-finder__slip js-finder-slip" action="{$urls.pages.cart}" method="post">
       <div>
-        <h2><a class="js-finder-name" href="#kartony"></a></h2>
+        <h2><a class="js-finder-name" href="#all-sizes"></a></h2>
         <p class="js-finder-locker"></p>
       </div>
       <div class="carton-finder__count">

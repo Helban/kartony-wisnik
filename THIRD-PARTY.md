@@ -2,7 +2,7 @@
 
 | What | Where | Licence |
 |---|---|---|
-| Templates copied from Hummingbird 2.1.3 by PrestaShop and changed | `themes/wisnik/templates`, `themes/wisnik/modules` | AFL-3.0 |
+| Templates copied from Hummingbird 2.1.3 and ps_onepagecheckout 0.6.7 by PrestaShop and changed | `themes/wisnik/templates`, `themes/wisnik/modules` | AFL-3.0 |
 | three.js 0.188 | bundled into `modules/cartonfinder/views/js/dist` | MIT |
 | Rubik, cut down to the letters of Polish and English | `themes/wisnik/assets/fonts/rubik-pl.woff2` | SIL OFL 1.1, text in `rubik-OFL.txt` |
 | Material Icons by Google, cut down to the icons in use | `themes/wisnik/assets/fonts/material-icons-shop.woff2` | Apache-2.0 |

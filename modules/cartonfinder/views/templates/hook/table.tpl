@@ -1,4 +1,4 @@
-<section class="carton-table" id="kartony">
+<section class="carton-table" id="all-sizes">
   <div class="container">
     <div class="carton-table__head">
       <h2>{l s='All our boxes at a glance' d='Modules.Cartonfinder.Shop'}</h2>

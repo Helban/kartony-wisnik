@@ -38,6 +38,10 @@
         <source>Copy two columns from Excel or Google Sheets, or put a semicolon between them.</source>
         <target>Skopiuj dwie kolumny z Excela albo Arkuszy Google lub rozdziel je średnikiem.</target>
       </trans-unit>
+      <trans-unit id="82381c14af76753a0c936bb3d59ddb78">
+        <source>Enter the tax number of your company.</source>
+        <target>Wpisz numer podatkowy firmy.</target>
+      </trans-unit>
       <trans-unit id="dac41d50c9cbe6da4d9a7de021fa05ff">
         <source>Enter your company name.</source>
         <target>Podaj nazwę firmy.</target>
@@ -101,6 +105,14 @@
       <trans-unit id="694e8d1f2ee056f98ee488bdc4982d73">
         <source>Quantity</source>
         <target>Sztuk</target>
+      </trans-unit>
+      <trans-unit id="6b7d0c62538479d6b9646944e3211c35">
+        <source>Someone from the shop checks the number and approves each account.</source>
+        <target>Numer sprawdza ktoś ze sklepu i to on zatwierdza każde konto.</target>
+      </trans-unit>
+      <trans-unit id="4e04a590ebee4f45e699ed0a71701967">
+        <source>Tax number</source>
+        <target>Numer podatkowy</target>
       </trans-unit>
       <trans-unit id="d574ea07cd6070540b5d38f0f7fb1be7">
         <source>Tax number (NIP)</source>

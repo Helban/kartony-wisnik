@@ -15,6 +15,6 @@ function upgrade_module_1_1_0(BusinessAccounts $module): bool
     }
 
     return Db::getInstance()->execute(
-        "ALTER TABLE `$table` CHANGE `nip` `tax_number` CHAR(10) NOT NULL, DROP KEY `nip`, ADD KEY `tax_number` (`tax_number`)"
+        "ALTER TABLE `$table` CHANGE `nip` `tax_number` VARCHAR(15) NOT NULL, DROP KEY `nip`, ADD KEY `tax_number` (`tax_number`)"
     );
 }

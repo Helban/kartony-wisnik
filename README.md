@@ -108,7 +108,8 @@ takes the pictures shown before the 3D code arrives. With `en` it takes them in 
 - three.js loads on the first sign of life (pointer, key, scroll). Until then, and without WebGL 2, a picture stands in.
 - Tape and filling in the finder are never ticked for the customer.
 - Companies have their own customer group with net prices. Approval adds a customer to it, refusal takes them out.
-- The check digit of a tax number is verified, no office is asked about it. A shop checks the number of its own country.
+- The check digit of a tax number is verified, no office is asked about it. The module knows Polish and British numbers. In
+  another country it takes any number that is long enough, and the person who approves the account has to look at it.
 - The one-page checkout writes on its button the total as the customer group sees it, for a company without tax.
   `modules/businessaccounts/views/js/pay-amount.js` puts there what will be paid.
 - An order paid by card is placed when the customer comes back from Stripe. Somebody who pays and closes the page leaves a

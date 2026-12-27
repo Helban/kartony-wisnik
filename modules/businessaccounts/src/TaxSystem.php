@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace KartonyWisnik\BusinessAccounts;
 
-/** Countries whose tax numbers the module can check. The one the shop is in decides. */
+/** Whose tax numbers the shop asks for. The country the shop is in decides. */
 enum TaxSystem: string
 {
     case Poland = 'PL';
     case Britain = 'GB';
+    case Elsewhere = '';
 
-    /** A shop in any other country is asked for a British number until its own is added here. */
     public static function ofShop(): self
     {
-        return self::tryFrom((string) \Country::getIsoById((int) \Configuration::get('PS_COUNTRY_DEFAULT'))) ?? self::Britain;
+        return self::tryFrom((string) \Country::getIsoById((int) \Configuration::get('PS_COUNTRY_DEFAULT'))) ?? self::Elsewhere;
     }
 
     public function read(string $text): ?TaxNumber
@@ -21,6 +21,7 @@ enum TaxSystem: string
         return match ($this) {
             self::Poland => Nip::fromText($text),
             self::Britain => GbVatNumber::fromText($text),
+            self::Elsewhere => UncheckedTaxNumber::fromText($text),
         };
     }
 }

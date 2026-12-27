@@ -41,6 +41,7 @@ final class Registration
             $this->errors['tax_number'] = match ($system) {
                 TaxSystem::Poland => $this->translator->trans('This number is not right. Check the digits, a NIP has ten of them.', [], 'Modules.Businessaccounts.Shop'),
                 TaxSystem::Britain => $this->translator->trans('This VAT number is not right. Check the digits, there are nine of them.', [], 'Modules.Businessaccounts.Shop'),
+                TaxSystem::Elsewhere => $this->translator->trans('Enter the tax number of your company.', [], 'Modules.Businessaccounts.Shop'),
             };
         }
         if ($this->entered['company'] === '' || !\Validate::isGenericName($this->entered['company'])) {
