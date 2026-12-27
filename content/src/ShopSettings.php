@@ -49,6 +49,8 @@ final class ShopSettings
         'contactform', 'gsitemap', 'ps_customersignin', 'ps_customtext', 'ps_dataprivacy', 'ps_facetedsearch', 'ps_linklist',
         'ps_mainmenu', 'ps_onepagecheckout', 'ps_searchbar', 'ps_shoppingcart',
     ];
+    private const HOME_TITLE = 'Kartony Wiśnik: dobierz karton do swojej rzeczy';
+    private const HOME_DESCRIPTION = 'Wpisz wymiary swojej rzeczy, a sklep pokaże pasujący karton i skrytkę paczkomatu. Sklep pokazowy na PrestaShop, niczego nie wysyła.';
     private const OWN_AUTHOR = 'helban.dev';
     private const ADDRESS_FORMAT = "firstname lastname\ncompany\nvat_number\naddress1\npostcode city\nCountry:name\nphone";
     private const TRANSLATED = ['PS_LABEL_IN_STOCK_PRODUCTS'];
@@ -71,6 +73,7 @@ final class ShopSettings
             \Configuration::updateValue($name, in_array($name, self::TRANSLATED, true) ? [$language->id => $setting] : $setting);
         }
         $this->placeBrandFiles();
+        $this->describeHomePage((int) $language->id);
 
         return $language;
     }
@@ -94,6 +97,14 @@ final class ShopSettings
                 (new \Language((int) $row['id_lang']))->delete();
             }
         }
+    }
+
+    private function describeHomePage(int $languageId): void
+    {
+        $home = new \Meta((int) \Meta::getMetaByPage('index', $languageId)['id_meta']);
+        $home->title = [$languageId => self::HOME_TITLE];
+        $home->description = [$languageId => self::HOME_DESCRIPTION];
+        $home->save();
     }
 
     private function sellInPoland(): void

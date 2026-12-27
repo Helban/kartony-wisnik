@@ -26,8 +26,9 @@ Unpack `autoupgrade` into `modules/` of the shop, then in its root directory:
 | One-page checkout | `php bin/console prestashop:module install ps_onepagecheckout`, then `PS_ONE_PAGE_CHECKOUT_ENABLED` = 1 | |
 | Open the shop | `php bin/console prestashop:config set PS_SHOP_ENABLE --value=1` | |
 
-Run `snapshot.php` again and compare. It lists the rows of 22 tables and the prices of all products for a visitor and for a
-company at five quantities. After the update all 107 lines were the same as before, in both rehearsals.
+Run `snapshot.php` again and compare. It lists the number of rows in 22 tables, a hash of the columns that matter in 14 of
+them, and the prices of all products for a visitor and for a company at five quantities. After the update and after the
+change of theme all 121 lines were the same as before.
 
 Then `cartonfinder` and `businessaccounts` were removed and uploaded again as ZIP files in the panel of 9.2.2, and an order
 was placed and paid with test BLIK under the new theme.
@@ -46,7 +47,7 @@ was placed and paid with test BLIK under the new theme.
 4. **The one-page checkout is not turned on either.** The module arrives with the files of 9.2, not installed. It also waits
    for ever without a required consent next to the e-mail, so `ps_dataprivacy` has to be active.
 5. **"Uncertain modules".** The assistant asks the PrestaShop Marketplace about every module and gets an error for those that
-   were never sold there. It left all six of ours installed and working, but it tells nothing about them: only a rehearsal
+   were never sold there. These are the only warnings of the update itself. It left all six of ours installed and working, but it tells nothing about them: only a rehearsal
    like this one does.
 6. **"Not officially supported".** The assistant says so about 9.2.2 and offers it only in the `online` channel, not as the
    recommended one.

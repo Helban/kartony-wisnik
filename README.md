@@ -3,6 +3,10 @@
 A PrestaShop 9.2 shop with packaging, in Polish: a child theme of Hummingbird and its own modules. A portfolio piece by
 [helban.dev](https://helban.dev). The company does not exist and nothing is ever sent.
 
+## Modules
+
+The modules need PHP 8.1 or newer. PrestaShop 8.2 runs on 7.2 to 8.1, so there it has to be 8.1. `bin/build-zips.sh` packs them for the panel.
+
 ## Run it
 
     npm ci

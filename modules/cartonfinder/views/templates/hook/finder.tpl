@@ -16,7 +16,7 @@
     </div>
     <div class="carton-finder__scene js-finder-stage">
       <picture class="carton-finder__picture js-stage-picture">
-        <source media="(width < 820px)" srcset="{$picture_url}poster-phone.webp?v={$version}" width="780" height="800">
+        <source media="(width < 820px)" srcset="{$picture_url}poster-phone.webp?v={$version}" width="780" height="744">
         <img src="{$picture_url}poster.webp?v={$version}" width="1430" height="930" alt="{l s='A carton with your item inside' d='Modules.Cartonfinder.Shop'}" fetchpriority="high">
       </picture>
       <div class="carton-finder__stage js-stage-canvas"></div>

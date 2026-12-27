@@ -22,6 +22,14 @@
         <source>Change quantity of %product_name%</source>
         <target>Zmień liczbę sztuk: %product_name%</target>
       </trans-unit>
+      <trans-unit id="6ff063fbc860a79759a7369ac32cee22">
+        <source>Checkout</source>
+        <target>Zamówienie</target>
+      </trans-unit>
+      <trans-unit id="d3d2e617335f08df83599665eef8a418">
+        <source>Close</source>
+        <target>Zamknij</target>
+      </trans-unit>
       <trans-unit id="400424605605bde572bf8e517998b492">
         <source>Continue to %step_title%</source>
         <target>Dalej: %step_title%</target>

@@ -227,7 +227,11 @@
   }
 
   .carton-finder__ask {
-    padding-block: 30px 0;
+    padding-block: 20px 0;
+  }
+
+  .carton-finder__sides {
+    margin-top: 20px;
   }
 
   .carton-finder__sides label {
@@ -239,7 +243,7 @@
   }
 
   .carton-finder__scene {
-    height: 400px;
+    height: 372px;
     margin-inline: -20px;
   }
 
@@ -273,10 +277,20 @@
 @media (width < 560px) {
   .carton-finder__fit {
     min-height: 3em;
+    margin-block: 10px 8px;
+    font-size: 1.1875rem;
   }
 
+  /* One line to swipe through: a second one would push the carton off the first screen. */
   .carton-finder__others {
-    align-content: start;
-    min-height: 87px;
+    flex-wrap: nowrap;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .carton-finder__others button {
+    flex: none;
   }
 }

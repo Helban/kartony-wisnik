@@ -58,7 +58,10 @@ final class PageSeeder
     private function fillIn(string $directory, array $ids): void
     {
         $link = new \Link();
-        $addresses = ['{company}' => (string) parse_url($link->getModuleLink('businessaccounts', 'register'), PHP_URL_PATH)];
+        foreach (glob($directory . '/*.webp') ?: [] as $picture) {
+            copy($picture, _PS_IMG_DIR_ . 'cms/' . basename($picture));
+        }
+        $addresses = ['{img}' => __PS_BASE_URI__ . 'img/cms', '{company}' => (string) parse_url($link->getModuleLink('businessaccounts', 'register'), PHP_URL_PATH)];
         foreach ($ids as $slug => $id) {
             $addresses["{page:$slug}"] = (string) parse_url($link->getCMSLink($id), PHP_URL_PATH);
         }
