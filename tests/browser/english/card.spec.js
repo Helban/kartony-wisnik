@@ -38,8 +38,13 @@ test('the session of one visitor is worth nothing to another', async ({ page, br
   await stranger.goto('/trade-account');
   await stranger.getByRole('button', { name: 'Sign in as a demo company' }).click();
   await expect(stranger.locator('#business-list')).toBeVisible();
+  // With an empty basket the checkout sends them on, and the answer of the shop would be lost.
+  await stranger.locator('#business-list').fill('PT-BR-50;1');
+  await stranger.getByRole('button', { name: 'Check the list' }).click();
+  await stranger.locator('[name="submitAdd"]').click();
+  await expect(stranger.locator('.product-line')).toHaveCount(1);
   await stranger.goto(`/module/sandboxcard/back?session=${session}`);
-  await expect(stranger).not.toHaveURL(/order-confirmation/);
+  await expect(stranger).toHaveURL(/\/order$/);
   // The owner of the basket would read here that the payment did not go through.
   await expect(stranger.locator('.alert-danger')).toHaveCount(0);
   await stranger.close();
