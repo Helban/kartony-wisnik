@@ -32,8 +32,8 @@ final class TablePresenter
             'cartons' => array_map(fn (Carton $carton): array => [
                 'id' => $carton->productId,
                 'url' => $carton->url,
-                'inside' => $carton->inside->label(),
-                'outside' => $carton->outside->label(),
+                'inside' => $carton->inside->label($this->context->language->locale),
+                'outside' => $carton->outside->label($this->context->language->locale),
                 'locker' => $carton->locker()?->value,
                 'locker_label' => ($this->lockerLabel)($carton->locker()),
                 'drawing' => CartonDrawing::of($carton->inside),

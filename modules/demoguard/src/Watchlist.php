@@ -22,6 +22,7 @@ final class Watchlist
         'CartController' => [GuardedAction::Change, ['add', 'update', 'delete', 'addDiscount', 'deleteDiscount']],
         'OrderController' => [GuardedAction::Change, ['submitReorder']],
         'BusinessaccountsRegisterModuleFrontController' => [GuardedAction::Account, ['submitApplication']],
+        'SandboxcardBackModuleFrontController' => [GuardedAction::Change, ['session']],
         'BusinessaccountsOrderModuleFrontController' => [GuardedAction::Change, ['submitCheck', 'submitAdd']],
         'Ps_OnepagecheckoutGuestInitModuleFrontController' => [GuardedAction::Account, []],
         'Ps_OnepagecheckoutOpcSubmitModuleFrontController' => [GuardedAction::Account, []],

@@ -102,7 +102,7 @@ class DemoGuard extends Module
                 'person' => $visitor['person'],
                 'mailbox' => $visitor['mailbox'],
                 'fill' => $this->trans('Fill it in for me', [], 'Modules.Demoguard.Shop'),
-                'explanation' => $this->trans('The company is made up. We fill in made-up details, you tick the consents, choose a delivery and make a test payment.', [], 'Modules.Demoguard.Shop'),
+                'explanation' => $this->trans('The company is made up. We fill in made-up details, you tick the consent boxes, choose a delivery option and make a test payment.', [], 'Modules.Demoguard.Shop'),
             ]]);
             $controller->registerJavascript('demoguard-fill', 'modules/demoguard/views/js/fill.js', ['position' => 'bottom', 'priority' => 300]);
         }

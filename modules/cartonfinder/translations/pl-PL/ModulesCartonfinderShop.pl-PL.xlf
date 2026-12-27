@@ -194,10 +194,6 @@
         <source>That is the lowest price.</source>
         <target>To najniższa cena.</target>
       </trans-unit>
-      <trans-unit id="00ec174ea1a25acaeaa0b2037e0681eb">
-        <source>The basket did not answer. Check your connection and try again.</source>
-        <target>Koszyk nie odpowiedział. Sprawdź połączenie i spróbuj jeszcze raz.</target>
-      </trans-unit>
       <trans-unit id="975988b8e94d6c6750b5a6ce858291f0">
         <source>The box finder needs JavaScript. Every box is in the table below.</source>
         <target>Dobieranie kartonu wymaga JavaScriptu. Wszystkie kartony są w tabeli niżej.</target>
@@ -222,17 +218,21 @@
         <source>Units</source>
         <target>Jednostki</target>
       </trans-unit>
-      <trans-unit id="ee74d169e6fdbe49c9242f2beb96488e">
-        <source>We allow an extra %room% each way for padding.</source>
+      <trans-unit id="18a17b1623be1e90059e7fd2547f8dce">
+        <source>We add %room% to the length, width and height for padding.</source>
         <target>Do każdego wymiaru doliczamy %room% na wypełnienie.</target>
       </trans-unit>
-      <trans-unit id="79138c6070cccf85bdf02ad7deddacd8">
-        <source>We find</source>
-        <target>Karton</target>
+      <trans-unit id="46c4edd37100dfb0b7ac677c4692f62a">
+        <source>We couldn't update your basket. Check your connection and try again.</source>
+        <target>Koszyk nie odpowiedział. Sprawdź połączenie i spróbuj jeszcze raz.</target>
       </trans-unit>
       <trans-unit id="7f0e4b20c03aa0b9b123e55e24885b1c">
         <source>We have no box this big. The largest is %size% inside.</source>
         <target>Tak dużego kartonu nie mamy. Największy ma w środku %size%.</target>
+      </trans-unit>
+      <trans-unit id="981653e8eb871161f1b374e574ebefc3">
+        <source>We'll find</source>
+        <target>Karton</target>
       </trans-unit>
       <trans-unit id="32954654ac8fe66a1d09be19001de2d4">
         <source>Width</source>

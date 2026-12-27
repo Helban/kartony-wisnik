@@ -14,12 +14,14 @@ class Finder {
     Object.assign(this, setup);
     this.money = new Intl.NumberFormat(setup.locale, { style: 'currency', currency: setup.currency });
     this.plural = new Intl.PluralRules(setup.locale);
-    this.decimal = new Intl.NumberFormat(setup.locale, { maximumFractionDigits: 1 });
+    // Without a separator of thousands: a field that said "1,270" would be read back as 1.27.
+    this.decimal = new Intl.NumberFormat(setup.locale, { maximumFractionDigits: 1, useGrouping: false });
     this.root = root;
     this.sides = [...root.querySelectorAll('.js-finder-side')];
     this.slip = this.find('slip');
     this.count = Number(this.find('count').value);
     this.unit = 'cm';
+    this.centimetres = this.sides.map((side) => parseSide(side.value));
     this.stage = new Stage(this.find('stage'), setup.scene);
     this.listen();
     this.look();
@@ -45,8 +47,11 @@ class Finder {
 
   listen() {
     this.root.querySelectorAll('.js-finder-unit').forEach((button) => button.addEventListener('click', () => this.setUnit(button.value)));
-    this.sides.forEach((side) => {
-      side.addEventListener('input', () => this.look());
+    this.sides.forEach((side, index) => {
+      side.addEventListener('input', () => {
+        this.centimetres[index] = parseSide(side.value) * CM_PER_UNIT[this.unit];
+        this.look();
+      });
       side.addEventListener('change', () => this.look({ isFinished: true }));
     });
     this.find('others').addEventListener('click', (event) => {
@@ -67,16 +72,16 @@ class Finder {
     });
   }
 
-  /** The item stays as it was measured: reading it back from rounded fields would change it a little each time. */
+  /** Fields show rounded numbers, the measures stay as they were typed. */
   setUnit(unit) {
     this.unit = unit;
     this.root.querySelectorAll('.js-finder-unit').forEach((button) => button.setAttribute('aria-pressed', String(button.value === unit)));
     this.root.querySelectorAll('.js-finder-unit-name').forEach((name) => { name.textContent = unit; });
     this.find('room').textContent = `${this.inUnit(CLEARANCE_CM)} ${unit}`;
-    const isReadable = this.sides.every((side) => !Number.isNaN(parseSide(side.value)));
-    if (!isReadable || !this.item) return;
-    this.sides.forEach((side, index) => { side.value = this.inUnit(this.item[index]); });
-    this.fit();
+    this.sides.forEach((side, index) => {
+      if (!Number.isNaN(this.centimetres[index])) side.value = this.inUnit(this.centimetres[index]);
+    });
+    this.look();
   }
 
   setCount(count) {
@@ -89,7 +94,7 @@ class Finder {
 
   /** Reads the three sides. An emptied field says nothing yet: the next digit is on its way. */
   look({ isFinished = false } = {}) {
-    const item = this.sides.map((side) => parseSide(side.value) * CM_PER_UNIT[this.unit]);
+    const item = [...this.centimetres];
     const isWrong = ({ value }, index) => Number.isNaN(item[index]) && (isFinished || value !== '');
     this.sides.forEach((side, index) => {
       if (isWrong(side, index)) side.setAttribute('aria-invalid', 'true');
@@ -99,11 +104,7 @@ class Finder {
     if (item.some(Number.isNaN)) return;
 
     this.item = item;
-    this.fit();
-  }
-
-  fit() {
-    this.fitting = cartonsFor(this.item, this.cartons);
+    this.fitting = cartonsFor(item, this.cartons);
     if (this.fitting.length) this.choose(this.fitting[0]);
     else this.sayNoCarton(this.say('nothing_fits', { size: this.size(this.cartons.at(-1).inside, { space: UNBROKEN }) }), { canAsk: true });
   }

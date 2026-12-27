@@ -160,8 +160,8 @@ class CartonFinder extends Module
         }
         $locker = Locker::smallestFor($outside);
         $this->context->smarty->assign('carton', [
-            'inside' => $inside->label(),
-            'outside' => $outside->label(),
+            'inside' => $inside->label($this->context->language->locale),
+            'outside' => $outside->label($this->context->language->locale),
             'locker' => match ($locker) {
                 Locker::Small => $this->trans('Small', [], 'Modules.Cartonfinder.Shop'),
                 Locker::Medium => $this->trans('Medium', [], 'Modules.Cartonfinder.Shop'),

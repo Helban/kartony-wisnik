@@ -90,8 +90,8 @@
         <source>Price ex. VAT</source>
         <target>Cena netto</target>
       </trans-unit>
-      <trans-unit id="918898d0588764fe326e0b081fd74c8a">
-        <source>Prices ex. VAT across the shop, with the VAT added up in the basket.</source>
+      <trans-unit id="9a0767c4c735a9f016933510be12e0cc">
+        <source>Prices ex. VAT across the shop, with VAT added in the basket.</source>
         <target>Ceny netto w całym sklepie, a w koszyku także kwotę brutto.</target>
       </trans-unit>
       <trans-unit id="deb10517653c255364175796ace3553f">
@@ -122,8 +122,8 @@
         <source>This VAT number is not right. Check the digits, there are nine of them.</source>
         <target>Ten numer VAT jest błędny. Sprawdź cyfry, ma ich być dziewięć.</target>
       </trans-unit>
-      <trans-unit id="3ddc006ac0397a07ece338503e183b35">
-        <source>This does not look like an email address.</source>
+      <trans-unit id="35bd3959e9efa6a64659e14423647b36">
+        <source>This doesn't look like an email address.</source>
         <target>To nie jest adres e-mail.</target>
       </trans-unit>
       <trans-unit id="f1a8c3bee1625afa5295622b59959888">
@@ -154,24 +154,24 @@
         <source>VAT number</source>
         <target>Numer VAT</target>
       </trans-unit>
-      <trans-unit id="29dd23efa053e76d82da13d076ff5193">
-        <source>We check that the digits of the number add up, but we do not look it up with the tax office. Someone from the shop approves each account.</source>
+      <trans-unit id="b89f8425042044d0951236dc27c80b37">
+        <source>We check that the digits of the number add up, but we don't look it up with HMRC. Someone from the shop approves each account.</source>
         <target>Sprawdzamy, czy NIP jest poprawny, ale nie pytamy o niego urzędu. Konto zatwierdza ktoś ze sklepu.</target>
       </trans-unit>
-      <trans-unit id="a522f3a5fd6b9dfa404e10c1ebf25ed9">
-        <source>We could not add these, the rest is in your basket:</source>
+      <trans-unit id="f31256dde227d12ec7d44463801c5ebe">
+        <source>We couldn't add these, the rest is in your basket:</source>
         <target>Tych pozycji koszyk nie przyjął, reszta już w nim jest:</target>
       </trans-unit>
-      <trans-unit id="4873653ee1b4e612ee9c9ba94d35e4d1">
-        <source>We could not approve your last application. Check the details and send it again.</source>
+      <trans-unit id="8f9326a906ea2fec1ad292c9a2c50d19">
+        <source>We couldn't approve your last application. Check the details and send it again.</source>
         <target>Nie mogliśmy zatwierdzić poprzedniego zgłoszenia. Popraw dane i wyślij je jeszcze raz.</target>
       </trans-unit>
-      <trans-unit id="06d89bf3a17e5b3e010fbe6a6aa6d042">
-        <source>We could not read these rows:</source>
+      <trans-unit id="b4d9b942cf12c5ce798c38f5482dfed3">
+        <source>We couldn't read these rows:</source>
         <target>Tych wierszy nie udało się odczytać:</target>
       </trans-unit>
-      <trans-unit id="0491f40b4966a406077e91aa119c5d73">
-        <source>We could not read this file. Send a CSV file of up to 200 KB.</source>
+      <trans-unit id="dad0612a6c64cafcf7f96474f5836a02">
+        <source>We couldn't read this file. Send a CSV file of up to 200 KB.</source>
         <target>Plik nie doszedł. Wyślij CSV do 200 KB.</target>
       </trans-unit>
       <trans-unit id="56ca6f496191e33ae7f64e755a5e50f6">

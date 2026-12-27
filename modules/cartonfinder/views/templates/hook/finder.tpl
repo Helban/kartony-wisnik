@@ -1,7 +1,7 @@
 <section class="carton-finder js-finder">
   <div class="carton-finder__top container">
     <div class="carton-finder__ask">
-      <h1><span>{l s='Measure it.' d='Modules.Cartonfinder.Shop'}</span> <span>{l s='We find' d='Modules.Cartonfinder.Shop'}</span> <span>{l s='the box.' d='Modules.Cartonfinder.Shop'}</span></h1>
+      <h1><span>{l s='Measure it.' d='Modules.Cartonfinder.Shop'}</span> <span>{l s='We\'ll find' d='Modules.Cartonfinder.Shop'}</span> <span>{l s='the box.' d='Modules.Cartonfinder.Shop'}</span></h1>
       <div class="carton-finder__sides">
         {foreach from=$sides item='side'}
           <label>{$side.label}<span><input class="js-finder-side" inputmode="decimal" autocomplete="off" maxlength="5" value="{$side.value}"> <span class="js-finder-unit-name">cm</span></span></label>
@@ -14,7 +14,7 @@
         {/if}
       </div>
       <p class="carton-finder__rule">
-        {l s='We allow an extra %room% each way for padding.' sprintf=['%room%' => '<span class="js-finder-room">1 cm</span>'] d='Modules.Cartonfinder.Shop'}
+        {l s='We add %room% to the length, width and height for padding.' sprintf=['%room%' => '<span class="js-finder-room">1 cm</span>'] d='Modules.Cartonfinder.Shop'}
         {if $help_url}<a href="{$help_url}">{l s='How to measure' d='Modules.Cartonfinder.Shop'}</a>{/if}
       </p>
       <p class="carton-finder__fit js-finder-fit" aria-live="polite"></p>

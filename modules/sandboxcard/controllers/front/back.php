@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use KartonyWisnik\SandboxCard\StripeCheckout;
 use KartonyWisnik\SandboxCard\StripeError;
+use KartonyWisnik\SandboxCard\Verdict;
 
 /**
  * Where Stripe sends a customer who has paid. The address proves nothing by itself: Stripe is asked about the payment, and
@@ -24,17 +25,18 @@ class SandboxcardBackModuleFrontController extends ModuleFrontController
     public function postProcess(): void
     {
         $sessionId = (string) Tools::getValue('session');
-        if (!$this->module->active || !StripeCheckout::isSessionId($sessionId)) {
+        // Nobody pays without a customer, and Stripe is not to be asked on behalf of strangers.
+        if (!$this->module->active || !$this->context->customer->id || !StripeCheckout::isSessionId($sessionId)) {
             Tools::redirect($this->context->link->getPageLink('order'));
         }
         try {
             $session = SandboxCard::stripe()->read($sessionId);
         } catch (StripeError $error) {
             PrestaShopLogger::addLog('Card: ' . $error->getMessage(), 3, null, null, null, true);
-            $this->sendBack($this->trans('We could not check the payment. Try again in a moment.', [], 'Modules.Sandboxcard.Shop'));
+            $this->sendBack($this->trans('We couldn\'t check the payment. Try again in a moment.', [], 'Modules.Sandboxcard.Shop'));
         }
         $cart = new Cart((int) ($session['metadata']['cart_id'] ?? 0));
-        if (!Validate::isLoadedObject($cart) || !$cart->id_customer || (int) $cart->id_customer !== (int) $this->context->customer->id) {
+        if (!Validate::isLoadedObject($cart) || (int) $cart->id_customer !== (int) $this->context->customer->id) {
             Tools::redirect($this->context->link->getPageLink('order'));
         }
 
@@ -66,14 +68,13 @@ class SandboxcardBackModuleFrontController extends ModuleFrontController
     /** @param Session $session */
     private function refusalFor(Cart $cart, array $session): ?string
     {
-        if ($session['payment_status'] !== 'paid') {
-            return $this->trans('The payment did not go through. You can try again.', [], 'Modules.Sandboxcard.Shop');
-        }
         $currency = new Currency((int) $cart->id_currency);
-        $isForThisCart = $session['amount_total'] === StripeCheckout::inPence((float) $cart->getOrderTotal(true, Cart::BOTH))
-            && strcasecmp($session['currency'], (string) $currency->iso_code) === 0;
 
-        return $isForThisCart ? null : $this->trans('The basket changed while you were paying, so we did not take the order. Pay again for what is in it now.', [], 'Modules.Sandboxcard.Shop');
+        return match (Verdict::on($session, (float) $cart->getOrderTotal(true, Cart::BOTH), (string) $currency->iso_code)) {
+            Verdict::Paid => null,
+            Verdict::Unpaid => $this->trans('The payment didn\'t go through. You can try again.', [], 'Modules.Sandboxcard.Shop'),
+            Verdict::PaidForSomethingElse => $this->trans('The basket changed while you were paying, so we didn\'t take the order. Pay again for what is in it now.', [], 'Modules.Sandboxcard.Shop'),
+        };
     }
 
     private function placeOrder(Cart $cart, string $paymentId): int

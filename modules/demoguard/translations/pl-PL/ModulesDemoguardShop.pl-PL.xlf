@@ -14,20 +14,20 @@
         <source>Fill it in for me</source>
         <target>Wypełnij za mnie</target>
       </trans-unit>
-      <trans-unit id="5bdf258a8d79314fffd210a79e6b8de5">
-        <source>Go in as a company</source>
-        <target>Wejdź jako firma</target>
-      </trans-unit>
-      <trans-unit id="fb704ff9b2fc3784b1954c50bc8f62a4">
-        <source>Just looking? Go in as a company that is already approved.</source>
+      <trans-unit id="ee1c2c0de2f8e351f2606d845b002667">
+        <source>Just looking? Sign in as a demo company that is already approved.</source>
         <target>Tylko się rozglądasz? Wejdź jako firma, która jest już zatwierdzona.</target>
       </trans-unit>
-      <trans-unit id="b5edd2ffd1364bfaee4031bb59217f2f">
-        <source>The button works once you have ticked both boxes and chosen a delivery and a payment.</source>
+      <trans-unit id="415f6704b7974a86100de881a063da22">
+        <source>Sign in as a demo company</source>
+        <target>Wejdź jako firma</target>
+      </trans-unit>
+      <trans-unit id="4b10e377809240ce99c0588e033eb052">
+        <source>The button works once you have ticked both consent boxes and chosen a delivery option and a payment method.</source>
         <target>Przycisk zadziała, gdy zaznaczysz obie zgody i wybierzesz dostawę oraz płatność.</target>
       </trans-unit>
-      <trans-unit id="7beedc979a43ba6c6007c5fd38500696">
-        <source>The company is made up. We fill in made-up details, you tick the consents, choose a delivery and make a test payment.</source>
+      <trans-unit id="6c2ea456da345067dfb7fae78cf61474">
+        <source>The company is made up. We fill in made-up details, you tick the consent boxes, choose a delivery option and make a test payment.</source>
         <target>To pokaz. Wpiszemy zmyślone dane, a Ty zaznaczysz zgody, wybierzesz dostawę i wpiszesz kod BLIK.</target>
       </trans-unit>
       <trans-unit id="734ec15a22552c46283425d6d5abc23e">

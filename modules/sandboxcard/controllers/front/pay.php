@@ -28,7 +28,7 @@ class SandboxcardPayModuleFrontController extends ModuleFrontController
             $address = $this->openPage($cart);
         } catch (StripeError $error) {
             PrestaShopLogger::addLog('Card: ' . $error->getMessage(), 3, null, 'Cart', (int) $cart->id, true);
-            $this->sendBack($this->trans('The payment page did not open. Try again in a moment.', [], 'Modules.Sandboxcard.Shop'));
+            $this->sendBack($this->trans('The payment page didn\'t open. Try again in a moment.', [], 'Modules.Sandboxcard.Shop'));
         }
         Tools::redirect($address);
     }

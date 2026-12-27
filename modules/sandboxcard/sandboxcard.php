@@ -80,7 +80,9 @@ class SandboxCard extends PaymentModule
      */
     public function hookPaymentOptions(array $params): array
     {
-        if (!StripeCheckout::isTestKey(self::key())) {
+        // Amounts go to Stripe in hundredths, and some currencies have none.
+        $hasHundredths = (int) (new Currency((int) $params['cart']->id_currency))->precision === 2;
+        if (!$hasHundredths || !StripeCheckout::isTestKey(self::key())) {
             return [];
         }
         $this->context->smarty->assign([

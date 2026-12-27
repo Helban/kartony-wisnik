@@ -128,7 +128,7 @@ class BusinessaccountsOrderModuleFrontController extends ModuleFrontController
             return null;
         }
         if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > self::LARGEST_FILE_BYTES || !is_uploaded_file($file['tmp_name'])) {
-            $this->errors[] = $this->trans('We could not read this file. Send a CSV file of up to 200 KB.', [], 'Modules.Businessaccounts.Shop');
+            $this->errors[] = $this->trans('We couldn\'t read this file. Send a CSV file of up to 200 KB.', [], 'Modules.Businessaccounts.Shop');
 
             return '';
         }

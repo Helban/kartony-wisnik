@@ -8,7 +8,7 @@ namespace KartonyWisnik\CartonFinder;
 final class FinderPresenter
 {
     /** The carton on the picture that stands in for the 3D one. */
-    private const SIZE_ON_PICTURE = '30 × 20 × 15 cm';
+    private const SIZE_ON_PICTURE = [30.0, 20.0, 15.0];
 
     /** @param \Closure(?Locker): string $lockerLabel */
     public function __construct(private readonly \Context $context, private readonly \Closure $lockerLabel)
@@ -34,7 +34,7 @@ final class FinderPresenter
                 'id' => $carton->productId,
                 'url' => $carton->url,
                 'photo' => $carton->photo,
-                'isOnPicture' => $carton->inside->label() === self::SIZE_ON_PICTURE,
+                'isOnPicture' => $carton->inside->sides() === self::SIZE_ON_PICTURE,
                 'inside' => $carton->inside->sides(),
                 'outside' => $carton->outside->sides(),
                 'locker' => $carton->locker() ? ($this->lockerLabel)($carton->locker()) : null,

@@ -71,10 +71,19 @@ final class ShopSettings
             \Configuration::updateValue($name, $setting);
         }
         \Configuration::updateValue('PS_LABEL_IN_STOCK_PRODUCTS', [$language->id => $this->edition->facts['in_stock']]);
+        $this->nameShop();
         $this->placeBrandFiles();
         $this->describeHomePage((int) $language->id);
 
         return $language;
+    }
+
+    /** Search engines read the name from the shop itself, not from the setting. */
+    private function nameShop(): void
+    {
+        $shop = new \Shop((int) \Configuration::get('PS_SHOP_DEFAULT'));
+        $shop->name = $this->edition->facts['settings']['PS_SHOP_NAME'];
+        $shop->update();
     }
 
     /** PrestaShop installs English as American, with the month before the day. */
@@ -136,11 +145,12 @@ final class ShopSettings
                 (new \Currency((int) $currency['id_currency']))->delete();
             }
         }
+        $addressFormat = self::ADDRESS_FORMATS[$countryIso] ?? throw new \RuntimeException("Say how an address is written in $countryIso");
         $countryId = (int) \Country::getByIso($countryIso);
         \Configuration::updateValue('PS_COUNTRY_DEFAULT', $countryId);
         \Db::getInstance()->update('country', ['active' => 0], 'id_country != ' . $countryId);
         \Db::getInstance()->update('country', ['active' => 1], 'id_country = ' . $countryId);
-        \Db::getInstance()->update('address_format', ['format' => pSQL(self::ADDRESS_FORMATS[$countryIso])], 'id_country = ' . $countryId);
+        \Db::getInstance()->update('address_format', ['format' => pSQL($addressFormat)], 'id_country = ' . $countryId);
     }
 
     private function placeBrandFiles(): void

@@ -27,7 +27,7 @@ test('coming back without having paid places no order and keeps the basket', asy
   const session = await openPaymentPage(page);
   await page.goto(`/module/sandboxcard/back?session=${session}`);
   await expect(page).toHaveURL(/\/order$/);
-  await expect(page.locator('.alert-danger')).toContainText('The payment did not go through');
+  await expect(page.locator('.alert-danger')).toContainText('The payment didn\'t go through');
   await expect(page.locator('.shop-cart__link')).toContainText('£19.75');
 });
 
@@ -35,8 +35,13 @@ test('the session of one visitor is worth nothing to another', async ({ page, br
   test.setTimeout(60_000);
   const session = await openPaymentPage(page);
   const stranger = await browser.newPage();
+  await stranger.goto('/trade-account');
+  await stranger.getByRole('button', { name: 'Sign in as a demo company' }).click();
+  await expect(stranger.locator('#business-list')).toBeVisible();
   await stranger.goto(`/module/sandboxcard/back?session=${session}`);
   await expect(stranger).not.toHaveURL(/order-confirmation/);
+  // The owner of the basket would read here that the payment did not go through.
+  await expect(stranger.locator('.alert-danger')).toHaveCount(0);
   await stranger.close();
 });
 

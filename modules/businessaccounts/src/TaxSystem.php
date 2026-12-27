@@ -10,10 +10,10 @@ enum TaxSystem: string
     case Poland = 'PL';
     case Britain = 'GB';
 
-    /** A shop in any other country is asked for a Polish number until its own is added here. */
+    /** A shop in any other country is asked for a British number until its own is added here. */
     public static function ofShop(): self
     {
-        return self::tryFrom((string) \Country::getIsoById((int) \Configuration::get('PS_COUNTRY_DEFAULT'))) ?? self::Poland;
+        return self::tryFrom((string) \Country::getIsoById((int) \Configuration::get('PS_COUNTRY_DEFAULT'))) ?? self::Britain;
     }
 
     public function read(string $text): ?TaxNumber

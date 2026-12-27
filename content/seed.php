@@ -81,7 +81,7 @@ foreach (['tape' => ExtraProduct::Tape, 'filler' => ExtraProduct::Filler] as $ki
 }
 (new FilterSeeder($features))->seed($catalogue->categories(), $categories);
 (new DeliverySeeder($language, $vat))->seed($edition->path('data/deliveries.json'));
-(new AddressSeeder($language))->seed($facts['module_pages']);
+(new AddressSeeder($language))->seed($facts['addresses']);
 $pages = (new PageSeeder($language, $facts['pages'], $facts['consent']))->seed($edition->path('pages'));
 Configuration::updateValue(SettingsForm::HELP_ADDRESS, parse_url((new Link())->getCMSLink($pages[$facts['pages']['measuring']]), PHP_URL_PATH));
 (new HomePageSeeder($language, $edition))->seed($categories, $pages);

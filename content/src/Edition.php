@@ -16,7 +16,7 @@ namespace KartonyWisnik\Content;
  *     extras: array{tape: array{reference: string, holds: float}, filler: array{reference: string, holds: float}},
  *     menu_link: string,
  *     footer: array{departments: string, help: array{title: string, pages: list<string>}, shop: array{title: string, pages: list<string>, company: string}},
- *     module_pages: array<string, array{address: string, title: string, description: string}>,
+ *     addresses: array<string, array{address: string, title: string, description: string}>,
  *     pages: array{measuring: string, terms: string, privacy: string},
  *     consent: string
  * }

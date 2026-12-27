@@ -15,7 +15,8 @@
     "PS_SHOP_NAME": "Kartony Wiśnik",
     "PS_SHOP_EMAIL": "sklep@example.com",
     "PRICENOTES_LOWEST_PRICE": 1,
-    "CARTONFINDER_INCHES": 0
+    "CARTONFINDER_INCHES": 0,
+    "PS_TIMEZONE": "Europe/Warsaw"
   },
   "in_stock": "W magazynie",
   "logo": "wisnik-logo.png",
@@ -62,7 +63,7 @@
       "company": "Konto firmowe"
     }
   },
-  "module_pages": {
+  "addresses": {
     "module-businessaccounts-register": {
       "address": "konto-firmowe",
       "title": "Konto firmowe",

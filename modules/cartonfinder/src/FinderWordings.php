@@ -35,7 +35,7 @@ final class FinderWordings
             'filler_few' => $this->translator->trans('Shredded paper for the gaps (%litres% l a box), %number% bags (few)', [], 'Modules.Cartonfinder.Shop'),
             'filler_many' => $this->translator->trans('Shredded paper for the gaps (%litres% l a box), %number% bags (many)', [], 'Modules.Cartonfinder.Shop'),
             'filler_other' => $this->translator->trans('Shredded paper for the gaps (%litres% l a box), %number% bags', [], 'Modules.Cartonfinder.Shop'),
-            'trouble' => $this->translator->trans('The basket did not answer. Check your connection and try again.', [], 'Modules.Cartonfinder.Shop'),
+            'trouble' => $this->translator->trans('We couldn\'t update your basket. Check your connection and try again.', [], 'Modules.Cartonfinder.Shop'),
         ];
     }
 }

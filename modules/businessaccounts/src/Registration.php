@@ -95,7 +95,7 @@ final class Registration
             return;
         }
         if (!\Validate::isEmail($this->entered['email'])) {
-            $this->errors['email'] = $this->translator->trans('This does not look like an email address.', [], 'Modules.Businessaccounts.Shop');
+            $this->errors['email'] = $this->translator->trans('This doesn\'t look like an email address.', [], 'Modules.Businessaccounts.Shop');
         } elseif (\Customer::customerExists($this->entered['email'], false, true)) {
             $this->errors['email'] = $this->translator->trans('There is already an account with this email. Sign in, then apply for a trade account.', [], 'Modules.Businessaccounts.Shop');
         }

@@ -26,8 +26,8 @@
         <source>Basket total: %total%</source>
         <target>Cały koszyk: %total%</target>
       </trans-unit>
-      <trans-unit id="17447331765fd537f97fd575a8452f46">
-        <source>Basket: %number% items, %total%</source>
+      <trans-unit id="692b4b720baf5c5af3a247292e97f502">
+        <source>Basket, %total%, number of items: %number%</source>
         <target>Koszyk: %number% szt., %total%</target>
       </trans-unit>
       <trans-unit id="6ff063fbc860a79759a7369ac32cee22">

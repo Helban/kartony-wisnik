@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
 
+test('a link sent to somebody brings the picture of this shop', { tag: '@once' }, async ({ page, request }) => {
+  await page.goto('/');
+  const picture = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(picture).toContain('wisnik-share.png');
+  expect((await request.get(picture)).status()).toBe(200);
+});
+
 const CARTON = '/5-karton-klapowy-30-x-20-x-15-cm.html';
 const zlotys = (text) => Number(text.replace(/[^\d,]/g, '').replace(',', '.'));
 

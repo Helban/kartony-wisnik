@@ -25,13 +25,13 @@
     {if $is_checked}
       <section class="business-check" aria-live="polite">
         {if $left_out}
-          <p class="business-field__error">{l s='We could not add these, the rest is in your basket:' d='Modules.Businessaccounts.Shop'} {', '|implode:$left_out}</p>
+          <p class="business-field__error">{l s='We couldn\'t add these, the rest is in your basket:' d='Modules.Businessaccounts.Shop'} {', '|implode:$left_out}</p>
         {/if}
         {if $is_cut}
           <p class="business-field__error">{l s='The list is too long. We read the first %number% rows.' sprintf=['%number%' => $most_rows] d='Modules.Businessaccounts.Shop'}</p>
         {/if}
         {if $unreadable}
-          <p class="business-field__error">{l s='We could not read these rows:' d='Modules.Businessaccounts.Shop'}</p>
+          <p class="business-field__error">{l s='We couldn\'t read these rows:' d='Modules.Businessaccounts.Shop'}</p>
           <ul>
             {foreach from=$unreadable item='line'}<li>{l s='row %row%:' sprintf=['%row%' => $line.row] d='Modules.Businessaccounts.Shop'} {* outside the wording, which is printed raw *}{$line.text}</li>{/foreach}
           </ul>

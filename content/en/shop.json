@@ -17,7 +17,8 @@
     "PS_SHOP_NAME": "Cherrybarrow Boxes",
     "PS_SHOP_EMAIL": "shop@example.com",
     "PRICENOTES_LOWEST_PRICE": 0,
-    "CARTONFINDER_INCHES": 1
+    "CARTONFINDER_INCHES": 1,
+    "PS_TIMEZONE": "Europe/London"
   },
   "in_stock": "In stock",
   "logo": "cherrybarrow-logo.png",
@@ -64,7 +65,7 @@
       "company": "Trade account"
     }
   },
-  "module_pages": {
+  "addresses": {
     "module-businessaccounts-register": {
       "address": "trade-account",
       "title": "Trade account",
@@ -74,6 +75,11 @@
       "address": "order-from-a-list",
       "title": "Order from a list",
       "description": "Paste product codes and quantities from a spreadsheet, or upload a CSV file."
+    },
+    "cart": {
+      "address": "basket",
+      "title": "Basket",
+      "description": ""
     }
   },
   "pages": {

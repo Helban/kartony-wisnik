@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 const BOX = '/5-cardboard-box-30-x-20-x-15-cm.html';
-const START = ['/', '/3-cardboard-boxes', BOX, '/trade-account', '/contact-us', '/login', '/cart?action=show', '/search?s=chair', '/no-such-page'];
+const START = ['/', '/3-cardboard-boxes', BOX, '/trade-account', '/contact-us', '/login', '/basket?action=show', '/search?s=chair', '/no-such-page'];
 /** Polish letters, and words that belong to the other shop or to American English. */
-const FOREIGN = /\S*[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]\S*|\b(carts?|cartons?|pcs|BLIK|NIP|tax incl)\b/i;
+const FOREIGN = /\S*[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]\S*|\b(carts?|cartons?|pcs|BLIK|NIP|tax (in|ex)cl|taxes)\b/i;
+
+/** What is read out or shown in a tab counts as well: titles, labels and hints. */
+const everyWordOf = (page) => page.evaluate(() => [
+  document.title, document.body.innerText,
+  ...[...document.querySelectorAll('[aria-label], [title], [placeholder], img[alt]')].flatMap((element) => (
+    ['aria-label', 'title', 'placeholder', 'alt'].map((name) => element.getAttribute(name)))),
+].filter(Boolean).join('\n'));
 
 const pounds = (text) => Number(text.replace(/[^\d.]/g, ''));
 
@@ -17,11 +24,43 @@ test.describe('the finder', () => {
     await page.getByRole('button', { name: 'in', exact: true }).click();
     await expect(sides.first()).toHaveValue('10.6');
     await expect(page.locator('.js-finder-fit')).toHaveText(/11\.8 × 7\.9 × 5\.9 in fits, with 1\.2\s×\s1\.2\s×\s1\.2\sin to spare/);
-    await expect(page.locator('.carton-finder__rule')).toContainText('an extra 0.4 in each way');
+    await expect(page.locator('.carton-finder__rule')).toContainText('We add 0.4 in to the length');
 
     await page.getByRole('button', { name: 'cm', exact: true }).click();
     await expect(sides.first()).toHaveValue('27');
     await expect(page.locator('.js-finder-total')).toHaveText('£19.75');
+  });
+
+  test('a change of one side in inches leaves the other two as they were typed', async ({ page }) => {
+    await page.goto('/');
+    const sides = page.locator('.js-finder-side');
+    for (const [index, side] of ['29', '19', '14'].entries()) await sides.nth(index).fill(side);
+    await expect(page.locator('.js-finder-name')).toHaveText('30 × 20 × 15 cm');
+    await page.getByRole('button', { name: 'in', exact: true }).click();
+    await sides.nth(2).fill('5.4');
+    await expect(page.locator('.js-finder-name')).toHaveText('11.8 × 7.9 × 5.9 in');
+  });
+
+  test('an empty side does not stop the others from changing their unit', async ({ page }) => {
+    await page.goto('/');
+    const sides = page.locator('.js-finder-side');
+    await sides.nth(2).fill('');
+    await page.getByRole('button', { name: 'in', exact: true }).click();
+    await expect(sides.first()).toHaveValue('10.6');
+    await sides.nth(2).fill('4.7');
+    await expect(page.locator('.js-finder-name')).toHaveText('11.8 × 7.9 × 5.9 in');
+  });
+
+  test('fits a phone with its switch', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto('/');
+    const frame = await page.locator('.carton-finder__sides').boundingBox();
+    for (const button of await page.locator('.js-finder-unit').all()) {
+      const { x, width, height } = await button.boundingBox();
+      expect(x + width).toBeLessThanOrEqual(frame.x + frame.width + 1);
+      expect(height).toBeGreaterThanOrEqual(30);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   });
 
   test('reads what is typed in inches', async ({ page }) => {
@@ -42,7 +81,7 @@ test('every page speaks British English and every link leads somewhere', async (
   expect(texts).toHaveLength(6);
   for (const start of [...START, ...texts]) {
     await page.goto(start);
-    expect((await page.locator('body').innerText()).match(FOREIGN)?.[0], `on ${start}`).toBeUndefined();
+    expect((await everyWordOf(page)).match(FOREIGN)?.[0], `on ${start}`).toBeUndefined();
     expect(await page.content(), `on ${start}`).not.toMatch(/\{(page|url|company|img)[:}]/);
     const links = await page.locator('a').evaluateAll((all) => all.map((link) => link.getAttribute('href')));
     expect(links.filter((href) => !href || href === '#'), `on ${start}`).toEqual([]);
@@ -72,7 +111,7 @@ test.describe('trade accounts', () => {
 
   test('a ready company sees prices ex. VAT and orders from a list', async ({ page }) => {
     await page.goto('/trade-account');
-    await page.getByRole('button', { name: 'Go in as a company' }).click();
+    await page.getByRole('button', { name: 'Sign in as a demo company' }).click();
     await page.locator('#business-list').fill('BX-302015;300\nPT-BR-50\t6\nXX-1;5');
     await page.getByRole('button', { name: 'Check the list' }).click();
     await expect(page.locator('.business-check__problem')).toContainText('We have no product with this code.');
@@ -84,5 +123,10 @@ test.describe('trade accounts', () => {
     await expect(page.locator('.price')).toContainText('ex. VAT');
     await page.goto('/');
     await expect(page.locator('.carton-finder__sum')).toContainText('Total ex. VAT');
+    for (const address of ['/basket?action=show', '/order', '/order-from-a-list', '/my-account', '/order-history']) {
+      await page.goto(address);
+      await page.waitForLoadState('networkidle');
+      expect((await everyWordOf(page)).match(FOREIGN)?.[0], `on ${address}`).toBeUndefined();
+    }
   });
 });

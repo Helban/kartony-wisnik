@@ -13,7 +13,7 @@
         <a class="btn btn-primary" href="{$urls.pages.index}">{l s='Go shopping' d='Modules.Businessaccounts.Shop'}</a>
       {else}
         {if $business.status === 'rejected'}
-          <p class="business-state">{l s='We could not approve your last application. Check the details and send it again.' d='Modules.Businessaccounts.Shop'}</p>
+          <p class="business-state">{l s='We couldn\'t approve your last application. Check the details and send it again.' d='Modules.Businessaccounts.Shop'}</p>
         {/if}
         <form class="business-form" action="{$business.register_url}" method="post" novalidate>
           <input type="hidden" name="token" value="{$static_token}">
@@ -37,11 +37,11 @@
     <aside class="business-page__aside">
       <h2>{l s='What you get with a trade account' d='Modules.Businessaccounts.Shop'}</h2>
       <ul>
-        <li>{l s='Prices ex. VAT across the shop, with the VAT added up in the basket.' d='Modules.Businessaccounts.Shop'}</li>
+        <li>{l s='Prices ex. VAT across the shop, with VAT added in the basket.' d='Modules.Businessaccounts.Shop'}</li>
         <li>{l s='Lower prices, and one more price break for the largest orders.' d='Modules.Businessaccounts.Shop'}</li>
         <li>{l s='A whole order pasted from a spreadsheet or uploaded as a CSV file.' d='Modules.Businessaccounts.Shop'}</li>
       </ul>
-      <p>{l s='We check that the digits of the number add up, but we do not look it up with the tax office. Someone from the shop approves each account.' d='Modules.Businessaccounts.Shop'}</p>
+      <p>{l s='We check that the digits of the number add up, but we don\'t look it up with HMRC. Someone from the shop approves each account.' d='Modules.Businessaccounts.Shop'}</p>
       {hook h='displayBusinessAccountEntry'}
     </aside>
   </div>

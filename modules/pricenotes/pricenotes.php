@@ -106,7 +106,8 @@ class PriceNotes extends Module
             $history->recordIfChanged($productId, $price);
         }
         // The history is about the ordinary price. A customer with a price of their own gets no note about it.
-        $isNoted = $product['has_discount'] && Configuration::get(self::LOWEST_PRICE);
+        // Only a zero turns the note off: a shop that has just got this version has no setting yet.
+        $isNoted = $product['has_discount'] && (string) Configuration::get(self::LOWEST_PRICE) !== '0';
         $lowest = $isNoted && $history->isLatest($productId, $price) ? $history->lowestBeforeReduction($productId) : null;
 
         return $lowest === null ? null : $this->money($lowest);

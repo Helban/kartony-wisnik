@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace KartonyWisnik\Content;
 
-/** Friendly addresses of module pages, the ones the panel keeps under "SEO and URLs". */
+/** Friendly addresses and titles, the ones the panel keeps under "SEO and URLs". */
 final class AddressSeeder
 {
     public function __construct(private readonly \Language $language)

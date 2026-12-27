@@ -62,12 +62,10 @@ final class Dimensions
         return $this->length * $this->width * $this->height / 1000;
     }
 
-    public function label(): string
+    public function label(string $locale): string
     {
-        $sides = array_map(
-            static fn (float $side): string => str_replace('.', ',', (string) $side),
-            $this->sides(),
-        );
+        $numbers = new \NumberFormatter($locale, \NumberFormatter::DECIMAL);
+        $sides = array_map(static fn (float $side): string => (string) $numbers->format($side), $this->sides());
 
         return implode(' × ', $sides) . ' cm';
     }
