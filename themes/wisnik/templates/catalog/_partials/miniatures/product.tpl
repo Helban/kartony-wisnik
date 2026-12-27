@@ -21,13 +21,17 @@
     </a>
 
     {foreach from=$product.grouped_features item='feature'}
-      {if $feature.id_feature == Configuration::get('CARTONFINDER_FEATURE_LOCKER')}
+      {* Escaped here, because a wording prints its values as they are. *}
+      {$value = "<span>`$feature.value|escape:'htmlall'`</span>"}
+      {if $feature.id_feature == Configuration::get('CARTONFINDER_FEATURE_OUTSIDE')}
+        <p class="card-product__note">{l s='outside %size%' sprintf=['%size%' => $value] d='Shop.Theme.Wisnik'}</p>
+      {elseif $feature.id_feature == Configuration::get('CARTONFINDER_FEATURE_LOCKER')}
         {$courier_only = {l s='courier only' d='Modules.Cartonfinder.Admin'}}
         <p class="card-product__note">
           {if $feature.value === $courier_only}
             {l s='Too large for a parcel locker' d='Shop.Theme.Wisnik'}
           {else}
-            {l s='Parcel locker: %locker%' sprintf=['%locker%' => $feature.value] d='Shop.Theme.Wisnik'}
+            {l s='Parcel locker: %locker%' sprintf=['%locker%' => $value] d='Shop.Theme.Wisnik'}
           {/if}
         </p>
       {/if}
@@ -55,7 +59,10 @@
         <input type="hidden" name="token" value="{$static_token}">
         <label class="visually-hidden" for="quantity_{$product.id_product}">{l s='Quantity of %product_name%' sprintf=['%product_name%' => $product.name] d='Shop.Theme.Wisnik'}</label>
         <input class="card-product__quantity" id="quantity_{$product.id_product}" type="number" name="qty" min="{$product.minimal_quantity}" value="{$product.minimal_quantity}" inputmode="numeric">
-        <button class="btn btn-primary" type="submit" data-button-action="add-to-cart" data-ps-ref="add-to-cart">{l s='Add to cart' d='Shop.Theme.Actions'}</button>
+        <button class="btn btn-primary" type="submit" data-button-action="add-to-cart" data-ps-ref="add-to-cart">
+          <span class="card-product__add">{l s='Add to cart' d='Shop.Theme.Actions'}</span>
+          <span class="card-product__add-short">{l s='Add' d='Shop.Theme.Actions'}</span>
+        </button>
       </form>
     {/if}
   </article>

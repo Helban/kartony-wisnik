@@ -32,7 +32,10 @@ class Finder {
   }
 
   listen() {
-    this.sides.forEach((side) => side.addEventListener('input', () => this.look()));
+    this.sides.forEach((side) => {
+      side.addEventListener('input', () => this.look());
+      side.addEventListener('change', () => this.look({ isFinished: true }));
+    });
     this.find('others').addEventListener('click', (event) => {
       const chosen = event.target.closest('button');
       if (chosen) this.choose(this.cartons.find(({ id }) => id === Number(chosen.value)));
@@ -59,26 +62,39 @@ class Finder {
     this.reckon();
   }
 
-  /** Reads the three sides. A half-typed number changes nothing. */
-  look() {
+  /** Reads the three sides. An emptied field says nothing yet: the next digit is on its way. */
+  look({ isFinished = false } = {}) {
     const item = this.sides.map((side) => parseSide(side.value));
-    this.sides.forEach((side, index) => side.toggleAttribute('aria-invalid', Number.isNaN(item[index]) && side.value !== ''));
+    const isWrong = ({ value }, index) => Number.isNaN(item[index]) && (isFinished || value !== '');
+    this.sides.forEach((side, index) => {
+      if (isWrong(side, index)) side.setAttribute('aria-invalid', 'true');
+      else side.removeAttribute('aria-invalid');
+    });
+    if (this.sides.some(isWrong)) this.sayNoCarton(this.say('unreadable'));
     if (item.some(Number.isNaN)) return;
 
     this.item = item;
     this.fitting = cartonsFor(item, this.cartons);
-    this.slip.toggleAttribute('inert', !this.fitting.length);
     if (this.fitting.length) this.choose(this.fitting[0]);
-    else this.sayNothingFits();
+    else this.sayNoCarton(this.say('nothing_fits', { size: this.cartons.at(-1).size.replaceAll(' ', '\u00a0') }), { canAsk: true });
   }
 
-  sayNothingFits() {
-    this.find('fit').textContent = this.say('nothing_fits', { size: this.cartons.at(-1).size });
+  /** The slip must not offer the carton found before. */
+  sayNoCarton(reason, { canAsk = false } = {}) {
+    this.carton = null;
+    this.find('fit').textContent = reason;
     this.find('others').replaceChildren();
+    ['name', 'locker', 'tier', 'total'].forEach((name) => { this.find(name).textContent = ''; });
+    this.slip.classList.add('is-empty');
+    this.find('ask').hidden = !canAsk;
+    this.find('add').hidden = true;
   }
 
   choose(carton) {
     this.carton = carton;
+    this.slip.classList.remove('is-empty');
+    this.find('ask').hidden = true;
+    this.find('add').hidden = false;
     const name = Object.assign(document.createElement('b'), { textContent: carton.size });
     const [before, after] = this.say('fits', {
       slack: slack(this.item, carton.inside).map((side) => this.decimal.format(side)).join('\u00a0×\u00a0'),
@@ -137,7 +153,8 @@ class Finder {
   }
 
   async order() {
-    const button = this.slip.querySelector('[type="submit"]');
+    if (!this.carton) return;
+    const button = this.find('add');
     const trouble = this.find('trouble');
     trouble.textContent = '';
     button.disabled = true;

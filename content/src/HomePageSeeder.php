@@ -23,7 +23,7 @@ final class HomePageSeeder
     public function seed(array $categories, array $pages): void
     {
         $menu = array_map(static fn (int $id): string => 'CAT' . $id, array_values($categories));
-        $menu[] = 'LNK' . $this->addMenuLink('Dla firm', (new \Link())->getModuleLink('businessaccounts', 'register'));
+        $menu[] = 'LNK' . $this->addMenuLink('Dla firm', (string) parse_url((new \Link())->getModuleLink('businessaccounts', 'register'), PHP_URL_PATH));
         \Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', implode(',', $menu));
         $this->placeDepartments($categories);
         $this->linkFooter($categories, $pages);

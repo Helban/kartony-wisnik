@@ -9,6 +9,7 @@
       {else}
         <p>{l s='Give your tax number and open an account. Once it is approved you see net prices and paste a whole order from a spreadsheet: a symbol and a number of pieces in each row.' d='Modules.Businessaccounts.Shop'}</p>
         <a class="btn btn-primary" href="{$business.register_url}">{l s='Open a company account' d='Modules.Businessaccounts.Shop'}</a>
+        {hook h='displayBusinessAccountEntry'}
       {/if}
     </div>
   </div>

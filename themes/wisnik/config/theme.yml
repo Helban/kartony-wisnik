@@ -31,6 +31,11 @@ assets:
         path: assets/css/checkout.css
         priority: 250
   js:
+    all:
+      - id: wisnik-header
+        path: assets/js/header.js
+        priority: 200
+        position: bottom
     product:
       - id: wisnik-price-tiers
         path: assets/js/price-tiers.js

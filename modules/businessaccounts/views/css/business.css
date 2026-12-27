@@ -4,6 +4,7 @@
   display: grid;
   align-items: center;
   min-height: 520px;
+  padding-block: 48px;
   overflow: hidden;
 }
 
@@ -174,9 +175,14 @@
     gap: 28px;
   }
 
+  .business-page__aside {
+    order: -1;
+  }
+
   .business-promo {
     display: block;
     min-height: 0;
+    padding-block: 0;
   }
 
   .business-promo img {
@@ -189,7 +195,6 @@
     max-width: none;
     padding: 28px 0 34px;
   }
-
 }
 
 /* A row becomes a small receipt: product and value above, symbol, pieces and price below. */

@@ -46,6 +46,10 @@
         <source>Any</source>
         <target>Wszystkie</target>
       </trans-unit>
+      <trans-unit id="40db440a1992cb0d4ac8ba3548756014">
+        <source>Ask for a larger one</source>
+        <target>Zapytaj o większy</target>
+      </trans-unit>
       <trans-unit id="dbda66b1f64620b42a7d56781b79c7c7">
         <source>Cartons that fit</source>
         <target>Pasujące kartony</target>
@@ -81,6 +85,10 @@
       <trans-unit id="0e20a55962daf107ef0230fe62c79e7c">
         <source>How many?</source>
         <target>Ile sztuk?</target>
+      </trans-unit>
+      <trans-unit id="a3d6c2ef9d421bf24bcc5f4e6057321a">
+        <source>How to measure</source>
+        <target>Jak zmierzyć rzecz</target>
       </trans-unit>
       <trans-unit id="9b6d3000134648fc9f1e71094ae0847d">
         <source>Inside</source>
@@ -177,6 +185,14 @@
       <trans-unit id="6b12be2513bab07567150f54467bc568">
         <source>Turn</source>
         <target>Obróć</target>
+      </trans-unit>
+      <trans-unit id="f0b5b54e22dee8f575b577ecb09b7dbf">
+        <source>Type every side in centimetres, for example 27 or 27.5.</source>
+        <target>Wpisz każdy bok w centymetrach, na przykład 27 albo 27,5.</target>
+      </trans-unit>
+      <trans-unit id="e933e43246f57de39553b20778bb6ff5">
+        <source>We add 1 cm to every side for the filling.</source>
+        <target>Do każdego wymiaru doliczamy 1 cm na wypełnienie.</target>
       </trans-unit>
       <trans-unit id="79138c6070cccf85bdf02ad7deddacd8">
         <source>We find</source>

@@ -7,6 +7,10 @@
           <label>{$side.label}<span><input class="js-finder-side" inputmode="decimal" autocomplete="off" maxlength="5" value="{$side.value}"> cm</span></label>
         {/foreach}
       </div>
+      <p class="carton-finder__rule">
+        {l s='We add 1 cm to every side for the filling.' d='Modules.Cartonfinder.Shop'}
+        {if $help_url}<a href="{$help_url}">{l s='How to measure' d='Modules.Cartonfinder.Shop'}</a>{/if}
+      </p>
       <p class="carton-finder__fit js-finder-fit" aria-live="polite"></p>
       <div class="carton-finder__others js-finder-others" role="group" aria-label="{l s='Cartons that fit' d='Modules.Cartonfinder.Shop'}"></div>
     </div>
@@ -50,7 +54,8 @@
       {/if}
       <div class="carton-finder__sum">
         <p>{l s='Together' d='Modules.Cartonfinder.Shop'} <b class="js-finder-total"></b></p>
-        <button class="btn btn-primary" type="submit">{l s='Add to cart' d='Shop.Theme.Actions'}</button>
+        <a class="btn btn-primary js-finder-ask" href="{$urls.pages.contact}" hidden>{l s='Ask for a larger one' d='Modules.Cartonfinder.Shop'}</a>
+        <button class="btn btn-primary js-finder-add" type="submit">{l s='Add to cart' d='Shop.Theme.Actions'}</button>
         <p class="carton-finder__trouble js-finder-trouble" role="alert"></p>
       </div>
     </form>

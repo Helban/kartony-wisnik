@@ -26,7 +26,7 @@ final class Watchlist
         'Ps_OnepagecheckoutGuestInitModuleFrontController' => [GuardedAction::Account, []],
         'Ps_OnepagecheckoutOpcSubmitModuleFrontController' => [GuardedAction::Account, []],
     ];
-    private const CHECKOUT_STEPS = 'Ps_Onepagecheckout';
+    public const CHECKOUT_STEPS = 'Ps_Onepagecheckout';
     /** The checkout asks these again and again for customers it knows, and they create nobody then. */
     private const ONLY_FOR_STRANGERS = ['Ps_OnepagecheckoutGuestInitModuleFrontController', 'Ps_OnepagecheckoutOpcSubmitModuleFrontController'];
 

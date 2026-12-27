@@ -41,6 +41,8 @@ final class ShopSettings
         'PS_CUSTOMER_SERVICE_FILE_UPLOAD' => 0,
         // PrestaShop's own switch: no mail leaves a demo shop.
         'PS_MAIL_METHOD' => \Mail::METHOD_DISABLE,
+        // Guessing gives two dozen products for a word this shop has never heard of.
+        'PS_SEARCH_FUZZY' => 0,
     ];
     /** Hummingbird installs more modules than this shop needs. */
     private const CORE_MODULES = [

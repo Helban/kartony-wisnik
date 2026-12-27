@@ -29,6 +29,7 @@
   font-size: clamp(2.625rem, 5.2vw, 4.875rem);
   font-weight: 900;
   letter-spacing: -0.04em;
+  word-spacing: 0.06em;
   line-height: 0.95;
 }
 
@@ -99,9 +100,18 @@
   }
 }
 
+.carton-finder__rule {
+  margin: 12px 0 0;
+}
+
+.carton-finder__rule a {
+  color: var(--finder-print);
+  white-space: nowrap;
+}
+
 .carton-finder__fit {
   min-height: 1.5em;
-  margin: 22px 0 10px;
+  margin: 14px 0 10px;
   font-size: 1.3125rem;
   font-weight: 500;
 }
@@ -219,8 +229,12 @@
   color: var(--ink, #2b1408);
 }
 
-.carton-finder__slip[inert] > * {
+.carton-finder__slip.is-empty > :not(.carton-finder__sum) {
   opacity: 0.45;
+}
+
+.carton-finder [hidden] {
+  display: none;
 }
 
 .carton-finder__slip > * {
@@ -340,6 +354,7 @@
 
 .carton-finder__sum p:first-child {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   margin: 0;

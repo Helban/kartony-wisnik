@@ -180,6 +180,24 @@
   }
 }
 
+@media (1200px <= width < 1500px) {
+  .shop-header {
+    gap: 14px;
+  }
+
+  .shop-header .ps-mainmenu__tree-link {
+    padding-inline: 7px;
+  }
+
+  .shop-search__input {
+    padding-inline: 11px 4px;
+  }
+
+  .shop-search__submit {
+    width: 40px;
+  }
+}
+
 @media (width < 1200px) {
   .shop-header .ps-mainmenu--desktop {
     order: 4;
@@ -192,15 +210,43 @@
 }
 
 @media (width < 768px) {
+  /* The notice scrolls away. So does the search, once the page has moved (header.js). */
+  .header {
+    top: calc(-1 * var(--notice-height, 36px));
+  }
+
+  .header.is-compact:not(:focus-within) {
+    clip-path: inset(0 0 60px);
+    pointer-events: none;
+  }
+
+  .header.is-compact:not(:focus-within) :is(a, button) {
+    pointer-events: auto;
+  }
+
+  .shop-notice {
+    height: var(--notice-height, 36px);
+  }
+
+  .shop-notice p {
+    font-size: clamp(0.75rem, 3.6vw, 0.9375rem);
+    white-space: nowrap;
+  }
+
   .shop-header {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(84px, 1fr) auto auto auto;
     gap: 10px 4px;
-    padding-block: 12px;
+    padding-block: 10px 12px;
+  }
+
+  .shop-header .navbar-brand {
+    order: 0;
   }
 
   .shop-search {
+    grid-column: 1 / -1;
     order: 5;
-    flex-basis: 100%;
     max-width: none;
   }
 
@@ -211,6 +257,7 @@
   }
 
   .shop-account {
+    margin: 0;
     padding: 10px;
   }
 
@@ -220,7 +267,10 @@
   }
 
   .shop-header .logo {
-    height: 44px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 44px;
   }
 
   .shop-cart__link {
@@ -230,7 +280,18 @@
 }
 
 @media (width < 360px) {
-  .shop-header .logo {
-    height: 36px;
+  .shop-account {
+    display: none;
   }
+}
+
+.ps-mainmenu--mobile .menu__link {
+  padding-block: 12px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ps-mainmenu--mobile .menu__list > li + li {
+  border-top: 1px solid var(--line);
 }

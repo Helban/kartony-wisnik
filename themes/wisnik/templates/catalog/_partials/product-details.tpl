@@ -9,10 +9,13 @@
       </div>
     {/if}
     {foreach from=$product.grouped_features item='feature'}
-      <div>
-        <dt>{$feature.name}</dt>
-        <dd>{$feature.value|escape:'htmlall'|nl2br nofilter}</dd>
-      </div>
+      {* A range such as "25-40 cm" helps in a filter and only confuses beside the real size. *}
+      {if $feature.id_feature != Configuration::get('WISNIK_RANGE_FEATURE')}
+        <div>
+          <dt>{$feature.name}</dt>
+          <dd>{$feature.value|escape:'htmlall'|nl2br nofilter}</dd>
+        </div>
+      {/if}
     {/foreach}
   </dl>
 </section>

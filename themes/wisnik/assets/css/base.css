@@ -57,8 +57,18 @@ h3,
   font-family: inherit;
   font-weight: 900;
   letter-spacing: -0.03em;
+
+  /* The space of Rubik Black is narrow already and shrinks with the letters. */
+  word-spacing: 0.08em;
   line-height: 1.05;
   text-wrap: balance;
+}
+
+h2,
+h3,
+.h2,
+.h3 {
+  letter-spacing: -0.015em;
 }
 
 h1,
@@ -85,6 +95,10 @@ h1,
   --bs-btn-font-weight: 700;
   --bs-btn-padding-y: 0.75rem;
   --bs-btn-padding-x: 1.25rem;
+}
+
+.btn-lg {
+  --bs-btn-font-size: 1.125rem;
 }
 
 .btn-primary {

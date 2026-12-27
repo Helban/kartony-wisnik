@@ -21,6 +21,38 @@
   margin-bottom: 12px;
 }
 
-.demo-fill {
-  margin-bottom: 22px;
+.demo-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 26px;
+  border-radius: 6px;
+  padding: 18px 20px;
+  background: var(--tint, #fbf5ee);
+}
+
+.demo-help p {
+  flex: 1 1 300px;
+  margin: 0;
+}
+
+.demo-help .demo-help__refusal {
+  flex-basis: 100%;
+  color: #a4001d;
+  font-weight: 700;
+}
+
+.demo-help__refusal:empty {
+  display: none;
+}
+
+.demo-missing {
+  margin: 14px 0;
+  font-weight: 500;
+}
+
+.demo-missing:not(:has(+ .js-opc-payment-confirmation :disabled, + .js-opc-payment-confirmation .disabled)) {
+  display: none;
 }

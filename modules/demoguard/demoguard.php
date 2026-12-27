@@ -24,6 +24,7 @@ class DemoGuard extends Module
         'actionValidateOrder',
         'displayBanner',
         'displayBusinessAccountEntry',
+        'displayCheckoutBeforeConfirmation',
         'displayFooterAfter',
     ];
     /** The longest request a page needs. A list of products for a company may come as a file. */
@@ -95,7 +96,10 @@ class DemoGuard extends Module
         $controller = $this->context->controller;
         $controller->registerStylesheet('demoguard', 'modules/demoguard/views/css/demo.css');
         if ($controller instanceof OrderController) {
-            Media::addJsDef(['demoguard' => ['fill' => $this->trans('Fill in for me', [], 'Modules.Demoguard.Shop')]]);
+            Media::addJsDef(['demoguard' => [
+                'fill' => $this->trans('Fill in for me', [], 'Modules.Demoguard.Shop'),
+                'explanation' => $this->trans('The company is made up. We fill in made-up details, you tick the consents, choose a delivery and type a BLIK code.', [], 'Modules.Demoguard.Shop'),
+            ]]);
             $controller->registerJavascript('demoguard-fill', 'modules/demoguard/views/js/fill.js', ['position' => 'bottom', 'priority' => 300]);
         }
     }
@@ -135,6 +139,11 @@ class DemoGuard extends Module
         return $this->fetch('module:demoguard/views/templates/hook/footer.tpl');
     }
 
+    public function hookDisplayCheckoutBeforeConfirmation(): string
+    {
+        return $this->fetch('module:demoguard/views/templates/hook/missing.tpl');
+    }
+
     public function hookDisplayBusinessAccountEntry(): string
     {
         if (!DemoCompany::isPossible() || $this->context->customer->isLogged()) {
@@ -145,13 +154,13 @@ class DemoGuard extends Module
         return $this->fetch('module:demoguard/views/templates/hook/company.tpl');
     }
 
-    /** Scripts of the checkout read errors as JSON. */
+    /** The script of the checkout shows only errors that come with a successful status. */
     private function refuse(int $status): never
     {
-        http_response_code($status);
-        $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'json');
-        header('Content-Type: ' . ($wantsJson ? 'application/json' : 'text/plain') . '; charset=utf-8');
-        exit($wantsJson ? json_encode(['success' => false, 'errors' => [$this->refusal()]]) : $this->refusal());
+        $isCheckoutStep = str_starts_with($this->context->controller::class, Watchlist::CHECKOUT_STEPS);
+        http_response_code($isCheckoutStep ? 200 : $status);
+        header('Content-Type: ' . ($isCheckoutStep ? 'application/json' : 'text/plain') . '; charset=utf-8');
+        exit($isCheckoutStep ? json_encode(['success' => false, 'errors' => [$this->refusal()]]) : $this->refusal());
     }
 
     public function refusal(): string

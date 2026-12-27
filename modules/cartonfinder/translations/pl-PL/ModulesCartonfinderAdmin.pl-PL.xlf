@@ -6,6 +6,10 @@
         <source>A, small</source>
         <target>A, mała</target>
       </trans-unit>
+      <trans-unit id="f9e9150b998dffe73596683cecabc394">
+        <source>Address of the page linked under the three sides. Leave empty for no link.</source>
+        <target>Adres strony podlinkowanej pod trzema wymiarami. Puste pole: bez linku.</target>
+      </trans-unit>
       <trans-unit id="b924ccd11a26cc2c3c77893631c5217d">
         <source>B, medium</source>
         <target>B, średnia</target>
@@ -37,6 +41,10 @@
       <trans-unit id="c4b2733d58ce7b2ccb4b38db20844f93">
         <source>Metres on a roll</source>
         <target>Metrów na rolce</target>
+      </trans-unit>
+      <trans-unit id="ee369c48738a1127f17ee2bc50945ac1">
+        <source>Page about measuring</source>
+        <target>Strona o mierzeniu</target>
       </trans-unit>
       <trans-unit id="98cd1bd54fa744be658d0c3a369f183e">
         <source>Reference of the product. Leave empty to offer none.</source>
@@ -73,6 +81,10 @@
       <trans-unit id="05b0527aedc1787eb57e48859362fd6a">
         <source>Tape offered with cartons</source>
         <target>Taśma do kompletu</target>
+      </trans-unit>
+      <trans-unit id="85481a08f3bcfd7571e225db79bab25d">
+        <source>The address of the page about measuring starts with "/" or "https://".</source>
+        <target>Adres strony o mierzeniu zaczyna się od „/” albo „https://”.</target>
       </trans-unit>
       <trans-unit id="6337233212b232d22e1d98589a5459e4">
         <source>The module fills it in whenever a carton is saved.</source>

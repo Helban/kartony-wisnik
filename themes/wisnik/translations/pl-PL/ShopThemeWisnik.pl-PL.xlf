@@ -6,9 +6,17 @@
         <source>%quantity% pcs. cost %total%</source>
         <target>%quantity% szt. to %total%</target>
       </trans-unit>
+      <trans-unit id="bbfc9d9c2d33f5e32ef1ec885c84fdc9">
+        <source>%quantity% pcs. × %price% = %total%</source>
+        <target>%quantity% szt. × %price% = %total%</target>
+      </trans-unit>
       <trans-unit id="785867ffacf8b20dab8c6ca7ae44fd46">
         <source>Cart: %number% pcs., %total%</source>
         <target>Koszyk: %number% szt., %total%</target>
+      </trans-unit>
+      <trans-unit id="6ff063fbc860a79759a7369ac32cee22">
+        <source>Checkout</source>
+        <target>Zamówienie</target>
       </trans-unit>
       <trans-unit id="3ec365dd533ddb7ef3d1c111186ce872">
         <source>Details</source>
@@ -18,9 +26,21 @@
         <source>Filters</source>
         <target>Filtry</target>
       </trans-unit>
+      <trans-unit id="b8242339c5fb0cb449796b12f2755c16">
+        <source>Find a carton</source>
+        <target>Dobierz karton</target>
+      </trans-unit>
+      <trans-unit id="5e136fae06a2284367755df5ebb89a80">
+        <source>Go to the cart</source>
+        <target>Przejdź do koszyka</target>
+      </trans-unit>
       <trans-unit id="eba3dd6d8ff1f557ec09b0485f8d9861">
         <source>Lowest price of the 30 days before the reduction: %price%</source>
         <target>Najniższa cena z 30 dni przed obniżką: %price%</target>
+      </trans-unit>
+      <trans-unit id="3e5cdf47f60110ee4bb6aefa2e97f7a5">
+        <source>Measure your item and we will find the carton, or look into one of the departments.</source>
+        <target>Zmierz swoją rzecz, a dobierzemy karton. Możesz też zajrzeć do jednego z działów.</target>
       </trans-unit>
       <trans-unit id="d95cf4ab2cbf1dfb63f066b50558b07d">
         <source>My account</source>
@@ -29,6 +49,10 @@
       <trans-unit id="8cf4c4691e8f60efab961f212018283c">
         <source>Often bought together</source>
         <target>Przyda się do kompletu</target>
+      </trans-unit>
+      <trans-unit id="588907ab2d492aca0b07b5bf9c931eea">
+        <source>On sale</source>
+        <target>Promocja</target>
       </trans-unit>
       <trans-unit id="95d1de38bce3950cc0517e9e061b317c">
         <source>Parcel locker: %locker%</source>
@@ -62,6 +86,10 @@
         <source>The more pieces, the lower the price</source>
         <target>Im więcej sztuk, tym niższa cena</target>
       </trans-unit>
+      <trans-unit id="0fcceb6aed7f9856e6f5a4c8d7c821ce">
+        <source>The whole cart: %total%</source>
+        <target>Cały koszyk: %total%</target>
+      </trans-unit>
       <trans-unit id="012d4ec9c4470866171a0c180c059384">
         <source>Too large for a parcel locker</source>
         <target>Za duży do paczkomatu, tylko kurier</target>
@@ -77,6 +105,10 @@
       <trans-unit id="6de1dd0fd31a5cf0ee0f5302cc65873f">
         <source>from %quantity% pcs. %price%</source>
         <target>od %quantity% szt. %price%</target>
+      </trans-unit>
+      <trans-unit id="da4aadb390519ea5808bb3cbd4b0f3e1">
+        <source>outside %size%</source>
+        <target>z zewnątrz %size%</target>
       </trans-unit>
       <trans-unit id="cacb23798a2531d2b4e3877a1d29ea81">
         <source>per piece, with VAT</source>

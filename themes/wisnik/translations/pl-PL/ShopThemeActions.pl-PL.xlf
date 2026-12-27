@@ -2,6 +2,10 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="themes/wisnik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
     <body>
+      <trans-unit id="ec211f7c20af43e742bf2570c3cb84f9">
+        <source>Add</source>
+        <target>Dodaj</target>
+      </trans-unit>
       <trans-unit id="8c53e9fa4e0e1e815c90f48657d17f05">
         <source>Add to cart %product_name%</source>
         <target>Dodaj do koszyka: %product_name%</target>

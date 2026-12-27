@@ -8,7 +8,7 @@
       </trans-unit>
       <trans-unit id="f9351663da9c8ea1e1a459cc6de20bfc">
         <source>A demo shop: nothing is sent and nothing is charged.</source>
-        <target>Sklep pokazowy: nic nie wyślemy i nic nie pobierzemy z konta.</target>
+        <target>Sklep pokazowy: bez wysyłki i bez płacenia.</target>
       </trans-unit>
       <trans-unit id="8d205355ca43545f985f590e9a0a4098">
         <source>Come in as a company</source>
@@ -21,6 +21,14 @@
       <trans-unit id="fdc886d4b0e5789ac31fbabfe3e8c99f">
         <source>Only looking around? Come in as a company that is already approved.</source>
         <target>Tylko się rozglądasz? Wejdź jako firma, która jest już zatwierdzona.</target>
+      </trans-unit>
+      <trans-unit id="053e96e1afa2a3854244e07be3a91437">
+        <source>The button works once both consents are ticked, a delivery and a payment are chosen.</source>
+        <target>Przycisk zadziała, gdy zaznaczysz obie zgody i wybierzesz dostawę oraz płatność.</target>
+      </trans-unit>
+      <trans-unit id="08d2eeef39f41592a26ec0a31a368e67">
+        <source>The company is made up. We fill in made-up details, you tick the consents, choose a delivery and type a BLIK code.</source>
+        <target>To pokaz. Wpiszemy zmyślone dane, a Ty zaznaczysz zgody, wybierzesz dostawę i wpiszesz kod BLIK.</target>
       </trans-unit>
       <trans-unit id="f58e1a261f132b7a35b15e129b326690">
         <source>This is a demo shop and it has had enough for this hour. Come back in the next one.</source>

@@ -354,6 +354,10 @@
         <source>We couldn't load your payment options. Please try again.</source>
         <target>Nie udało się wczytać sposobów płatności. Spróbuj jeszcze raz.</target>
       </trans-unit>
+      <trans-unit id="6f29417363e10b59c2e17c79ee2c76b6">
+        <source>We couldn't save your delivery address. Please check the fields above and try again.</source>
+        <target>Nie udało się zapisać adresu. Sprawdź pola wyżej i spróbuj jeszcze raz.</target>
+      </trans-unit>
       <trans-unit id="51cb70bea00ccdb79e8458d4a683e369">
         <source>Write a comment about this order</source>
         <target>Uwagi do zamówienia</target>

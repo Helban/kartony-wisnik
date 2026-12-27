@@ -30,6 +30,33 @@
   }
 }
 
+.checkout-title {
+  margin-bottom: 20px;
+}
+
+.one-page-checkout :is(.form-control, .form-select):not(textarea) {
+  min-height: 46px;
+}
+
+.checkout-grid__content .form-check {
+  display: flex;
+  gap: 10px;
+  padding-left: 0;
+}
+
+.checkout-grid__content .form-check-input {
+  float: none;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 1px 0 0;
+}
+
+.required::before,
+.required::after {
+  color: var(--print);
+}
+
 @media (width < 768px) {
   .opc-form-fields-row {
     row-gap: 0;

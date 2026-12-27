@@ -50,7 +50,7 @@
 
 .price s,
 .price__unit,
-.price__lowest {
+.price .price__lowest {
   margin-bottom: 16px;
   color: var(--ink-soft);
 }

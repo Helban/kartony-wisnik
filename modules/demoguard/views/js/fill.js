@@ -31,6 +31,21 @@
   button.addEventListener('click', () => {
     type(visible('email'), `anna.pokazowa.${Date.now().toString(36)}@example.com`);
     Object.entries(DETAILS).forEach(([name, text]) => type(visible(name), text));
+    // Nobody ticks a consent for a customer, and nothing further shows up without it.
+    const consent = [...form.querySelectorAll('.js-opc-contact-section [type="checkbox"][required]')].find(({ checked }) => !checked);
+    consent?.focus({ focusVisible: true, preventScroll: true });
+    consent?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
-  form.prepend(button);
+  const box = Object.assign(document.createElement('div'), { className: 'demo-help' });
+  box.append(Object.assign(document.createElement('p'), { textContent: window.demoguard.explanation }), button);
+  form.prepend(box);
+
+  // The checkout keeps the reason to itself when the shop refuses a visitor, for example after the hourly limit.
+  const refusal = Object.assign(document.createElement('p'), { className: 'demo-help__refusal' });
+  refusal.setAttribute('role', 'alert');
+  box.append(refusal);
+  window.prestashop.on('opcGuestInitFailed', ({ resp }) => {
+    refusal.textContent = Object.values(resp?.errors ?? {}).flat().join(' ');
+    if (refusal.textContent) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
 })();

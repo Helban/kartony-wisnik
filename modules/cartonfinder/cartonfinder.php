@@ -67,7 +67,10 @@ class CartonFinder extends Module
 
     public function uninstall(): bool
     {
-        return CartonFeatures::uninstall() && ExtraProduct::removeSettings() && parent::uninstall();
+        return CartonFeatures::uninstall()
+            && ExtraProduct::removeSettings()
+            && Configuration::deleteByName(SettingsForm::HELP_ADDRESS)
+            && parent::uninstall();
     }
 
     public function getContent(): string
@@ -115,6 +118,7 @@ class CartonFinder extends Module
                 ['label' => $this->trans('Width', [], 'Modules.Cartonfinder.Shop'), 'value' => $width],
                 ['label' => $this->trans('Height', [], 'Modules.Cartonfinder.Shop'), 'value' => $height],
             ],
+            'help_url' => (string) Configuration::get(SettingsForm::HELP_ADDRESS),
             'picture_url' => $this->getPathUri() . 'views/img/',
             'version' => $this->version,
             'script' => $this->scriptUrl('finder.js'),

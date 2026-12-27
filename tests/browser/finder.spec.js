@@ -19,7 +19,19 @@ test('an item too big gets an answer and nothing to order', async ({ page }) => 
   await page.goto('/');
   await measure(page, ['120', '40', '40']);
   await expect(page.locator('.js-finder-fit')).toContainText('80 × 40 × 30 cm');
-  await expect(page.locator('.js-finder-slip')).toHaveAttribute('inert', '');
+  await expect(page.locator('.js-finder-add')).toBeHidden();
+  await expect(page.locator('.js-finder-ask')).toHaveAttribute('href', /kontakt/);
+});
+
+test('a side that is not a number takes the carton found before off the slip', async ({ page }) => {
+  await page.goto('/');
+  await measure(page, ['abc', '17', '12']);
+  await expect(page.locator('.js-finder-fit')).toContainText('Wpisz każdy bok w centymetrach');
+  await expect(page.locator('.js-finder-add')).toBeHidden();
+  await expect(page.locator('.js-finder-total')).toBeEmpty();
+  await measure(page, ['27', '17', '12']);
+  await expect(page.locator('.js-finder-add')).toBeVisible();
+  await expect(page.locator('.js-finder-total')).toContainText('47,25');
 });
 
 test('tape and filling are left for the customer to choose, then go to the cart with the cartons', async ({ page }) => {

@@ -21,6 +21,7 @@ final class FinderWordings
         return [
             'fits' => $this->translator->trans('%size% fits, %slack% cm to spare.', [], 'Modules.Cartonfinder.Shop'),
             'nothing_fits' => $this->translator->trans('We have no carton this big. The largest one is %size% inside.', [], 'Modules.Cartonfinder.Shop'),
+            'unreadable' => $this->translator->trans('Type every side in centimetres, for example 27 or 27.5.', [], 'Modules.Cartonfinder.Shop'),
             'locker' => $this->translator->trans('%size% outside. Parcel locker: %locker%.', [], 'Modules.Cartonfinder.Shop'),
             'courier' => $this->translator->trans('%size% outside. Too big for a parcel locker, a courier will take it.', [], 'Modules.Cartonfinder.Shop'),
             'each' => $this->translator->trans('%price% each.', [], 'Modules.Cartonfinder.Shop'),

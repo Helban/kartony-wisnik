@@ -10,6 +10,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 final class SettingsForm
 {
     public const SUBMIT = 'submitCartonfinder';
+    public const HELP_ADDRESS = 'CARTONFINDER_HELP_ADDRESS';
 
     private readonly TranslatorInterface $translator;
 
@@ -23,6 +24,10 @@ final class SettingsForm
     {
         $errors = [];
         $extras = [];
+        $helpAddress = trim((string) \Tools::getValue(self::HELP_ADDRESS));
+        if ($helpAddress !== '' && !preg_match('#^(/(?!/)|https?://)#', $helpAddress)) {
+            $errors[] = $this->translator->trans('The address of the page about measuring starts with "/" or "https://".', [], 'Modules.Cartonfinder.Admin');
+        }
         foreach (ExtraProduct::cases() as $extra) {
             $reference = trim((string) \Tools::getValue($extra->productSetting()));
             $holds = (float) strtr((string) \Tools::getValue($extra->contentSetting()), ',', '.');
@@ -42,6 +47,7 @@ final class SettingsForm
         foreach ($extras as [$extra, $productId, $holds]) {
             $extra->save($productId, $holds);
         }
+        \Configuration::updateValue(self::HELP_ADDRESS, $helpAddress);
         foreach ([CartonFeatures::INSIDE, CartonFeatures::OUTSIDE, CartonFeatures::LOCKER] as $setting) {
             \Configuration::updateValue($setting, (int) \Tools::getValue($setting));
         }
@@ -70,6 +76,7 @@ final class SettingsForm
                 $this->textField(ExtraProduct::Tape->contentSetting(), $this->translator->trans('Metres on a roll', [], 'Modules.Cartonfinder.Admin'), ''),
                 $this->textField(ExtraProduct::Filler->productSetting(), $this->translator->trans('Filling offered with cartons', [], 'Modules.Cartonfinder.Admin'), $this->translator->trans('Reference of the product. Leave empty to offer none.', [], 'Modules.Cartonfinder.Admin')),
                 $this->textField(ExtraProduct::Filler->contentSetting(), $this->translator->trans('Litres in a bag', [], 'Modules.Cartonfinder.Admin'), ''),
+                $this->textField(self::HELP_ADDRESS, $this->translator->trans('Page about measuring', [], 'Modules.Cartonfinder.Admin'), $this->translator->trans('Address of the page linked under the three sides. Leave empty for no link.', [], 'Modules.Cartonfinder.Admin')),
             ],
             'submit' => ['title' => $this->translator->trans('Save', [], 'Modules.Cartonfinder.Admin')],
         ]]]);
@@ -78,7 +85,7 @@ final class SettingsForm
     /** @return array<string, string|int> */
     private function values(): array
     {
-        $values = [];
+        $values = [self::HELP_ADDRESS => (string) \Tools::getValue(self::HELP_ADDRESS, \Configuration::get(self::HELP_ADDRESS))];
         foreach ([CartonFeatures::INSIDE, CartonFeatures::OUTSIDE, CartonFeatures::LOCKER] as $setting) {
             $values[$setting] = (int) \Tools::getValue($setting, \Configuration::get($setting));
         }

@@ -65,6 +65,7 @@
 }
 
 .carton-table__scroll {
+  position: relative;
   overflow-x: auto;
 }
 
@@ -158,14 +159,19 @@
   fill: #a87a49;
 }
 
+@media (width < 940px) {
+  .carton-table__drawing,
+  .carton-table tr > :nth-child(3) {
+    display: none;
+  }
+}
+
 @media (width < 768px) {
   .carton-table {
     padding-block: 60px;
   }
 
-  .carton-table__drawing,
   .carton-table__locker,
-  .carton-table tr > :nth-child(3),
   .carton-table tr > :nth-last-child(2):nth-child(n + 5) {
     display: none;
   }
@@ -193,5 +199,21 @@
   .carton-table td button {
     padding-inline: 7px;
     font-size: 0.9375rem;
+  }
+}
+
+@media (width < 380px) {
+  .carton-table tbody b {
+    font-size: 1rem;
+  }
+
+  .carton-table small {
+    font-size: 0.8125rem;
+    white-space: normal;
+  }
+
+  .carton-table td button {
+    padding: 8px 5px;
+    font-size: 0.875rem;
   }
 }
