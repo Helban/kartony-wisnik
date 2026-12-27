@@ -30,6 +30,7 @@ changed in the panel:
 | `themes/wisnik` | child theme of Hummingbird: colours, header, product page, missing Polish translations |
 | `content` | products, categories, pages and photos with the script that loads them |
 | `bin` | local installation and upkeep |
+| `upgrade` | the same shop taken from 8.2.9 to 9.2.2: scripts, times and what went wrong |
 | `tests/unit`, `tests/integration`, `tests/js`, `tests/browser` | PHPUnit, PHPUnit inside the shop, node:test, Playwright |
 
 ## Checks
@@ -66,7 +67,6 @@ takes the pictures shown before the 3D code arrives.
 - Tape and filling in the finder are never ticked for the customer.
 - Companies have their own customer group with net prices. Approval adds a customer to it, refusal takes them out.
 - The check digit of a tax number is verified, no office is asked about it.
-
 - The size in the name of a carton is the size inside. A parcel locker is chosen by the size outside, which is a feature
   of its own; the module writes the locker next to it whenever the product is saved.
 - Width, height and depth of a product are the parcel as it is sent, with cartons folded flat, from the shortest side to
@@ -80,3 +80,7 @@ takes the pictures shown before the 3D code arrives.
 - 112 of the 378 wordings of Hummingbird 2.1.3 had no Polish translation in the package for 9.2.2 on 27 December 2026.
   The ones this shop shows are in `themes/wisnik/translations`. So are the wordings of `ps_onepagecheckout`: its version
   0.6.7 ships a Polish file under another domain than its code asks for.
+
+## Licence
+
+AFL-3.0, see `LICENSE.md`. Work of others is listed in `THIRD-PARTY.md`.

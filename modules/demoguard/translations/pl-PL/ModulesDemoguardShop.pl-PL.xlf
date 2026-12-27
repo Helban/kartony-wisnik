@@ -24,7 +24,7 @@
       </trans-unit>
       <trans-unit id="f58e1a261f132b7a35b15e129b326690">
         <source>This is a demo shop and it has had enough for this hour. Come back in the next one.</source>
-        <target>To sklep pokazowy i na tę godzinę ma już dość. Wróć w następnej.</target>
+        <target>Sklep pokazowy wyczerpał limit na tę godzinę. Spróbuj za godzinę.</target>
       </trans-unit>
     </body>
   </file>

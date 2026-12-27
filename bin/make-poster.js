@@ -27,7 +27,7 @@ await Promise.all(SHOTS.map(async ({ file, ...screen }) => {
     const picture = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
     const canvas = Object.assign(document.createElement('canvas'), { width: picture.width, height: picture.height });
     canvas.getContext('2d').drawImage(picture, 0, 0);
-    return canvas.toDataURL('image/webp', 0.84).split(',')[1];
+    return canvas.toDataURL('image/webp', 0.72).split(',')[1];
   }, shot.toString('base64'));
   await writeFile(`${PICTURES}/${file}`, Buffer.from(webp, 'base64'));
 }));

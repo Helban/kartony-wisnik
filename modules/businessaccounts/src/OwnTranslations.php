@@ -8,16 +8,20 @@ use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\TranslatorBagInterface;
 
 /**
- * PrestaShop 8 puts its translations together before it unpacks the ZIP of a module, so whatever the module names while it
- * is being installed would stay in English. PrestaShop 9.2 does this by itself.
+ * PrestaShop 8 puts its translations together before it knows about a module that has just been unpacked, so whatever the
+ * module saves at that time would stay in English. PrestaShop 9.2 loads them first.
  */
 final class OwnTranslations
 {
+    /** Adds only what is missing: a wording changed in the panel stays as it is. */
     public static function load(TranslatorBagInterface $translator): void
     {
         foreach (glob(dirname(__DIR__) . '/translations/*/*.xlf') ?: [] as $file) {
             [$domain, $locale] = explode('.', basename($file));
-            $translator->getCatalogue($locale)->addCatalogue((new XliffFileLoader())->load($file, $locale, $domain));
+            $catalogue = $translator->getCatalogue($locale);
+            if (!in_array($domain, $catalogue->getDomains(), true)) {
+                $catalogue->addCatalogue((new XliffFileLoader())->load($file, $locale, $domain));
+            }
         }
     }
 }

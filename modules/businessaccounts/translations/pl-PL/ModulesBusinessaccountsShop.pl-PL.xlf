@@ -12,7 +12,7 @@
       </trans-unit>
       <trans-unit id="bd3f741ca87ebc3df8a47d91089d9e9a">
         <source>A whole order pasted from a spreadsheet or sent as a CSV file.</source>
-        <target>Całe zamówienie wklejone z arkusza albo z pliku CSV.</target>
+        <target>Zamówienie wklejone z arkusza albo z pliku CSV.</target>
       </trans-unit>
       <trans-unit id="e6dd2751096233ededb80a3c876ee7db">
         <source>At least 8 characters.</source>
@@ -172,7 +172,7 @@
       </trans-unit>
       <trans-unit id="a936738ee80d4cd5cd77b6e9af7fe724">
         <source>What a company gets</source>
-        <target>Co ma firma</target>
+        <target>Co daje konto firmowe</target>
       </trans-unit>
       <trans-unit id="bd7c6f5dc11f545e84618260927e0df6">
         <source>You see net prices. Paste a whole order from a spreadsheet: a symbol and a number of pieces in each row.</source>

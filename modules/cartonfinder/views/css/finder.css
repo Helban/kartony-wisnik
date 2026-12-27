@@ -426,3 +426,15 @@
     border-left: 0;
   }
 }
+
+/* The answer comes from the script. Its place is kept, so that the picture below does not move. */
+@media (width < 560px) {
+  .carton-finder__fit {
+    min-height: 3em;
+  }
+
+  .carton-finder__others {
+    align-content: start;
+    min-height: 87px;
+  }
+}

@@ -48,7 +48,7 @@
       </trans-unit>
       <trans-unit id="7f8c0283f16925caed8e632086b81b9c">
         <source>Sent</source>
-        <target>Wysłane</target>
+        <target>Data zgłoszenia</target>
       </trans-unit>
       <trans-unit id="ec53a8c4f07baed5d8825072c89799be">
         <source>Status</source>

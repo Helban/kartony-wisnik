@@ -159,6 +159,7 @@ class CartonFinder extends Module
     public function refreshLocker(int $productId): void
     {
         $features = new CartonFeatures();
+        OwnTranslations::load($this->getTranslator());
         $languageId = (int) Configuration::get('PS_LANG_DEFAULT');
         $outside = $features->outside($productId, $languageId);
         $features->saveLocker($productId, $outside ? $this->lockerLabel(Locker::smallestFor($outside)) : '', $languageId);

@@ -7,7 +7,9 @@
         "friendsofphp/php-cs-fixer": "^3.64",
         "phpstan/phpstan": "^2.2",
         "phpunit/phpunit": "^11.5",
-        "prestashop/php-dev-tools": "^5.0"
+        "prestashop/php-dev-tools": "^5.0",
+        "symfony/config": "^6.4",
+        "symfony/translation": "^6.4"
     },
     "autoload-dev": {
         "psr-4": {

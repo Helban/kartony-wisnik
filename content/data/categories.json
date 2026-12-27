@@ -2,7 +2,7 @@
   {
     "key": "kartony",
     "name": "Kartony klapowe",
-    "description": "<p>Trzynaście rozmiarów z tektury falistej. W nazwie jest wymiar w środku, a skrytka paczkomatu wynika z wymiaru z zewnątrz, dlatego przy każdym kartonie podajemy oba.</p>",
+    "description": "<p>Trzynaście rozmiarów z tektury falistej. W nazwie jest wymiar w środku, a o skrytce paczkomatu decyduje wymiar z zewnątrz, dlatego przy każdym kartonie podajemy oba.</p>",
     "tiers": [1, 25, 100],
     "company_tier": 300,
     "filters": [
@@ -20,7 +20,7 @@
   {
     "key": "tasmy",
     "name": "Taśmy",
-    "description": "<p>Akrylowe, papierowe, z nadrukiem i ostrzegawcza. Cena spada od 6 rolek i od całego kartonu, czyli 36 rolek.</p>",
+    "description": "<p>Taśmy akrylowe, papierowe, z nadrukiem i ostrzegawcza. Cena spada od 6 rolek i od całego kartonu, czyli 36 rolek.</p>",
     "tiers": [1, 6, 36],
     "company_tier": 144,
     "filters": [
@@ -51,7 +51,7 @@
   {
     "key": "koperty",
     "name": "Koperty",
-    "description": "<p>Bąbelkowe na rzeczy, które trzeba osłonić, i kartonowe na te, które mają dojść płaskie. Mieszczą arkusze od A6 do B3.</p>",
+    "description": "<p>Koperty bąbelkowe na rzeczy, które trzeba osłonić, i kartonowe na te, które mają dojść płaskie. Mieszczą arkusze od A6 do B3.</p>",
     "tiers": [1, 25, 100],
     "company_tier": 500,
     "filters": [

@@ -27,14 +27,17 @@ Unpack `autoupgrade` into `modules/` of the shop, then in its root directory:
 | Open the shop | `php bin/console prestashop:config set PS_SHOP_ENABLE --value=1` | |
 
 Run `snapshot.php` again and compare. It lists the rows of 22 tables and the prices of all products for a visitor and for a
-company at five quantities. After the update all 107 lines were the same as before.
+company at five quantities. After the update all 107 lines were the same as before, in both rehearsals.
+
+Then `cartonfinder` and `businessaccounts` were removed and uploaded again as ZIP files in the panel of 9.2.2, and an order
+was placed and paid with test BLIK under the new theme.
 
 ## What went wrong, or would have
 
 1. **Names in English after installing our modules from a ZIP on 8.2.** PrestaShop 8 puts its translations together before
-   the files of an uploaded module exist, so the customer group came out as "Companies" and the product features as "Size
-   inside". 9.2 loads them first. The modules now load their own translations at the start of the installation
-   (`src/OwnTranslations.php`).
+   the files of an uploaded module exist, so the customer group came out as "Companies", the product features as "Size
+   inside" and the lockers as "A, small". 9.2 loads them first. The modules now add their own translations whenever they
+   save a name and the shop does not know them yet (`src/OwnTranslations.php`).
 2. **Square thumbnails under the new theme.** Enabling a theme replaces the list of picture sizes, but makes only the files
    that are missing. Sizes that share a name with the old theme (`cart_default`, `medium_default`, `large_default`,
    `home_default`) kept their old files: 125 × 125 instead of 125 × 94 in the cart. Regenerating thumbnails fixes it.

@@ -18,7 +18,7 @@
       "15x10"
     ],
     "photo": "karton-15-10-8.jpg",
-    "short": "Na kubek, kosmetyki albo drobną elektronikę. Z zewnątrz ma 9 cm wysokości, więc jedzie już w średniej skrytce paczkomatu."
+    "short": "Na kubek, kosmetyki albo drobną elektronikę. Z zewnątrz ma 9 cm wysokości, więc potrzebuje średniej skrytki paczkomatu."
   },
   {
     "sku": "KK-201506",
@@ -306,7 +306,7 @@
     },
     "tags": [],
     "photo": "tasma-akrylowa-przezroczysta.jpg",
-    "short": "Nie zasłania nadruku ani etykiety, którą nią przykleisz."
+    "short": "Nie zasłania nadruku ani przyklejonej nią etykiety."
   },
   {
     "sku": "TA-BI-48",
@@ -382,7 +382,7 @@
     },
     "tags": [],
     "photo": "tasma-papierowa-zbrojona.jpg",
-    "short": "Z nitkami z włókna szklanego, do ciężkich i długich paczek. Klej włącza się po zwilżeniu wodą."
+    "short": "Z nitkami z włókna szklanego, do ciężkich i długich paczek. Klej działa dopiero po zwilżeniu wodą."
   },
   {
     "sku": "TN-SZ-48",
@@ -532,7 +532,7 @@
     },
     "tags": [],
     "photo": "skropak-100.jpg",
-    "short": "Lekkie chrupki ze skrobi, które wsypujesz dookoła rzeczy."
+    "short": "Skropak to lekkie chrupki ze skrobi, które wsypujesz dookoła rzeczy."
   },
   {
     "sku": "WS-400",

@@ -1,6 +1,6 @@
 <?php
 
-/** Installs every package of dist/ the way the panel does after an upload. */
+/** Installs every package of dist/ on PrestaShop 8.2 with the code its panel uses. On 9.2 upload them in the panel. */
 
 declare(strict_types=1);
 
@@ -11,8 +11,7 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require getcwd() . '/config/config.inc.php';
-$kernelClass = class_exists(AdminKernel::class) ? AdminKernel::class : 'AppKernel'; // the one of 8.2
-$kernel = new $kernelClass('prod', false);
+$kernel = new AppKernel('prod', false);
 $kernel->boot();
 $context = Context::getContext();
 $context->employee = new Employee(1);
@@ -21,6 +20,9 @@ $context->language = new Language((int) Configuration::get('PS_LANG_DEFAULT'));
 $manager = ModuleManagerBuilder::getInstance()->build();
 foreach (glob('/repo/dist/*.zip') ?: [] as $package) {
     $name = basename($package, '.zip');
+    if (Module::isInstalled($name)) {
+        continue;
+    }
     $copy = sys_get_temp_dir() . '/' . basename($package);
     copy($package, $copy);
     try {
