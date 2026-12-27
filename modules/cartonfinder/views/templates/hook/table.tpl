@@ -11,7 +11,7 @@
       </div>
     </div>
     <p class="carton-table__hint">
-      {l s='Lockers go by the outside size, board and flaps included. Every compartment is 38 × 64 cm and only the height changes: Small 8 cm, Medium 19 cm, Large 41 cm.' d='Modules.Cartonfinder.Shop'}
+      {l s='Lockers go by the outside size, board and flaps included. Every compartment is 38 × 64 cm and only the height changes: Small 8 cm, Medium 19 cm, Large 41 cm.' d='Modules.Cartonfinder.Shop'}
       {if $is_net}{l s='Prices are ex. VAT.' d='Modules.Cartonfinder.Shop'}{/if}
     </p>
     <div class="carton-table__scroll">

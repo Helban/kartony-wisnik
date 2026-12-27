@@ -114,9 +114,9 @@
         <source>Lockers go by the outside size, board and closed flaps included.</source>
         <target>Skrytkę liczymy z wymiaru z zewnątrz, razem z tekturą i zamkniętymi klapami.</target>
       </trans-unit>
-      <trans-unit id="de8d0f056af1086f21a904cfe1fab7ad">
-        <source>Lockers go by the outside size, board and flaps included. Every compartment is 38 × 64 cm and only the height changes: Small 8 cm, Medium 19 cm, Large 41 cm.</source>
-        <target>Do skrytki liczy się wymiar z zewnątrz, razem z tekturą i klapami. Każda ma 38 × 64 cm, różni je wysokość: A 8 cm, B 19 cm, C 41 cm.</target>
+      <trans-unit id="a23ac9eb61dfb79b12de02d92d00ceed">
+        <source>Lockers go by the outside size, board and flaps included. Every compartment is 38 × 64 cm and only the height changes: Small 8 cm, Medium 19 cm, Large 41 cm.</source>
+        <target>Do skrytki liczy się wymiar z zewnątrz, razem z tekturą i klapami. Każda ma 38 × 64 cm, różni je wysokość: A 8 cm, B 19 cm, C 41 cm.</target>
       </trans-unit>
       <trans-unit id="80d6702753eb09ed44bb3549be2f59a8">
         <source>Measure it.</source>
