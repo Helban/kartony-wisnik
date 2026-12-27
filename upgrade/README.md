@@ -19,10 +19,10 @@ Unpack `autoupgrade` into `modules/` of the shop, then in its root directory:
 | Requirements | `… update:check-requirements --channel=online admin-dev` | |
 | Modules | `… update:check-modules --channel=online admin-dev` | |
 | Close the shop | `php bin/console prestashop:config set PS_SHOP_ENABLE --value=0` | |
-| Copy of files, pictures and database | `… backup:create --include-images=1 admin-dev` | 19 s |
-| Update | `… update:start --channel=online admin-dev` | 29 s |
+| Copy of files, pictures and database | `… backup:create --include-images=1 admin-dev` | 16 s |
+| Update | `… update:start --channel=online admin-dev` | 23 s |
 | New theme | copy `themes/wisnik`, `php bin/console prestashop:theme:enable wisnik` | |
-| Thumbnails | `php bin/console prestashop:thumbnails:regenerate products --delete` | 28 s |
+| Thumbnails | `php bin/console prestashop:thumbnails:regenerate products --delete` | 25 s |
 | One-page checkout | `php bin/console prestashop:module install ps_onepagecheckout`, then `PS_ONE_PAGE_CHECKOUT_ENABLED` = 1 | |
 | Open the shop | `php bin/console prestashop:config set PS_SHOP_ENABLE --value=1` | |
 
