@@ -70,17 +70,18 @@ export class Stage {
       if (this.shown) this.showPhoto(this.shown.carton);
       return;
     }
-    this.draw(true);
+    this.draw('jumpTo');
     this.host.classList.add('is-live');
   }
 
-  draw(atOnce = false) {
+  /** @param {'moveTo'|'jumpTo'} manner a new carton moves into place, the very first one is there at once */
+  draw(manner = 'moveTo') {
     if (!this.scene || !this.shown) return;
     const { carton: { inside, size }, item } = this.shown;
     const [il, iw, ih] = standingIn(item, inside);
     const [l, w, h] = inside;
     this.scene.label(size.replace(' cm', ''), `${item.join(' × ').replaceAll('.', ',')} cm`);
-    this.scene[atOnce ? 'jumpTo' : 'moveTo']({ ...this.state, l, w, h, il, iw, ih });
+    this.scene[manner]({ ...this.state, l, w, h, il, iw, ih });
   }
 
   showPhoto(carton) {

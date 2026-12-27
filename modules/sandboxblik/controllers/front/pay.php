@@ -21,24 +21,42 @@ class SandboxblikPayModuleFrontController extends ModuleFrontController
         if (!$this->isTokenValid() || !$this->module->active || !$this->isReady($cart)) {
             Tools::redirect($this->context->link->getPageLink('order'));
         }
-        // Two clicks or two tabs wait here for each other. The connection takes the lock with it when it ends.
-        Db::getInstance()->getValue(sprintf("SELECT GET_LOCK('sandboxblik_%d', %d)", $cart->id, self::LONGEST_WAIT_SECONDS), false);
-        $placedOrder = (int) Db::getInstance()->getValue('SELECT id_order FROM `' . _DB_PREFIX_ . 'orders` WHERE id_cart = ' . (int) $cart->id, false);
+        $placedOrder = $this->orderPlacedMeanwhile($cart);
         if ($placedOrder) {
             $this->thankFor($placedOrder, $cart);
         }
         $code = (string) preg_replace('/\s+/', '', (string) Tools::getValue('blik_code'));
-        if (!preg_match('/^\d{6}$/', $code)) {
-            $this->sendBack($this->trans('A BLIK code has six digits. Here any will do, for example 123456.', [], 'Modules.Sandboxblik.Shop'));
-        }
-
-        /** @var string|null $refusal other modules may put a reason here */
-        $refusal = null;
-        Hook::exec('actionSandboxPaymentBefore', ['cart' => $cart, 'refusal' => &$refusal]);
+        $refusal = $this->refusalFor($cart, $code);
         if ($refusal !== null) {
             $this->sendBack($refusal);
         }
+        $this->placeOrder($cart, $code);
+        $this->thankFor((int) $this->module->currentOrder, $cart);
+    }
 
+    /** Two clicks or two tabs wait here for each other. The connection takes the lock with it when it ends. */
+    private function orderPlacedMeanwhile(Cart $cart): int
+    {
+        $db = Db::getInstance();
+        $db->getValue(sprintf("SELECT GET_LOCK('sandboxblik_%d', %d)", $cart->id, self::LONGEST_WAIT_SECONDS), false);
+
+        return (int) $db->getValue('SELECT id_order FROM `' . _DB_PREFIX_ . 'orders` WHERE id_cart = ' . (int) $cart->id, false);
+    }
+
+    private function refusalFor(Cart $cart, string $code): ?string
+    {
+        if (!preg_match('/^\d{6}$/', $code)) {
+            return $this->trans('A BLIK code has six digits. Here any will do, for example 123456.', [], 'Modules.Sandboxblik.Shop');
+        }
+        /** @var string|null $refusal other modules may put a reason here */
+        $refusal = null;
+        Hook::exec('actionSandboxPaymentBefore', ['cart' => $cart, 'refusal' => &$refusal]);
+
+        return $refusal;
+    }
+
+    private function placeOrder(Cart $cart, string $code): void
+    {
         $total = (float) $cart->getOrderTotal(true, Cart::BOTH);
         try {
             $payment = SandboxBlik::stripe()->start(StripeClient::inGrosze($total), $code, (int) $cart->id, $this->onceKey($cart, $total, $code));
@@ -59,8 +77,6 @@ class SandboxblikPayModuleFrontController extends ModuleFrontController
             $this->context->customer->secure_key,
         );
         (new Payments())->remember((int) $this->module->currentOrder, $payment['id']);
-
-        $this->thankFor((int) $this->module->currentOrder, $cart);
     }
 
     private function thankFor(int $orderId, Cart $cart): never

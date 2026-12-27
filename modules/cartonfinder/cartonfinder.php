@@ -96,8 +96,9 @@ class CartonFinder extends Module
     public function hookActionFrontControllerSetMedia(): void
     {
         if ($this->isHomePage()) {
-            $this->context->controller->registerStylesheet('cartonfinder-finder', 'modules/cartonfinder/views/css/finder.css');
-            $this->context->controller->registerStylesheet('cartonfinder-table', 'modules/cartonfinder/views/css/table.css');
+            foreach (['finder', 'slip', 'table'] as $part) {
+                $this->context->controller->registerStylesheet("cartonfinder-$part", "modules/cartonfinder/views/css/$part.css");
+            }
         }
     }
 

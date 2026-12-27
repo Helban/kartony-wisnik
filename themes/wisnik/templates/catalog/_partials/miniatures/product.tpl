@@ -22,16 +22,16 @@
 
     {foreach from=$product.grouped_features item='feature'}
       {* Escaped here, because a wording prints its values as they are. *}
-      {$value = "<span>`$feature.value|escape:'htmlall'`</span>"}
+      {$fact = "<span>`$feature.value|escape:'htmlall'`</span>"}
       {if $feature.id_feature == Configuration::get('CARTONFINDER_FEATURE_OUTSIDE')}
-        <p class="card-product__note">{l s='outside %size%' sprintf=['%size%' => $value] d='Shop.Theme.Wisnik'}</p>
+        <p class="card-product__note">{l s='outside %size%' sprintf=['%size%' => $fact] d='Shop.Theme.Wisnik'}</p>
       {elseif $feature.id_feature == Configuration::get('CARTONFINDER_FEATURE_LOCKER')}
         {$courier_only = {l s='courier only' d='Modules.Cartonfinder.Admin'}}
         <p class="card-product__note">
           {if $feature.value === $courier_only}
             {l s='Too large for a parcel locker' d='Shop.Theme.Wisnik'}
           {else}
-            {l s='Parcel locker: %locker%' sprintf=['%locker%' => $value] d='Shop.Theme.Wisnik'}
+            {l s='Parcel locker: %locker%' sprintf=['%locker%' => $fact] d='Shop.Theme.Wisnik'}
           {/if}
         </p>
       {/if}
