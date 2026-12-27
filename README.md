@@ -3,6 +3,12 @@
 A PrestaShop 9.2 shop with packaging, in Polish: a child theme of Hummingbird and its own modules. A portfolio piece by
 [helban.dev](https://helban.dev). The company does not exist and nothing is ever sent.
 
+Live: **https://wisnik.helban.dev**. The payment is a test one, any six digits work as the code. "Wejdź jako firma" on the
+[company page](https://wisnik.helban.dev/konto-firmowe) lets you in as an approved business.
+
+PageSpeed Insights, 27 December 2026, home page: 97/100/100/100 on a phone and 100 four times on a computer. The 3D scene
+is loaded after the first move of a visitor, so it does not change the result: without it the phone scored 97 to 99.
+
 ## Modules
 
 The modules need PHP 8.1 or newer. PrestaShop 8.2 runs on 7.2 to 8.1, so there it has to be 8.1. `bin/build-zips.sh` packs them for the panel.
