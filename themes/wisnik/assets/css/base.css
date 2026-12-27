@@ -1,0 +1,157 @@
+/* Fonts and the colours of the shop. Hummingbird keeps its rules in cascade layers, so anything here wins over it. */
+@font-face {
+  font-family: Rubik;
+  src: url("../fonts/rubik-pl.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* The icons the shop uses, 3 KB instead of 125. A character missing here comes from the full file of Hummingbird. */
+@font-face {
+  font-family: "Material Icons";
+  src: url("../fonts/material-icons-shop.woff2") format("woff2");
+  font-display: block;
+  unicode-range: U+E001-F1CC;
+}
+
+:root {
+  --print: #7d1029;
+  --print-deep: #5c0a1d;
+  --ink: #2b1408;
+  --ink-soft: #6b5140;
+  --line: #e2d2c0;
+  --line-strong: #bf9f7b;
+  --tint: #fbf5ee;
+  --radius: 4px;
+  --bs-primary: var(--print);
+  --bs-primary-rgb: 125, 16, 41;
+  --bs-primary-text-emphasis: var(--print);
+  --bs-primary-bg-subtle: #f6e6e9;
+  --bs-body-font-family: rubik, sans-serif;
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-color: var(--ink);
+  --bs-body-color-rgb: 43, 20, 8;
+  --bs-heading-color: var(--ink);
+  --bs-link-color: var(--print);
+  --bs-link-color-rgb: 125, 16, 41;
+  --bs-link-hover-color: var(--print-deep);
+  --bs-link-hover-color-rgb: 92, 10, 29;
+  --bs-border-color: var(--line);
+  --bs-border-radius: var(--radius);
+  --bs-border-radius-sm: var(--radius);
+  --bs-border-radius-lg: 6px;
+  --bs-secondary-color: var(--ink-soft);
+}
+
+body {
+  font-family: Rubik, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3,
+.page-title-section {
+  font-family: inherit;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1,
+.h1,
+.page-title-section {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  color: var(--print);
+}
+
+.container,
+.container-md {
+  max-width: 1360px;
+  padding-inline: 32px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--print);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.btn {
+  --bs-btn-border-radius: var(--radius);
+  --bs-btn-font-weight: 700;
+  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-padding-x: 1.25rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--print);
+  --bs-btn-border-color: var(--print);
+  --bs-btn-hover-bg: var(--print-deep);
+  --bs-btn-hover-border-color: var(--print-deep);
+  --bs-btn-active-bg: var(--print-deep);
+  --bs-btn-active-border-color: var(--print-deep);
+  --bs-btn-disabled-bg: var(--ink-soft);
+  --bs-btn-disabled-border-color: var(--ink-soft);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--print);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-bg: var(--tint);
+  --bs-btn-hover-color: var(--print-deep);
+  --bs-btn-hover-border-color: var(--print);
+  --bs-btn-active-bg: var(--tint);
+  --bs-btn-active-color: var(--print-deep);
+  --bs-btn-active-border-color: var(--print);
+}
+
+.form-control,
+.form-select {
+  --bs-border-color: var(--line-strong);
+
+  border-radius: var(--radius);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--print);
+  box-shadow: 0 0 0 1px var(--print);
+}
+
+.form-check-input:checked {
+  background-color: var(--print);
+  border-color: var(--print);
+}
+
+.breadcrumb__wrapper {
+  margin-bottom: 1.25rem;
+  background: none;
+  padding-block: 10px 0;
+}
+
+.breadcrumb {
+  font-size: 0.9375rem;
+}
+
+@media (width < 820px) {
+  .container,
+  .container-md {
+    padding-inline: 20px;
+  }
+}
+
+/* Four digits have to be readable: cartons are bought by the hundred. */
+.quantity-button__group {
+  flex-wrap: nowrap;
+  width: auto;
+}
+
+.quantity-button__group .form-control {
+  width: 68px;
+  min-width: 68px;
+  padding-inline: 6px;
+}

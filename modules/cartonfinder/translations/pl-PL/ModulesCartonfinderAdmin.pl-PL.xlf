@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/cartonfinder" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="a282edbd0299f07ef024c3e0893f6f6a">
+        <source>A, small</source>
+        <target>A, mała</target>
+      </trans-unit>
+      <trans-unit id="b924ccd11a26cc2c3c77893631c5217d">
+        <source>B, medium</source>
+        <target>B, średnia</target>
+      </trans-unit>
+      <trans-unit id="7023b7f9f73ebd06a135fcb896bc771a">
+        <source>C, large</source>
+        <target>C, duża</target>
+      </trans-unit>
+      <trans-unit id="ca3138ba03f9e43bbe3f3a2754f473a3">
+        <source>Carton finder</source>
+        <target>Dobieranie kartonu</target>
+      </trans-unit>
+      <trans-unit id="75157147f3610b3850962787159aa7c4">
+        <source>Finds the tightest carton for an item and tells which parcel locker it needs.</source>
+        <target>Znajduje najciaśniejszy karton na daną rzecz i mówi, jakiej skrytki paczkomatu potrzebuje.</target>
+      </trans-unit>
+      <trans-unit id="02954a8bb8b11fe0cc0c67e793593397">
+        <source>Size inside</source>
+        <target>Wymiar w środku</target>
+      </trans-unit>
+      <trans-unit id="4c120e529d01f95d291237e93806030f">
+        <source>Size outside</source>
+        <target>Wymiar z zewnątrz</target>
+      </trans-unit>
+      <trans-unit id="eece08519a65446a77416f22d49e5a40">
+        <source>Smallest parcel locker</source>
+        <target>Najmniejsza skrytka paczkomatu</target>
+      </trans-unit>
+      <trans-unit id="62d95ae648acdf1b55035f74d7edfc8a">
+        <source>courier only</source>
+        <target>tylko kurier</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="9ae7041cc2d967d00a6c820b4b7ef239">
+        <source>Available quantity to return:</source>
+        <target>Do zwrotu zostało:</target>
+      </trans-unit>
+      <trans-unit id="6110e3692a789bcff0870b04b13a06bb">
+        <source>Back to home</source>
+        <target>Wróć na stronę główną</target>
+      </trans-unit>
+      <trans-unit id="89738fc42cc75be2173c5afc49e7f7b8">
+        <source>Carrier: %carrier_name%</source>
+        <target>Dostawa: %carrier_name%</target>
+      </trans-unit>
+      <trans-unit id="489ef62b62d7146babc052a5fc3ec9b5">
+        <source>If this is a recurring problem, please [1]contact us[/1].</source>
+        <target>Jeśli to się powtarza, [1]napisz do nas[/1].</target>
+      </trans-unit>
+      <trans-unit id="99f0c07c3b8b3bc78f5f9733019ec3d5">
+        <source>Order totals</source>
+        <target>Podsumowanie</target>
+      </trans-unit>
+      <trans-unit id="2ebe388cb82225492a45c9043c271585">
+        <source>Payment method: %payment_method%</source>
+        <target>Płatność: %payment_method%</target>
+      </trans-unit>
+      <trans-unit id="682084614bc1e7dabd510796a1536631">
+        <source>Price: %price%.</source>
+        <target>Cena: %price%.</target>
+      </trans-unit>
+      <trans-unit id="04c06765e76fdf5efd32d865bb1e9210">
+        <source>Product brand: %brand_name%</source>
+        <target>Marka: %brand_name%</target>
+      </trans-unit>
+      <trans-unit id="e91e64282a4f412a9d813c097cbf9fb4">
+        <source>Products details</source>
+        <target>Produkty</target>
+      </trans-unit>
+      <trans-unit id="c874fc2a4f2ea4c93c8b66532a27bd3c">
+        <source>Quantity inside the pack: %quantity%.</source>
+        <target>Sztuk w zestawie: %quantity%.</target>
+      </trans-unit>
+      <trans-unit id="15876a65ebf38e9cac21039e04bee5be">
+        <source>Reference: %reference%</source>
+        <target>Symbol: %reference%</target>
+      </trans-unit>
+      <trans-unit id="ad24ffca4f9e9c0c7e80fe1512df6db9">
+        <source>Relevance</source>
+        <target>Domyślnie</target>
+      </trans-unit>
+      <trans-unit id="662cf2be14207e2b0bcbbef6d2f24fb7">
+        <source>Remove %1$s filter: %2$s</source>
+        <target>Usuń filtr %1$s: %2$s</target>
+      </trans-unit>
+      <trans-unit id="d96b4c25c8c6ebd7f078684a28b3cb2d">
+        <source>Select all products</source>
+        <target>Zaznacz wszystkie produkty</target>
+      </trans-unit>
+      <trans-unit id="1b43324e279c08e5972631cebeb792b7">
+        <source>Select product to return</source>
+        <target>Zaznacz produkt do zwrotu</target>
+      </trans-unit>
+      <trans-unit id="a1ab8a6719008b1b5b146dc898c8e9f0">
+        <source>Select quantity to return</source>
+        <target>Wybierz, ile sztuk zwracasz</target>
+      </trans-unit>
+      <trans-unit id="b162661813f69374aa211cc29c4f2b5b">
+        <source>Slide to product image %number%</source>
+        <target>Pokaż zdjęcie %number%</target>
+      </trans-unit>
+      <trans-unit id="5fe40c576fdbea0d2cc25192a1d5c29f">
+        <source>Try a more general or different keyword.</source>
+        <target>Spróbuj krótszego albo innego słowa.</target>
+      </trans-unit>
+      <trans-unit id="27c58e5a84e08e2f404d31c258946c90">
+        <source>View product %product_name%, part of the pack.</source>
+        <target>Zobacz produkt z zestawu: %product_name%.</target>
+      </trans-unit>
+      <trans-unit id="f286999e8dee46f02dbd9f8f523220f5">
+        <source>quick view</source>
+        <target>szybki podgląd</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

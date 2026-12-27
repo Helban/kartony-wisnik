@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="ab60fdf5ecdece60444cc53c3495447c">
+        <source>%quantity% pcs. cost %total%</source>
+        <target>%quantity% szt. to %total%</target>
+      </trans-unit>
+      <trans-unit id="785867ffacf8b20dab8c6ca7ae44fd46">
+        <source>Cart: %number% pcs., %total%</source>
+        <target>Koszyk: %number% szt., %total%</target>
+      </trans-unit>
+      <trans-unit id="3ec365dd533ddb7ef3d1c111186ce872">
+        <source>Details</source>
+        <target>Dane</target>
+      </trans-unit>
+      <trans-unit id="f3f43e30c8c7d78c6ac0173515e57a00">
+        <source>Filters</source>
+        <target>Filtry</target>
+      </trans-unit>
+      <trans-unit id="eba3dd6d8ff1f557ec09b0485f8d9861">
+        <source>Lowest price of the 30 days before the reduction: %price%</source>
+        <target>Najniższa cena z 30 dni przed obniżką: %price%</target>
+      </trans-unit>
+      <trans-unit id="d95cf4ab2cbf1dfb63f066b50558b07d">
+        <source>My account</source>
+        <target>Moje konto</target>
+      </trans-unit>
+      <trans-unit id="8cf4c4691e8f60efab961f212018283c">
+        <source>Often bought together</source>
+        <target>Przyda się do kompletu</target>
+      </trans-unit>
+      <trans-unit id="eedce55c86197090c0501f0680a8d636">
+        <source>Price of a piece</source>
+        <target>Cena za sztukę</target>
+      </trans-unit>
+      <trans-unit id="cd81dbbb37060eb2de588bf095972c76">
+        <source>Products: %number%</source>
+        <target>Produkty: %number%</target>
+      </trans-unit>
+      <trans-unit id="8173ed778edc4c8826036252ee2d6a5e">
+        <source>Quantity of %product_name%</source>
+        <target>Liczba sztuk: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="92103bd3a71866929f55a5e2df7fa0c9">
+        <source>Search, e.g. 40 × 30</source>
+        <target>Szukaj, np. 40 × 30</target>
+      </trans-unit>
+      <trans-unit id="0ee80c945efeff230237579d34e1bd40">
+        <source>Shop made by [1]helban.dev[/1]</source>
+        <target>Sklep zrobił [1]helban.dev[/1]</target>
+      </trans-unit>
+      <trans-unit id="02c86eb2792f3262c21d030a87e19793">
+        <source>Symbol</source>
+        <target>Symbol</target>
+      </trans-unit>
+      <trans-unit id="db0103e033c7a50927d4f115a1959a2d">
+        <source>The more pieces, the lower the price</source>
+        <target>Im więcej sztuk, tym niższa cena</target>
+      </trans-unit>
+      <trans-unit id="712fd45b420265c2a283bb956d98cef3">
+        <source>from %quantity%</source>
+        <target>od %quantity%</target>
+      </trans-unit>
+      <trans-unit id="6de1dd0fd31a5cf0ee0f5302cc65873f">
+        <source>from %quantity% pcs. %price%</source>
+        <target>od %quantity% szt. %price%</target>
+      </trans-unit>
+      <trans-unit id="cacb23798a2531d2b4e3877a1d29ea81">
+        <source>per piece, with VAT</source>
+        <target>za sztukę, brutto</target>
+      </trans-unit>
+      <trans-unit id="ce7032de783e7d5589befef86687e270">
+        <source>per piece, without VAT</source>
+        <target>za sztukę, netto</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

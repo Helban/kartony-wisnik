@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="8c53e9fa4e0e1e815c90f48657d17f05">
+        <source>Add to cart %product_name%</source>
+        <target>Dodaj do koszyka: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="1412f7dcbcbe951b817f3f65b77b8e57">
+        <source>Address details:</source>
+        <target>Dane adresu:</target>
+      </trans-unit>
+      <trans-unit id="450c8f4757cfedf5a3b1ca28a6d0e084">
+        <source>Apply voucher</source>
+        <target>Użyj kodu</target>
+      </trans-unit>
+      <trans-unit id="b6e218dc266ed41cc0861a02ed1b0173">
+        <source>Change quantity of %product_name%</source>
+        <target>Zmień liczbę sztuk: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="400424605605bde572bf8e517998b492">
+        <source>Continue to %step_title%</source>
+        <target>Dalej: %step_title%</target>
+      </trans-unit>
+      <trans-unit id="08a57e276ae2ae589d0aa95b3d0798c6">
+        <source>Decrease quantity of %product_name%</source>
+        <target>Zmniejsz liczbę sztuk: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="f5ec9a23195334bf6219affce0bae1b8">
+        <source>Delete address: %addressAlias%</source>
+        <target>Usuń adres: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="f7f6580f2cda555078e931f979bd0d17">
+        <source>Delete your delivery address</source>
+        <target>Usuń adres dostawy</target>
+      </trans-unit>
+      <trans-unit id="f449bf4f6e9d65ebe1113d2307d88f0b">
+        <source>Delete your invoice address</source>
+        <target>Usuń adres do faktury</target>
+      </trans-unit>
+      <trans-unit id="014b596eea14a2db8fd8ba5706950fbf">
+        <source>Edit address: %addressAlias%</source>
+        <target>Zmień adres: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="62f0d8b25f9f2fb39804f08ec42f6bf9">
+        <source>Edit addresses</source>
+        <target>Zmień adresy</target>
+      </trans-unit>
+      <trans-unit id="1d180af757ea01d8aef777e1463b83db">
+        <source>Edit your cart</source>
+        <target>Zmień koszyk</target>
+      </trans-unit>
+      <trans-unit id="586b0491dd126298130525e61666743f">
+        <source>Edit your delivery address</source>
+        <target>Zmień adres dostawy</target>
+      </trans-unit>
+      <trans-unit id="7eeb08f11956ce41f90025c3fa39665e">
+        <source>Edit your invoice address</source>
+        <target>Zmień adres do faktury</target>
+      </trans-unit>
+      <trans-unit id="425c2334d6444694d5ef8ca1781c77ff">
+        <source>Edit your shipping method</source>
+        <target>Zmień sposób dostawy</target>
+      </trans-unit>
+      <trans-unit id="406b6936d95a8acd48be844ec706e22c">
+        <source>Go to next page</source>
+        <target>Następna strona</target>
+      </trans-unit>
+      <trans-unit id="25f077e61f4d2e258ca1206b564db767">
+        <source>Go to page %page%</source>
+        <target>Strona %page%</target>
+      </trans-unit>
+      <trans-unit id="bbaeea4b59d37bd6e0927044f9a00047">
+        <source>Go to previous page</source>
+        <target>Poprzednia strona</target>
+      </trans-unit>
+      <trans-unit id="3f5b7abc4738f2132264c2510f9dc39f">
+        <source>Hide password</source>
+        <target>Ukryj hasło</target>
+      </trans-unit>
+      <trans-unit id="22ed8430f63617cd786209dc98df780a">
+        <source>Increase quantity of %product_name%</source>
+        <target>Zwiększ liczbę sztuk: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="3459a024e77408cebe1f0cec4177cf5f">
+        <source>Quick view %product_name%</source>
+        <target>Szybki podgląd: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="f4701af4852c350444ecdca3fe3ecfc5">
+        <source>Remove image</source>
+        <target>Usuń zdjęcie</target>
+      </trans-unit>
+      <trans-unit id="0af5ebd5f6aa6ab6046f14d08236e61a">
+        <source>Save customization</source>
+        <target>Zapisz personalizację</target>
+      </trans-unit>
+      <trans-unit id="a5e6d898ad3fae1dba64143c1848ba54">
+        <source>Select address: %addressAlias%</source>
+        <target>Wybierz adres: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="e5b64119ff1eb538f059c653eb8d2dc6">
+        <source>Show cart details</source>
+        <target>Pokaż szczegóły koszyka</target>
+      </trans-unit>
+      <trans-unit id="a1cc7ba89ca3016cf59d7c31506a9681">
+        <source>Show password</source>
+        <target>Pokaż hasło</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

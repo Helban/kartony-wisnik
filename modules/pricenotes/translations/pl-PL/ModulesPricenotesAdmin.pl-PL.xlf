@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/pricenotes" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="95bcf2659aca05af4676225f371ad764">
+        <source>Price notes</source>
+        <target>Progi i najniższa cena</target>
+      </trans-unit>
+      <trans-unit id="93acc77d24dae7dc6ba040b27da7215d">
+        <source>Price tiers in lists and the lowest price of the 30 days before a reduction.</source>
+        <target>Progi cen na listach i najniższa cena z 30 dni przed obniżką.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

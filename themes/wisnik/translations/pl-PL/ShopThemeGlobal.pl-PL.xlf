@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="9c97ef2b1f51cc9900c2aa020bcf29d7">
+        <source>Change sort order</source>
+        <target>Zmień kolejność</target>
+      </trans-unit>
+      <trans-unit id="d54d0d430d4b7a5ee44490337c932138">
+        <source>Delivery option: %carrier_name%</source>
+        <target>Dostawa: %carrier_name%</target>
+      </trans-unit>
+      <trans-unit id="558ed0bec0befaf5f5f31cc79a3b9a36">
+        <source>Next image</source>
+        <target>Następne zdjęcie</target>
+      </trans-unit>
+      <trans-unit id="0ec8d0a0ae4663ca13cfe54bff0a271d">
+        <source>No delivery service</source>
+        <target>Bez dostawy</target>
+      </trans-unit>
+      <trans-unit id="ea4b4d72aad3912d7ccbb175fd77c77c">
+        <source>Open zoomed product image gallery</source>
+        <target>Powiększ zdjęcie</target>
+      </trans-unit>
+      <trans-unit id="ee34f6ba47ba8c232e7ef7fc9d4855a2">
+        <source>Previous image</source>
+        <target>Poprzednie zdjęcie</target>
+      </trans-unit>
+      <trans-unit id="ea379dd90c33c1345f40aa0afa6688d8">
+        <source>Product availability:</source>
+        <target>Dostępność:</target>
+      </trans-unit>
+      <trans-unit id="cc367b544fab23df0ddaf982fb1445b5">
+        <source>Skip to main content</source>
+        <target>Przejdź do treści</target>
+      </trans-unit>
+      <trans-unit id="fc1411d65b5a53ff3edca2efb08d4e4c">
+        <source>Sort products by: %sort_order%</source>
+        <target>Kolejność: %sort_order%</target>
+      </trans-unit>
+      <trans-unit id="3224ef79c5274fe89e9960d7b17ff1c1">
+        <source>Toggle %s links</source>
+        <target>Pokaż albo ukryj linki: %s</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

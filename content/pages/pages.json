@@ -1,0 +1,9 @@
+[
+  { "slug": "jak-zmierzyc", "title": "Jak zmierzyć rzecz i dobrać karton", "description": "Trzy wymiary, 1 cm luzu z każdej strony i różnica między wymiarem w środku a wymiarem z zewnątrz." },
+  { "slug": "dostawa-i-platnosc", "title": "Dostawa i płatność", "description": "Paczkomat, kurier, koszt dostawy i testowy BLIK w sklepie pokazowym." },
+  { "slug": "zwroty-i-reklamacje", "title": "Zwroty i reklamacje", "description": "Jak wyglądałby zwrot, gdyby ten sklep naprawdę wysyłał paczki." },
+  { "slug": "zakupy-na-firme", "title": "Zakupy na firmę", "description": "Konto z NIP-em, ceny netto i zamówienie wklejone z arkusza." },
+  { "slug": "regulamin", "title": "Regulamin", "description": "Zasady korzystania ze sklepu pokazowego Kartony Wiśnik." },
+  { "slug": "polityka-prywatnosci", "title": "Polityka prywatności", "description": "Jakie dane zapisuje sklep pokazowy i kiedy je kasuje." },
+  { "slug": "o-tym-sklepie", "title": "O tym sklepie", "description": "Kartony Wiśnik to sklep pokazowy na PrestaShop 9. Kto go zrobił i co można tu sprawdzić." }
+]

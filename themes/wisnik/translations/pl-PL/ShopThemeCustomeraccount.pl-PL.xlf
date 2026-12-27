@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="13c26452d76c3098204adbc07ff6ef6d">
+        <source>Add a new address to your account.</source>
+        <target>Dodaj nowy adres do konta.</target>
+      </trans-unit>
+      <trans-unit id="8cc3bd8a948f5cb9ed4fa6b914c295f4">
+        <source>Customer service messages</source>
+        <target>Wiadomości w sprawie zamówienia</target>
+      </trans-unit>
+      <trans-unit id="2b995a6285a60b1b8c9cbbb81220c91c">
+        <source>Here is a list of pending merchandise returns.</source>
+        <target>Tu są zwroty w toku.</target>
+      </trans-unit>
+      <trans-unit id="816d1b901619de30eca5de49b26092b6">
+        <source>Manage your addresses for billing and delivery to streamline your future orders.</source>
+        <target>Adresy do dostawy i do faktury. Przy następnym zamówieniu wybierzesz je z listy.</target>
+      </trans-unit>
+      <trans-unit id="dc8350c8bd88911cabd243b705284f04">
+        <source>My account (%firstname% %lastname%)</source>
+        <target>Moje konto (%firstname% %lastname%)</target>
+      </trans-unit>
+      <trans-unit id="a2b9439af1d404835095e78a68c88216">
+        <source>My account navigation sidebar</source>
+        <target>Menu konta</target>
+      </trans-unit>
+      <trans-unit id="8c130e851b1bfb044143390145d93be4">
+        <source>Order Reference: %reference% - placed on %date%</source>
+        <target>Zamówienie %reference% z dnia %date%</target>
+      </trans-unit>
+      <trans-unit id="99f0c07c3b8b3bc78f5f9733019ec3d5">
+        <source>Order totals</source>
+        <target>Podsumowanie</target>
+      </trans-unit>
+      <trans-unit id="e91e64282a4f412a9d813c097cbf9fb4">
+        <source>Products details</source>
+        <target>Produkty</target>
+      </trans-unit>
+      <trans-unit id="8d25755e08bc60b27b424de56a8dd019">
+        <source>Returns details</source>
+        <target>Szczegóły zwrotów</target>
+      </trans-unit>
+      <trans-unit id="951bc2657a8e76327ad3b9a21851fd97">
+        <source>Shipment tracking details</source>
+        <target>Śledzenie przesyłki</target>
+      </trans-unit>
+      <trans-unit id="2c4217257ec4411640350720f0aeb486">
+        <source>Update your personal information to keep your account details up to date.</source>
+        <target>Tu zmienisz imię, mail i hasło.</target>
+      </trans-unit>
+      <trans-unit id="db8fa8de3bed0c242b01a7697b86cf6e">
+        <source>View and manage your available vouchers and discount codes for use on your next purchase.</source>
+        <target>Kody rabatowe, które możesz wykorzystać przy następnym zakupie.</target>
+      </trans-unit>
+      <trans-unit id="e35e6f21eccaf6e78f77b8579cbee50d">
+        <source>View order reference</source>
+        <target>Zobacz zamówienie</target>
+      </trans-unit>
+      <trans-unit id="dd80be811f20c0faef538dcb052cf8b5">
+        <source>View return number</source>
+        <target>Zobacz zwrot</target>
+      </trans-unit>
+      <trans-unit id="f0b7e04bbe27232f7339ee79ee5214e0">
+        <source>View returns details</source>
+        <target>Szczegóły zwrotu</target>
+      </trans-unit>
+      <trans-unit id="2ae49cd1041030cbd47f0167e9cdc58b">
+        <source>Your password is too weak</source>
+        <target>Hasło jest za słabe</target>
+      </trans-unit>
+      <trans-unit id="adabee37688f9eff4b4f6c255dbbbffc">
+        <source>Your password is valid</source>
+        <target>Hasło jest dobre</target>
+      </trans-unit>
+      <trans-unit id="aea83cdff1f4d31e83a909f8960ad293">
+        <source>Your password length is invalid</source>
+        <target>Hasło ma złą długość</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

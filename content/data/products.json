@@ -1,0 +1,773 @@
+[
+  {
+    "sku": "KK-151008",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 15 × 10 × 8 cm",
+    "prices": [1.29, 0.99, 0.79],
+    "weight_kg": 0.038,
+    "package_cm": [25, 18, 1],
+    "features": {
+      "Wymiar w środku": "15 × 10 × 8 cm",
+      "Wymiar z zewnątrz": "16 × 11 × 9 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "do 20 cm"
+    },
+    "tags": [
+      "15x10x8",
+      "15x10"
+    ],
+    "photo": "karton-15-10-8.jpg",
+    "short": "Na kubek, kosmetyki albo drobną elektronikę. Z zewnątrz ma 9 cm wysokości, więc jedzie już w średniej skrytce paczkomatu."
+  },
+  {
+    "sku": "KK-201506",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 20 × 15 × 6 cm",
+    "prices": [1.35, 1.05, 0.84],
+    "weight_kg": 0.062,
+    "package_cm": [35, 21, 1],
+    "features": {
+      "Wymiar w środku": "20 × 15 × 6 cm",
+      "Wymiar z zewnątrz": "21 × 16 × 7 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "do 20 cm"
+    },
+    "tags": [
+      "20x15x6",
+      "20x15"
+    ],
+    "photo": "karton-20-15-6.jpg",
+    "short": "Płaski karton na książkę, zeszyty albo koszulkę. Mieści się w małej skrytce paczkomatu."
+  },
+  {
+    "sku": "KK-201510",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 20 × 15 × 10 cm",
+    "prices": [1.59, 1.24, 0.98],
+    "weight_kg": 0.073,
+    "package_cm": [35, 25, 1],
+    "features": {
+      "Wymiar w środku": "20 × 15 × 10 cm",
+      "Wymiar z zewnątrz": "21 × 16 × 11 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "do 20 cm"
+    },
+    "tags": [
+      "20x15x10",
+      "20x15"
+    ],
+    "photo": "karton-20-15-10.jpg",
+    "short": "Na dwa kubki, zabawkę albo zestaw kosmetyków."
+  },
+  {
+    "sku": "KK-252010",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 25 × 20 × 10 cm",
+    "prices": [1.89, 1.49, 1.19],
+    "weight_kg": 0.113,
+    "package_cm": [45, 30, 1],
+    "features": {
+      "Wymiar w środku": "25 × 20 × 10 cm",
+      "Wymiar z zewnątrz": "26 × 21 × 11 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "25-40 cm"
+    },
+    "tags": [
+      "25x20x10",
+      "25x20"
+    ],
+    "photo": "karton-25-20-10.jpg",
+    "short": "Na buty dziecięce, kilka książek albo słuchawki w pudełku."
+  },
+  {
+    "sku": "KK-302015",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 30 × 20 × 15 cm",
+    "prices": [2.39, 1.89, 1.49],
+    "weight_kg": 0.147,
+    "package_cm": [50, 35, 1],
+    "features": {
+      "Wymiar w środku": "30 × 20 × 15 cm",
+      "Wymiar z zewnątrz": "31 × 21 × 16 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "25-40 cm"
+    },
+    "tags": [
+      "30x20x15",
+      "30x20"
+    ],
+    "photo": "karton-30-20-15.jpg",
+    "short": "Na torebkę, mały garnek albo stos książek."
+  },
+  {
+    "sku": "KK-352506",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 35 × 25 × 6 cm",
+    "prices": [2.29, 1.79, 1.42],
+    "weight_kg": 0.156,
+    "package_cm": [60, 31, 1],
+    "features": {
+      "Wymiar w środku": "35 × 25 × 6 cm",
+      "Wymiar z zewnątrz": "36 × 26 × 7 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "25-40 cm"
+    },
+    "tags": [
+      "35x25x6",
+      "35x25"
+    ],
+    "photo": "karton-35-25-6.jpg",
+    "short": "Na bluzę, album albo laptopa bez pudełka. Karton jest niski, dlatego wchodzi do małej skrytki paczkomatu."
+  },
+  {
+    "sku": "KK-303020",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 30 × 30 × 20 cm",
+    "prices": [3.29, 2.59, 2.09],
+    "weight_kg": 0.252,
+    "package_cm": [60, 50, 1],
+    "features": {
+      "Wymiar w środku": "30 × 30 × 20 cm",
+      "Wymiar z zewnątrz": "31 × 31 × 21 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "25-40 cm"
+    },
+    "tags": [
+      "30x30x20",
+      "30x30"
+    ],
+    "photo": "karton-30-30-20.jpg",
+    "short": "Kwadratowy spód: na klosz lampy, talerze albo doniczkę."
+  },
+  {
+    "sku": "KK-403020",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 40 × 30 × 20 cm",
+    "prices": [3.89, 3.09, 2.49],
+    "weight_kg": 0.294,
+    "package_cm": [70, 50, 1],
+    "features": {
+      "Wymiar w środku": "40 × 30 × 20 cm",
+      "Wymiar z zewnątrz": "41 × 31 × 21 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "25-40 cm"
+    },
+    "tags": [
+      "40x30x20",
+      "40x30"
+    ],
+    "photo": "karton-40-30-20.jpg",
+    "short": "Na kozaki, kilka swetrów albo czajnik w pudełku."
+  },
+  {
+    "sku": "KK-403030",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 40 × 30 × 30 cm",
+    "prices": [4.59, 3.69, 2.95],
+    "weight_kg": 0.353,
+    "package_cm": [70, 60, 1],
+    "features": {
+      "Wymiar w środku": "40 × 30 × 30 cm",
+      "Wymiar z zewnątrz": "41 × 31 × 31 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "25-40 cm"
+    },
+    "tags": [
+      "40x30x30",
+      "40x30"
+    ],
+    "photo": "karton-40-30-30.jpg",
+    "short": "Na kask, komplet garnków albo robot kuchenny."
+  },
+  {
+    "sku": "KK-503020",
+    "category": "kartony",
+    "family": "karton-3w",
+    "name": "Karton klapowy 50 × 30 × 20 cm",
+    "prices": [4.79, 3.79, 3.05],
+    "weight_kg": 0.336,
+    "package_cm": [80, 50, 1],
+    "features": {
+      "Wymiar w środku": "50 × 30 × 20 cm",
+      "Wymiar z zewnątrz": "51 × 31 × 21 cm",
+      "Tektura": "3-warstwowa, fala B",
+      "Najdłuższy bok": "50 cm i więcej"
+    },
+    "tags": [
+      "50x30x20",
+      "50x30"
+    ],
+    "photo": "karton-50-30-20.jpg",
+    "short": "Długi i niski: na wiertarkę w walizce, klawiaturę albo dwie pary butów."
+  },
+  {
+    "sku": "KK-504030",
+    "category": "kartony",
+    "family": "karton-5w",
+    "name": "Karton klapowy 50 × 40 × 30 cm",
+    "prices": [6.29, 4.99, 3.99],
+    "weight_kg": 0.882,
+    "package_cm": [90, 70, 1],
+    "features": {
+      "Wymiar w środku": "50 × 40 × 30 cm",
+      "Wymiar z zewnątrz": "52 × 42 × 32 cm",
+      "Tektura": "5-warstwowa, fala BC",
+      "Najdłuższy bok": "50 cm i więcej"
+    },
+    "tags": [
+      "50x40x30",
+      "50x40"
+    ],
+    "photo": "karton-50-40-30.jpg",
+    "short": "Na drukarkę, mały sprzęt AGD albo zapas książek."
+  },
+  {
+    "sku": "KK-604040",
+    "category": "kartony",
+    "family": "karton-5w",
+    "name": "Karton klapowy 60 × 40 × 40 cm",
+    "prices": [7.99, 6.39, 5.19],
+    "weight_kg": 1.12,
+    "package_cm": [100, 80, 1],
+    "features": {
+      "Wymiar w środku": "60 × 40 × 40 cm",
+      "Wymiar z zewnątrz": "62 × 42 × 42 cm",
+      "Tektura": "5-warstwowa, fala BC",
+      "Najdłuższy bok": "50 cm i więcej"
+    },
+    "tags": [
+      "60x40x40",
+      "60x40"
+    ],
+    "photo": "karton-60-40-40.jpg",
+    "short": "Na pościel, przeprowadzkę i zamówienia z wielu rzeczy naraz."
+  },
+  {
+    "sku": "KK-804030",
+    "category": "kartony",
+    "family": "karton-5w",
+    "name": "Karton klapowy 80 × 40 × 30 cm",
+    "prices": [9.49, 7.59, 6.19],
+    "weight_kg": 1.176,
+    "package_cm": [120, 70, 1],
+    "features": {
+      "Wymiar w środku": "80 × 40 × 30 cm",
+      "Wymiar z zewnątrz": "82 × 42 × 32 cm",
+      "Tektura": "5-warstwowa, fala BC",
+      "Najdłuższy bok": "50 cm i więcej"
+    },
+    "tags": [
+      "80x40x30",
+      "80x40"
+    ],
+    "photo": "karton-80-40-30.jpg",
+    "short": "Najdłuższy karton w ofercie. Na części rowerowe, lampę po rozkręceniu albo zwinięty dywanik."
+  },
+  {
+    "sku": "TA-BR-48",
+    "category": "tasmy",
+    "family": "tasma-akrylowa",
+    "name": "Taśma akrylowa brązowa 48 mm × 66 m",
+    "prices": [3.9, 3.45, 2.99],
+    "weight_kg": 0.22,
+    "package_cm": [12, 12, 5],
+    "features": {
+      "Rodzaj taśmy": "akrylowa",
+      "Szerokość taśmy": "48 mm",
+      "Długość rolki": "66 m",
+      "Kolor": "brązowy"
+    },
+    "tags": [],
+    "photo": "tasma-akrylowa-brazowa.jpg",
+    "short": "Zwykła taśma do zaklejania kartonów, w kolorze tektury."
+  },
+  {
+    "sku": "TA-PR-48",
+    "category": "tasmy",
+    "family": "tasma-akrylowa",
+    "name": "Taśma akrylowa przezroczysta 48 mm × 66 m",
+    "prices": [3.9, 3.45, 2.99],
+    "weight_kg": 0.22,
+    "package_cm": [12, 12, 5],
+    "features": {
+      "Rodzaj taśmy": "akrylowa",
+      "Szerokość taśmy": "48 mm",
+      "Długość rolki": "66 m",
+      "Kolor": "przezroczysty"
+    },
+    "tags": [],
+    "photo": "tasma-akrylowa-przezroczysta.jpg",
+    "short": "Nie zasłania nadruku ani etykiety, którą nią przykleisz."
+  },
+  {
+    "sku": "TA-BI-48",
+    "category": "tasmy",
+    "family": "tasma-akrylowa",
+    "name": "Taśma akrylowa biała 48 mm × 66 m",
+    "prices": [4.29, 3.79, 3.29],
+    "weight_kg": 0.22,
+    "package_cm": [12, 12, 5],
+    "features": {
+      "Rodzaj taśmy": "akrylowa",
+      "Szerokość taśmy": "48 mm",
+      "Długość rolki": "66 m",
+      "Kolor": "biały"
+    },
+    "tags": [],
+    "photo": "tasma-akrylowa-biala.jpg",
+    "short": "Do białych kartonów i do opisywania markerem."
+  },
+  {
+    "sku": "TP-BR-50",
+    "category": "tasmy",
+    "family": "tasma-papierowa",
+    "name": "Taśma papierowa brązowa 50 mm × 66 m",
+    "prices": [6.49, 5.79, 4.99],
+    "weight_kg": 0.27,
+    "package_cm": [13, 13, 5],
+    "features": {
+      "Rodzaj taśmy": "papierowa",
+      "Szerokość taśmy": "50 mm",
+      "Długość rolki": "66 m",
+      "Kolor": "brązowy"
+    },
+    "tags": [],
+    "photo": "tasma-papierowa-brazowa.jpg",
+    "short": "Odrywasz ją ręką, a karton z taśmą trafia w całości do papieru."
+  },
+  {
+    "sku": "TP-BI-50",
+    "category": "tasmy",
+    "family": "tasma-papierowa",
+    "name": "Taśma papierowa biała 50 mm × 66 m",
+    "prices": [7.29, 6.49, 5.59],
+    "weight_kg": 0.27,
+    "package_cm": [13, 13, 5],
+    "features": {
+      "Rodzaj taśmy": "papierowa",
+      "Szerokość taśmy": "50 mm",
+      "Długość rolki": "66 m",
+      "Kolor": "biały"
+    },
+    "tags": [],
+    "photo": "tasma-papierowa-biala.jpg",
+    "short": "Papierowa taśma do białych kartonów i kopert. Da się po niej pisać długopisem.",
+    "promotion": {
+      "price": 6.59,
+      "earlier_price": 6.99
+    }
+  },
+  {
+    "sku": "TP-ZB-70",
+    "category": "tasmy",
+    "family": "tasma-zbrojona",
+    "name": "Taśma papierowa zbrojona 70 mm × 50 m",
+    "prices": [14.9, 13.4, 11.9],
+    "weight_kg": 0.48,
+    "package_cm": [13, 13, 7],
+    "features": {
+      "Rodzaj taśmy": "papierowa",
+      "Szerokość taśmy": "70 mm",
+      "Długość rolki": "50 m",
+      "Kolor": "brązowy"
+    },
+    "tags": [],
+    "photo": "tasma-papierowa-zbrojona.jpg",
+    "short": "Z nitkami z włókna szklanego, do ciężkich i długich paczek. Klej włącza się po zwilżeniu wodą."
+  },
+  {
+    "sku": "TN-SZ-48",
+    "category": "tasmy",
+    "family": "tasma-nadruk",
+    "name": "Taśma z nadrukiem „Ostrożnie, szkło” 48 mm × 66 m",
+    "prices": [5.9, 5.29, 4.59],
+    "weight_kg": 0.22,
+    "package_cm": [12, 12, 5],
+    "features": {
+      "Rodzaj taśmy": "z nadrukiem",
+      "Szerokość taśmy": "48 mm",
+      "Długość rolki": "66 m",
+      "Kolor": "biały"
+    },
+    "tags": [],
+    "photo": "tasma-szklo.jpg",
+    "short": "Biała taśma z bordowym napisem i kieliszkiem, widocznym z każdej strony paczki."
+  },
+  {
+    "sku": "TN-NR-48",
+    "category": "tasmy",
+    "family": "tasma-nadruk",
+    "name": "Taśma z nadrukiem „Nie rzucać” 48 mm × 66 m",
+    "prices": [5.9, 5.29, 4.59],
+    "weight_kg": 0.22,
+    "package_cm": [12, 12, 5],
+    "features": {
+      "Rodzaj taśmy": "z nadrukiem",
+      "Szerokość taśmy": "48 mm",
+      "Długość rolki": "66 m",
+      "Kolor": "bordowy"
+    },
+    "tags": [],
+    "photo": "tasma-nie-rzucac.jpg",
+    "short": "Bordowa taśma z białym napisem. Zakleja karton i od razu ostrzega."
+  },
+  {
+    "sku": "TO-ZC-48",
+    "category": "tasmy",
+    "family": "tasma-ostrzegawcza",
+    "name": "Taśma ostrzegawcza żółto-czarna 48 mm × 33 m",
+    "prices": [8.9, 7.9, 6.9],
+    "weight_kg": 0.19,
+    "package_cm": [11, 11, 5],
+    "features": {
+      "Rodzaj taśmy": "ostrzegawcza",
+      "Szerokość taśmy": "48 mm",
+      "Długość rolki": "33 m",
+      "Kolor": "żółto-czarny"
+    },
+    "tags": [],
+    "photo": "tasma-ostrzegawcza.jpg",
+    "short": "Do oznaczania progów, regałów i przejść w magazynie."
+  },
+  {
+    "sku": "WP-NA-100",
+    "category": "wypelniacze",
+    "family": "papier-nacinany",
+    "name": "Papier nacinany, worek 100 l",
+    "prices": [24.9, 21.9, 18.9],
+    "weight_kg": 1.6,
+    "package_cm": [75, 50, 30],
+    "features": {
+      "Rodzaj wypełniacza": "papier nacinany",
+      "Opakowanie": "worek 100 l"
+    },
+    "tags": [],
+    "photo": "papier-nacinany-worek.jpg",
+    "short": "Gotowy do wsypania w luz między rzeczą a kartonem. Po rozpakowaniu trafia do papieru."
+  },
+  {
+    "sku": "WP-NA-40",
+    "category": "wypelniacze",
+    "family": "papier-nacinany-rolka",
+    "name": "Papier nacinany w rolce, 40 cm × 100 m",
+    "prices": [69.0, 62.0, 55.0],
+    "weight_kg": 3.4,
+    "package_cm": [41, 30, 30],
+    "features": {
+      "Rodzaj wypełniacza": "papier nacinany",
+      "Opakowanie": "rolka 40 cm × 100 m"
+    },
+    "tags": [],
+    "photo": "papier-nacinany-rolka.jpg",
+    "short": "Po rozciągnięciu robi się z niego siatka, którą owijasz butelki, kubki i ceramikę."
+  },
+  {
+    "sku": "WF-30-10",
+    "category": "wypelniacze",
+    "family": "folia-babelkowa",
+    "name": "Folia bąbelkowa 30 cm × 10 m",
+    "prices": [9.9, 8.9, 7.9],
+    "weight_kg": 0.18,
+    "package_cm": [31, 20, 20],
+    "features": {
+      "Rodzaj wypełniacza": "folia bąbelkowa",
+      "Opakowanie": "rolka 30 cm × 10 m"
+    },
+    "tags": [],
+    "photo": "folia-babelkowa-30.jpg",
+    "short": "Mała rolka na kilka paczek albo na przeprowadzkę."
+  },
+  {
+    "sku": "WF-50-100",
+    "category": "wypelniacze",
+    "family": "folia-babelkowa",
+    "name": "Folia bąbelkowa 50 cm × 100 m",
+    "prices": [79.0, 71.0, 64.0],
+    "weight_kg": 2.2,
+    "package_cm": [51, 60, 60],
+    "features": {
+      "Rodzaj wypełniacza": "folia bąbelkowa",
+      "Opakowanie": "rolka 50 cm × 100 m"
+    },
+    "tags": [],
+    "photo": "folia-babelkowa-50.jpg",
+    "short": "Szerokość w sam raz do owijania książek, talerzy i elektroniki."
+  },
+  {
+    "sku": "WF-100-50",
+    "category": "wypelniacze",
+    "family": "folia-babelkowa",
+    "name": "Folia bąbelkowa 100 cm × 50 m",
+    "prices": [79.0, 71.0, 64.0],
+    "weight_kg": 2.2,
+    "package_cm": [101, 45, 45],
+    "features": {
+      "Rodzaj wypełniacza": "folia bąbelkowa",
+      "Opakowanie": "rolka 100 cm × 50 m"
+    },
+    "tags": [],
+    "photo": "folia-babelkowa-100.jpg",
+    "short": "Szeroka rolka na obrazy, lustra i małe meble."
+  },
+  {
+    "sku": "WS-100",
+    "category": "wypelniacze",
+    "family": "skropak",
+    "name": "Skropak, worek 100 l",
+    "prices": [19.9, 17.9, 15.9],
+    "weight_kg": 0.5,
+    "package_cm": [75, 50, 30],
+    "features": {
+      "Rodzaj wypełniacza": "skropak",
+      "Opakowanie": "worek 100 l"
+    },
+    "tags": [],
+    "photo": "skropak-100.jpg",
+    "short": "Lekkie chrupki ze skrobi, które wsypujesz dookoła rzeczy."
+  },
+  {
+    "sku": "WS-400",
+    "category": "wypelniacze",
+    "family": "skropak",
+    "name": "Skropak, worek 400 l",
+    "prices": [64.0, 58.0, 52.0],
+    "weight_kg": 2.0,
+    "package_cm": [120, 70, 50],
+    "features": {
+      "Rodzaj wypełniacza": "skropak",
+      "Opakowanie": "worek 400 l"
+    },
+    "tags": [],
+    "photo": "skropak-400.jpg",
+    "short": "Ten sam skropak w dużym worku, na stanowisko do pakowania."
+  },
+  {
+    "sku": "PP-20-10",
+    "category": "wypelniacze",
+    "family": "poduszki",
+    "name": "Poduszki powietrzne 20 × 10 cm, 300 sztuk",
+    "prices": [39.0, 35.0, 31.0],
+    "weight_kg": 0.9,
+    "package_cm": [60, 40, 40],
+    "features": {
+      "Rodzaj wypełniacza": "poduszki powietrzne",
+      "Opakowanie": "300 sztuk"
+    },
+    "tags": [],
+    "photo": "poduszki-powietrzne.jpg",
+    "short": "Napompowane i gotowe do użycia. Odrywasz tyle, ile trzeba."
+  },
+  {
+    "sku": "KB-C13",
+    "category": "koperty",
+    "family": "koperta-babelkowa",
+    "name": "Koperta bąbelkowa C13, 15 × 21 cm",
+    "prices": [0.89, 0.69, 0.55],
+    "weight_kg": 0.014,
+    "package_cm": [17, 25, 1],
+    "features": {
+      "Rodzaj koperty": "bąbelkowa",
+      "Wymiar koperty w środku": "15 × 21 cm",
+      "Mieści arkusz": "A6",
+      "Kolor": "biały"
+    },
+    "tags": [
+      "15x21"
+    ],
+    "photo": "koperta-babelkowa-c13.jpg",
+    "short": "Na biżuterię, przewody, karty i małe części."
+  },
+  {
+    "sku": "KB-D14",
+    "category": "koperty",
+    "family": "koperta-babelkowa",
+    "name": "Koperta bąbelkowa D14, 18 × 26 cm",
+    "prices": [1.09, 0.85, 0.69],
+    "weight_kg": 0.019,
+    "package_cm": [20, 30, 1],
+    "features": {
+      "Rodzaj koperty": "bąbelkowa",
+      "Wymiar koperty w środku": "18 × 26 cm",
+      "Mieści arkusz": "A5",
+      "Kolor": "biały"
+    },
+    "tags": [
+      "18x26"
+    ],
+    "photo": "koperta-babelkowa-d14.jpg",
+    "short": "Na zeszyt, cienką książkę albo czytnik."
+  },
+  {
+    "sku": "KB-E15",
+    "category": "koperty",
+    "family": "koperta-babelkowa",
+    "name": "Koperta bąbelkowa E15, 22 × 26 cm",
+    "prices": [1.25, 0.99, 0.79],
+    "weight_kg": 0.022,
+    "package_cm": [24, 30, 1],
+    "features": {
+      "Rodzaj koperty": "bąbelkowa",
+      "Wymiar koperty w środku": "22 × 26 cm",
+      "Mieści arkusz": "A5",
+      "Kolor": "biały"
+    },
+    "tags": [
+      "22x26"
+    ],
+    "photo": "koperta-babelkowa-e15.jpg",
+    "short": "Prawie kwadratowa: na płyty, czapkę albo etui."
+  },
+  {
+    "sku": "KB-F16",
+    "category": "koperty",
+    "family": "koperta-babelkowa",
+    "name": "Koperta bąbelkowa F16, 22 × 34 cm",
+    "prices": [1.49, 1.19, 0.95],
+    "weight_kg": 0.027,
+    "package_cm": [24, 38, 1],
+    "features": {
+      "Rodzaj koperty": "bąbelkowa",
+      "Wymiar koperty w środku": "22 × 34 cm",
+      "Mieści arkusz": "A4",
+      "Kolor": "brązowy"
+    },
+    "tags": [
+      "22x34"
+    ],
+    "photo": "koperta-babelkowa-f16.jpg",
+    "short": "Na katalog A4, ramkę ze zdjęciem albo tablet."
+  },
+  {
+    "sku": "KB-H18",
+    "category": "koperty",
+    "family": "koperta-babelkowa",
+    "name": "Koperta bąbelkowa H18, 27 × 36 cm",
+    "prices": [1.95, 1.55, 1.25],
+    "weight_kg": 0.035,
+    "package_cm": [29, 40, 1],
+    "features": {
+      "Rodzaj koperty": "bąbelkowa",
+      "Wymiar koperty w środku": "27 × 36 cm",
+      "Mieści arkusz": "A4",
+      "Kolor": "brązowy"
+    },
+    "tags": [
+      "27x36"
+    ],
+    "photo": "koperta-babelkowa-h18.jpg",
+    "short": "Na koszulę, teczkę z dokumentami albo grubszy katalog.",
+    "promotion": {
+      "price": 1.69,
+      "earlier_price": 1.79
+    }
+  },
+  {
+    "sku": "KB-K20",
+    "category": "koperty",
+    "family": "koperta-babelkowa",
+    "name": "Koperta bąbelkowa K20, 35 × 47 cm",
+    "prices": [2.95, 2.35, 1.89],
+    "weight_kg": 0.055,
+    "package_cm": [37, 51, 1],
+    "features": {
+      "Rodzaj koperty": "bąbelkowa",
+      "Wymiar koperty w środku": "35 × 47 cm",
+      "Mieści arkusz": "A3",
+      "Kolor": "brązowy"
+    },
+    "tags": [
+      "35x47"
+    ],
+    "photo": "koperta-babelkowa-k20.jpg",
+    "short": "Największa z bąbelkowych. Na bluzę, plakat A3 albo laptopa w etui."
+  },
+  {
+    "sku": "KT-A5",
+    "category": "koperty",
+    "family": "koperta-kartonowa",
+    "name": "Koperta kartonowa A5, 16 × 23 cm",
+    "prices": [1.59, 1.25, 0.99],
+    "weight_kg": 0.04,
+    "package_cm": [17, 25, 1],
+    "features": {
+      "Rodzaj koperty": "kartonowa",
+      "Wymiar koperty w środku": "16 × 23 cm",
+      "Mieści arkusz": "A5",
+      "Kolor": "brązowy"
+    },
+    "tags": [
+      "16x23"
+    ],
+    "photo": "koperta-kartonowa-a5.jpg",
+    "short": "Na zdjęcia, zaproszenia i dyplomy małego formatu."
+  },
+  {
+    "sku": "KT-B5",
+    "category": "koperty",
+    "family": "koperta-kartonowa",
+    "name": "Koperta kartonowa B5, 19 × 26 cm",
+    "prices": [1.79, 1.39, 1.12],
+    "weight_kg": 0.05,
+    "package_cm": [20, 28, 1],
+    "features": {
+      "Rodzaj koperty": "kartonowa",
+      "Wymiar koperty w środku": "19 × 26 cm",
+      "Mieści arkusz": "B5",
+      "Kolor": "brązowy"
+    },
+    "tags": [
+      "19x26"
+    ],
+    "photo": "koperta-kartonowa-b5.jpg",
+    "short": "Na książkę, kalendarz albo komiks."
+  },
+  {
+    "sku": "KT-A4",
+    "category": "koperty",
+    "family": "koperta-kartonowa",
+    "name": "Koperta kartonowa A4, 24 × 33 cm",
+    "prices": [2.39, 1.89, 1.49],
+    "weight_kg": 0.08,
+    "package_cm": [25, 35, 1],
+    "features": {
+      "Rodzaj koperty": "kartonowa",
+      "Wymiar koperty w środku": "24 × 33 cm",
+      "Mieści arkusz": "A4",
+      "Kolor": "brązowy"
+    },
+    "tags": [
+      "24x33"
+    ],
+    "photo": "koperta-kartonowa-a4.jpg",
+    "short": "Na umowy, świadectwa i wydruki, które mają dojść płaskie."
+  },
+  {
+    "sku": "KT-B3",
+    "category": "koperty",
+    "family": "koperta-kartonowa",
+    "name": "Koperta kartonowa B3, 36 × 51 cm",
+    "prices": [4.49, 3.59, 2.89],
+    "weight_kg": 0.18,
+    "package_cm": [37, 53, 1],
+    "features": {
+      "Rodzaj koperty": "kartonowa",
+      "Wymiar koperty w środku": "36 × 51 cm",
+      "Mieści arkusz": "B3",
+      "Kolor": "brązowy"
+    },
+    "tags": [
+      "36x51"
+    ],
+    "photo": "koperta-kartonowa-b3.jpg",
+    "short": "Na grafiki, kalendarze ścienne i plansze."
+  }
+]

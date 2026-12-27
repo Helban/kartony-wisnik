@@ -1,0 +1,192 @@
+/* Colours come from the theme when it has them, the second value is for any other theme. */
+.carton-table {
+  padding-block: 84px;
+}
+
+.carton-table__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.carton-table__head h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+}
+
+.carton-table__filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.carton-table__filter[hidden] {
+  display: none;
+}
+
+.carton-table__filter span {
+  margin-right: 4px;
+  font-weight: 500;
+}
+
+.carton-table button {
+  border: 2px solid var(--line-strong, #bf9f7b);
+  border-radius: 4px;
+  padding: 8px 14px;
+  background: #fff;
+  color: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.carton-table button:hover {
+  border-color: var(--print, #7d1029);
+  color: var(--print, #7d1029);
+}
+
+.carton-table button[aria-pressed="true"] {
+  border-color: var(--print, #7d1029);
+  background: var(--print, #7d1029);
+  color: #fff;
+}
+
+.carton-table__hint {
+  max-width: 72ch;
+  margin: 0 0 14px;
+}
+
+.carton-table__scroll {
+  overflow-x: auto;
+}
+
+.carton-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.carton-table thead th {
+  padding: 10px 12px;
+  color: var(--ink-soft, #6b5140);
+  font-weight: 500;
+}
+
+.carton-table tbody :is(th, td) {
+  border-top: 1px solid var(--line, #e2d2c0);
+  padding: 8px 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.carton-table tbody tr:hover :is(th, td) {
+  background: var(--tint, #fbf5ee);
+}
+
+.carton-table tbody a {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.carton-table tbody b {
+  font-size: 1.25rem;
+}
+
+.carton-table tbody a:hover b {
+  color: var(--print, #7d1029);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.carton-table small {
+  display: block;
+  color: var(--ink-soft, #6b5140);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.carton-table__drawing {
+  display: flex;
+  flex: none;
+  align-items: end;
+  justify-content: center;
+  width: 92px;
+  height: 62px;
+  margin-right: 18px;
+}
+
+.carton-table svg {
+  height: auto;
+  max-height: 62px;
+}
+
+.carton-table td:last-child {
+  text-align: right;
+}
+
+.carton-table polygon {
+  stroke: #5b3b1d;
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+}
+
+.carton-inside-back,
+.carton-inside-left,
+.carton-floor {
+  fill: #8d6238;
+}
+
+.carton-flap-back,
+.carton-flap-left {
+  fill: #d9b083;
+}
+
+.carton-front {
+  fill: #cfa170;
+}
+
+.carton-side {
+  fill: #a87a49;
+}
+
+@media (width < 768px) {
+  .carton-table {
+    padding-block: 60px;
+  }
+
+  .carton-table__drawing,
+  .carton-table__locker,
+  .carton-table tr > :nth-child(3),
+  .carton-table tr > :nth-last-child(2):nth-child(n + 5) {
+    display: none;
+  }
+
+  .carton-table :is(thead, tbody) :is(th, td) {
+    padding-inline: 4px;
+  }
+
+  .carton-table :is(th:first-child, td:first-child) {
+    padding-left: 0;
+  }
+
+  .carton-table :is(th:last-child, td:last-child) {
+    padding-right: 0;
+  }
+
+  .carton-table tbody b {
+    font-size: 1.0625rem;
+  }
+
+  .carton-table small {
+    font-size: 0.875rem;
+  }
+
+  .carton-table td button {
+    padding-inline: 7px;
+    font-size: 0.9375rem;
+  }
+}

@@ -1,0 +1,25 @@
+import { expect, test } from '@playwright/test';
+
+const START = ['/', '/3-kartony-klapowe', '/5-karton-klapowy-30-x-20-x-15-cm.html'];
+
+test('every link leads to a page that exists', async ({ page, request }) => {
+  const addresses = new Set();
+  for (const start of START) {
+    await page.goto(start);
+    const links = await page.locator('a').evaluateAll((all) => all.map((link) => [link.getAttribute('href'), link.outerHTML.slice(0, 120)]));
+    const leadingNowhere = links.filter(([href]) => !href || href === '#').map(([, html]) => html);
+    expect(leadingNowhere, `on ${start}`).toEqual([]);
+    links
+      .map(([href]) => new URL(href, page.url()))
+      .filter((address) => address.origin === new URL(page.url()).origin)
+      .forEach((address) => addresses.add(address.pathname + address.search));
+  }
+
+  const broken = [];
+  await Promise.all([...addresses].map(async (address) => {
+    const answer = await request.get(address);
+    if (!answer.ok()) broken.push(`${answer.status()} ${address}`);
+  }));
+  expect(addresses.size).toBeGreaterThan(25);
+  expect(broken).toEqual([]);
+});

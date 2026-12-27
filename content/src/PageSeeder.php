@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace KartonyWisnik\Content;
+
+final class PageSeeder
+{
+    private const CATEGORY = 1;
+    private const TERMS = 'regulamin';
+
+    public function __construct(private readonly \Language $language)
+    {
+    }
+
+    /** @return array<string, int> page ids by slug */
+    public function seed(string $directory): array
+    {
+        $languageId = (int) $this->language->id;
+        $rows = json_decode((string) file_get_contents($directory . '/pages.json'), true, flags: JSON_THROW_ON_ERROR);
+        $slugs = array_column($rows, 'slug');
+        $existing = [];
+        foreach (\CMS::getCMSPages($languageId, null, false) as $page) {
+            if (in_array($page['link_rewrite'], $slugs, true)) {
+                $existing[$page['link_rewrite']] = (int) $page['id_cms'];
+            } else {
+                (new \CMS((int) $page['id_cms']))->delete();
+            }
+        }
+
+        $ids = [];
+        foreach ($rows as $row) {
+            $page = new \CMS($existing[$row['slug']] ?? null);
+            $page->id_cms_category = self::CATEGORY;
+            $page->active = true;
+            $page->indexation = true;
+            $page->meta_title = [$languageId => $row['title']];
+            $page->head_seo_title = [$languageId => ''];
+            $page->meta_description = [$languageId => $row['description']];
+            $page->link_rewrite = [$languageId => $row['slug']];
+            $page->content = [$languageId => ''];
+            $page->save();
+            $ids[$row['slug']] = (int) $page->id;
+        }
+        $this->fillIn($directory, $ids);
+        \Configuration::updateValue('PS_CONDITIONS', 1);
+        \Configuration::updateValue('PS_CONDITIONS_CMS_ID', $ids[self::TERMS]);
+
+        return $ids;
+    }
+
+    /**
+     * Addresses of pages carry their ids, so "{page:regulamin}" in a file can be replaced only when every page exists.
+     *
+     * @param array<string, int> $ids
+     */
+    private function fillIn(string $directory, array $ids): void
+    {
+        $link = new \Link();
+        $addresses = [];
+        foreach ($ids as $slug => $id) {
+            $addresses["{page:$slug}"] = (string) parse_url($link->getCMSLink($id), PHP_URL_PATH);
+        }
+        foreach ($ids as $slug => $id) {
+            $page = new \CMS($id);
+            $page->content = [(int) $this->language->id => strtr((string) file_get_contents("$directory/$slug.html"), $addresses)];
+            $page->save();
+        }
+    }
+}

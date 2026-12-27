@@ -1,0 +1,10 @@
+includes:
+  - ../../vendor/prestashop/php-dev-tools/phpstan/ps-module-extension.neon
+
+parameters:
+  level: 6
+  paths:
+    - ../../modules
+  excludePaths:
+    - ../../modules/*/vendor/*
+  reportUnmatchedIgnoredErrors: false

@@ -1,0 +1,151 @@
+# A key written here replaces the parent's whole key of the same name (the merge is one level deep). So assets go
+# straight under "assets", and "global_settings" is a full copy of the parent's section with our photos (4:3) and hooks.
+parent: hummingbird
+name: wisnik
+display_name: Kartony Wiśnik
+version: 1.0.0
+author:
+  name: "helban.dev"
+  url: "https://helban.dev"
+
+assets:
+  use_parent_assets: true
+  css:
+    all:
+      - id: wisnik-base
+        path: assets/css/base.css
+        priority: 200
+      - id: wisnik-header
+        path: assets/css/header.css
+        priority: 210
+      - id: wisnik-catalogue
+        path: assets/css/catalogue.css
+        priority: 220
+      - id: wisnik-product
+        path: assets/css/product.css
+        priority: 230
+      - id: wisnik-pages
+        path: assets/css/pages.css
+        priority: 240
+  js:
+    product:
+      - id: wisnik-price-tiers
+        path: assets/js/price-tiers.js
+        priority: 200
+        position: bottom
+
+global_settings:
+  configuration:
+    PS_IMAGE_QUALITY: jpg
+    PSR_ICON_COLOR: "#7d1029"
+    PSR_TEXT_COLOR: "#2b1408"
+  hooks:
+    modules_to_unhook:
+      displayFooterBefore:
+        - blockreassurance
+        - ps_emailsubscription
+        - ps_socialfollow
+      displayNav1:
+        - ps_contactinfo
+      displayNav2:
+        - ps_customersignin
+        - ps_shoppingcart
+        - ps_languageselector
+        - ps_currencyselector
+      displayFooter:
+        - ps_contactinfo
+        - ps_customeraccountlinks
+      displaySearch:
+        - ps_searchbar
+      displayLeftColumn:
+        - ps_categorytree
+        - ps_contactinfo
+    modules_to_hook:
+      displayTop:
+        - ps_searchbar
+        - ps_mainmenu
+        - ps_customersignin
+        - ps_shoppingcart
+      displayHome:
+        - cartonfinder
+        - ps_customtext
+      displayContentWrapperBottom:
+        - cartonfinder
+      displayLeftColumn:
+        - ps_facetedsearch
+      displayFooter:
+        - ps_linklist
+      displayContactContent:
+        - contactform
+      displayProductAdditionalInfo:
+        - cartonfinder
+
+  image_types:
+    cart_default:
+      width: 125
+      height: 94
+      scope: [products]
+    small_default:
+      width: 98
+      height: 74
+      scope: [products, categories, manufacturers, suppliers]
+    medium_default:
+      width: 452
+      height: 339
+      scope: [products, manufacturers, suppliers]
+    large_default:
+      width: 800
+      height: 600
+      scope: [products, manufacturers, suppliers]
+    home_default:
+      width: 250
+      height: 188
+      scope: [products]
+    category_default:
+      width: 180
+      height: 135
+      scope: [categories]
+    stores_default:
+      width: 287
+      height: 160
+      scope: [stores]
+    default_xs:
+      width: 160
+      height: 120
+      scope: [products, manufacturers, suppliers, categories]
+    default_sm:
+      width: 216
+      height: 162
+      scope: [categories, products]
+    default_md:
+      width: 261
+      height: 196
+      scope: [manufacturers, suppliers, products, categories]
+    default_lg:
+      width: 336
+      height: 252
+      scope: [categories, products]
+    default_xl:
+      width: 400
+      height: 300
+      scope: [products]
+    product_main:
+      width: 720
+      height: 540
+      scope: [products]
+    category_cover:
+      width: 1000
+      height: 200
+      scope: [categories]
+    product_main_2x:
+      width: 1152
+      height: 864
+      scope: [products]
+    category_cover_2x:
+      width: 2000
+      height: 400
+      scope: [categories]
+    manufacturer_product_page:
+      width: 98
+      height: 98
+      scope: [manufacturers]

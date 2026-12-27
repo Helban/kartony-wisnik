@@ -1,0 +1,67 @@
+[
+  {
+    "key": "kartony",
+    "name": "Kartony klapowe",
+    "description": "<p>Trzynaście rozmiarów z tektury falistej. W nazwie jest wymiar w środku, a skrytka paczkomatu wynika z wymiaru z zewnątrz, dlatego przy każdym kartonie podajemy oba.</p>",
+    "tiers": [1, 25, 100],
+    "company_tier": 300,
+    "filters": [
+      "Najmniejsza skrytka paczkomatu",
+      "Najdłuższy bok",
+      "Tektura"
+    ],
+    "goes_with": [
+      "TP-BR-50",
+      "WP-NA-100",
+      "WF-30-10",
+      "TN-SZ-48"
+    ]
+  },
+  {
+    "key": "tasmy",
+    "name": "Taśmy",
+    "description": "<p>Akrylowe, papierowe, z nadrukiem i ostrzegawcza. Cena spada od 6 rolek i od całego kartonu, czyli 36 rolek.</p>",
+    "tiers": [1, 6, 36],
+    "company_tier": 144,
+    "filters": [
+      "Rodzaj taśmy",
+      "Kolor",
+      "Szerokość taśmy",
+      "Długość rolki"
+    ],
+    "goes_with": [
+      "KK-302015",
+      "WP-NA-100"
+    ]
+  },
+  {
+    "key": "wypelniacze",
+    "name": "Wypełniacze",
+    "description": "<p>Papier nacinany, folia bąbelkowa, skropak i poduszki powietrzne. Rzecz w kartonie nie powinna się ruszać, gdy nim potrząśniesz.</p>",
+    "tiers": [1, 3, 10],
+    "company_tier": 25,
+    "filters": [
+      "Rodzaj wypełniacza"
+    ],
+    "goes_with": [
+      "TP-BR-50",
+      "KK-403020"
+    ]
+  },
+  {
+    "key": "koperty",
+    "name": "Koperty",
+    "description": "<p>Bąbelkowe na rzeczy, które trzeba osłonić, i kartonowe na te, które mają dojść płaskie. Mieszczą arkusze od A6 do B3.</p>",
+    "tiers": [1, 25, 100],
+    "company_tier": 500,
+    "filters": [
+      "Rodzaj koperty",
+      "Mieści arkusz",
+      "Kolor"
+    ],
+    "goes_with": [
+      "TN-SZ-48",
+      "WF-30-10"
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+# Local shop only. The passwords are the image's public defaults and every port is bound to this machine.
+name: kartony-wisnik
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: local-only
+      MARIADB_DATABASE: prestashop
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  mail:
+    image: axllent/mailpit:v1.31.4
+    ports:
+      - "127.0.0.1:8881:8025"
+
+  shop:
+    image: prestashop/prestashop:9.2.2-8.4
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8880:80"
+    environment:
+      DB_SERVER: db
+      DB_NAME: prestashop
+      DB_USER: root
+      DB_PASSWD: local-only
+      PS_DEV_MODE: ${PS_DEV_MODE:-1}
+      PS_FOLDER_ADMIN: admin-dev # the only name the 9.2 installer accepts besides "admin"
+      PS_FOLDER_INSTALL: install-done # bin/install-local.sh runs the installer from it and deletes it
+    volumes:
+      - shop:/var/www/html
+      - ./modules/cartonfinder:/var/www/html/modules/cartonfinder
+      - ./modules/pricenotes:/var/www/html/modules/pricenotes
+      - ./themes/wisnik:/var/www/html/themes/wisnik
+      - .:/repo
+    tmpfs:
+      # PrestaShop writes the combined CSS and JS into the active theme, as its own user.
+      - /var/www/html/themes/wisnik/assets/cache:uid=33,gid=33
+
+volumes:
+  db:
+  shop:

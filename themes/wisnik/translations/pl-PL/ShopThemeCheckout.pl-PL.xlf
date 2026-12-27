@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="themes/wisnik" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="5c0842430b003844dc9dd4cfee7148d3">
+        <source>%product_count% order items</source>
+        <target>Produkty w zamówieniu: %product_count%</target>
+      </trans-unit>
+      <trans-unit id="f6250369904838dbfc6729e8003f4ef9">
+        <source>%product_name% has been added to your cart.</source>
+        <target>Produkt jest w koszyku: %product_name%.</target>
+      </trans-unit>
+      <trans-unit id="bc485a3f1c114bcc21e5c207d50b4cb3">
+        <source>%product_name% quick view.</source>
+        <target>Szybki podgląd: %product_name%.</target>
+      </trans-unit>
+      <trans-unit id="c76d2d60b05d8699841bde3d088d91ce">
+        <source>Added to your cart</source>
+        <target>Dodane do koszyka</target>
+      </trans-unit>
+      <trans-unit id="be2624ee0707257c14aed8452f443e85">
+        <source>Added vouchers</source>
+        <target>Użyte kody</target>
+      </trans-unit>
+      <trans-unit id="1b67f24ea45fdf2e11ad8f6e777e8c8b">
+        <source>Delivery Information</source>
+        <target>Dostawa</target>
+      </trans-unit>
+      <trans-unit id="808009eaf02a0fd7444c2ac7646e9981">
+        <source>Delivery Option</source>
+        <target>Sposób dostawy</target>
+      </trans-unit>
+      <trans-unit id="2e176a7afa371c3446da38e102af7553">
+        <source>Fill %voucherCode% code into the voucher field</source>
+        <target>Wpisz kod %voucherCode%</target>
+      </trans-unit>
+      <trans-unit id="8e702a8aa0c6b063894e3347e0352e0b">
+        <source>Gift(s)</source>
+        <target>Prezent</target>
+      </trans-unit>
+      <trans-unit id="a1d0ec6d56f8833a078b5a7ac4caf2d4">
+        <source>Minimum</source>
+        <target>Minimum</target>
+      </trans-unit>
+      <trans-unit id="09f2a4f30a36a31991bc2926e1e8d561">
+        <source>Next: %step_name%</source>
+        <target>Dalej: %step_name%</target>
+      </trans-unit>
+      <trans-unit id="a128f329c5aeea633ced6bb9d7c56c74">
+        <source>Place Order</source>
+        <target>Zamawiam i płacę</target>
+      </trans-unit>
+      <trans-unit id="0ed87ff7fd033d1121932b52dd2910a6">
+        <source>Please make sure you've chosen a [1]payment method[/1] and accepted the required condition(s).</source>
+        <target>Wybierz [1]sposób płatności[/1] i zaznacz wymagane zgody.</target>
+      </trans-unit>
+      <trans-unit id="6cca837b5d9d6181309ab24ac1e008a7">
+        <source>Please make sure you've chosen a [1]payment method[/1].</source>
+        <target>Wybierz [1]sposób płatności[/1].</target>
+      </trans-unit>
+      <trans-unit id="827f841b53cd7847c66891e252165e6d">
+        <source>Products in cart</source>
+        <target>Produkty w koszyku</target>
+      </trans-unit>
+      <trans-unit id="d4da09d07e0911986f8a742aeeb6f6d3">
+        <source>Remove %productName% from cart</source>
+        <target>Usuń z koszyka: %productName%</target>
+      </trans-unit>
+      <trans-unit id="fc1ff8b6c1b51932e1fdd04959ce2cd2">
+        <source>Remove voucher: %voucherName%</source>
+        <target>Usuń kod: %voucherName%</target>
+      </trans-unit>
+      <trans-unit id="829f96defc7c51f96edf84b190ab864a">
+        <source>Terms and conditions</source>
+        <target>Regulamin</target>
+      </trans-unit>
+      <trans-unit id="921cc6412ce8194872efd44dbf232119">
+        <source>View my customization</source>
+        <target>Zobacz personalizację</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

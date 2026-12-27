@@ -1,0 +1,49 @@
+# Kartony Wiśnik
+
+A PrestaShop 9.2 shop with packaging, in Polish: a child theme of Hummingbird and its own modules. A portfolio piece by
+[helban.dev](https://helban.dev). The company does not exist and nothing is ever sent.
+
+## Run it
+
+    npm ci
+    docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 install --ignore-platform-req=php
+    ./bin/install-local.sh      # about two minutes
+
+The shop answers at http://localhost:8880, the panel at `/admin-dev` (admin@example.com, local-only-panel), mail at
+http://localhost:8881. After an edit of `theme.yml`, a template or a translation run `./bin/refresh-local.sh`.
+
+`content/seed.php` brings prices, texts, filters and pages back to what the files in `content` say, over whatever was
+changed in the panel:
+
+    docker compose exec -u www-data shop php /repo/content/seed.php
+
+## Map
+
+| Path | What lives there |
+|---|---|
+| `modules/cartonfinder` | sizes of a carton, the parcel locker it needs, the table on the home page |
+| `modules/pricenotes` | price tiers in lists, the lowest price of the 30 days before a reduction |
+| `themes/wisnik` | child theme of Hummingbird: colours, header, product page, missing Polish translations |
+| `content` | products, categories, pages and photos with the script that loads them |
+| `bin` | local installation and upkeep |
+| `tests/unit`, `tests/browser` | PHPUnit, Playwright |
+
+## Checks
+
+    docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 test
+    docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 vendor/bin/php-cs-fixer fix --dry-run --diff
+    docker compose exec -e _PS_ROOT_DIR_=/var/www/html -w /repo shop vendor/bin/phpstan analyse --configuration=tests/phpstan/phpstan.neon
+    npm run lint
+    npm run test:browser
+
+## Business rules and traps
+
+- The size in the name of a carton is the size inside. A parcel locker is chosen by the size outside, which is a feature
+  of its own; the module writes the locker next to it whenever the product is saved.
+- Width, height and depth of a product are the parcel as it is sent, with cartons folded flat. PrestaShop compares them
+  with the limits of a carrier, so a large carton does not offer a parcel locker.
+- Locker sizes come from inpost.pl, read on 27 December 2026. XS is left out: only the InPost app offers it.
+- Install modules before enabling the theme: it places them in hooks and fails in the console when one is missing.
+- PrestaShop reads `%count%` in a wording as a plural form and drops a word before a colon. Use another name.
+- 112 of the 378 wordings of Hummingbird 2.1.3 had no Polish translation in the package for 9.2.2 on 27 December 2026.
+  The ones this shop shows are in `themes/wisnik/translations`.

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/cartonfinder" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="1d0e26e12b3f5f92ce32eec3e1bfdae1">
+        <source>%size%, up to %height% cm high</source>
+        <target>%size%, do %height% cm wysokości</target>
+      </trans-unit>
+      <trans-unit id="7c360c6f23795a8fdd61e32b734ccd2c">
+        <source>1 pc.</source>
+        <target>1 szt.</target>
+      </trans-unit>
+      <trans-unit id="e58aab0de4a0f33cd252a6526970607f">
+        <source>A locker takes the size outside, with the board and the flaps. Each is 38 × 64 cm, only the height differs: A 8 cm, B 19 cm, C 41 cm.</source>
+        <target>Do skrytki liczy się wymiar z zewnątrz, razem z tekturą i klapami. Każda ma 38 × 64 cm, różni je wysokość: A 8 cm, B 19 cm, C 41 cm.</target>
+      </trans-unit>
+      <trans-unit id="4a2785cc31f36e5caaa0b668a0d4116b">
+        <source>Add %quantity%</source>
+        <target>Dodaj %quantity%</target>
+      </trans-unit>
+      <trans-unit id="b3a30085416fcf40f2528807e4405236">
+        <source>Add %quantity% pcs. of %size% to the cart</source>
+        <target>Dodaj do koszyka %quantity% szt., %size%</target>
+      </trans-unit>
+      <trans-unit id="ed36a1ef76a59ee3f15180e0441188ad">
+        <source>Any</source>
+        <target>Wszystkie</target>
+      </trans-unit>
+      <trans-unit id="b5499a90156268ac22d4fd03f9f28b21">
+        <source>Every carton at a glance</source>
+        <target>Wszystkie kartony klapowe</target>
+      </trans-unit>
+      <trans-unit id="f80c4bbac5de67e2da26f341b99950fd">
+        <source>Fits the locker:</source>
+        <target>Do skrytki paczkomatu:</target>
+      </trans-unit>
+      <trans-unit id="9b6d3000134648fc9f1e71094ae0847d">
+        <source>Inside</source>
+        <target>W środku</target>
+      </trans-unit>
+      <trans-unit id="a240fa27925a635b08dc28c9e4f9216d">
+        <source>Order</source>
+        <target>Zamów</target>
+      </trans-unit>
+      <trans-unit id="76fbf0ccd7fcd64879c2ff2119dc15a4">
+        <source>Outside</source>
+        <target>Z zewnątrz</target>
+      </trans-unit>
+      <trans-unit id="a7c65e6f8f2df6a89a20c035fddde287">
+        <source>Show cartons that fit a parcel locker</source>
+        <target>Pokaż kartony, które mieszczą się w skrytce paczkomatu</target>
+      </trans-unit>
+      <trans-unit id="02954a8bb8b11fe0cc0c67e793593397">
+        <source>Size inside</source>
+        <target>Wymiar w środku</target>
+      </trans-unit>
+      <trans-unit id="269330508a57190a59de913c5a16126c">
+        <source>Smallest locker</source>
+        <target>Najmniejsza skrytka</target>
+      </trans-unit>
+      <trans-unit id="eece08519a65446a77416f22d49e5a40">
+        <source>Smallest parcel locker</source>
+        <target>Najmniejsza skrytka paczkomatu</target>
+      </trans-unit>
+      <trans-unit id="a014f3e35310daf16775ecd8009c9dd8">
+        <source>The locker is chosen by the size outside, with the board and the closed flaps.</source>
+        <target>Skrytkę liczymy z wymiaru z zewnątrz, razem z tekturą i zamkniętymi klapami.</target>
+      </trans-unit>
+      <trans-unit id="de143a5423db89d0cce660d696613845">
+        <source>does not fit, courier only</source>
+        <target>nie wejdzie, tylko kurier</target>
+      </trans-unit>
+      <trans-unit id="712fd45b420265c2a283bb956d98cef3">
+        <source>from %quantity%</source>
+        <target>od %quantity%</target>
+      </trans-unit>
+      <trans-unit id="da4aadb390519ea5808bb3cbd4b0f3e1">
+        <source>outside %size%</source>
+        <target>z zewnątrz %size%</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

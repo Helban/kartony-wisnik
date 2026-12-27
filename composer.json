@@ -1,0 +1,33 @@
+{
+    "name": "kartony-wisnik/shop-tooling",
+    "description": "Development tools of the shop. Nothing from here is shipped to the server.",
+    "license": "AFL-3.0",
+    "type": "project",
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpstan/phpstan": "^2.2",
+        "phpunit/phpunit": "^11.5",
+        "prestashop/php-dev-tools": "^5.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "KartonyWisnik\\CartonFinder\\": "modules/cartonfinder/src/",
+            "KartonyWisnik\\PriceNotes\\": "modules/pricenotes/src/",
+            "KartonyWisnik\\Tests\\": "tests/unit/"
+        }
+    },
+    "scripts": {
+        "lint": [
+            "php-cs-fixer fix --dry-run --diff",
+            "phpstan analyse --configuration=tests/phpstan/phpstan.neon --memory-limit=1G"
+        ],
+        "lint:fix": "php-cs-fixer fix",
+        "test": "phpunit"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.0"
+        },
+        "sort-packages": true
+    }
+}
