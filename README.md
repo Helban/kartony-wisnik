@@ -12,11 +12,13 @@ piece by [helban.dev](https://helban.dev). The companies do not exist and nothin
 | Only here | the lowest price of the last 30 days | centimetres and inches in the finder |
 | Content | `content/pl` | `content/en` |
 
-The Polish one is live: **https://wisnik.helban.dev**. "Wejdź jako firma" on the
-[company page](https://wisnik.helban.dev/konto-firmowe) lets you in as an approved business.
+Both are live: **https://wisnik.helban.dev** and **https://boxes.helban.dev**. One click lets you in as an approved
+business: "Wejdź jako firma" on the [Polish company page](https://wisnik.helban.dev/konto-firmowe), "Sign in as a demo
+company" on the [British one](https://boxes.helban.dev/trade-account).
 
-PageSpeed Insights, 27 December 2026, home page: 97/100/100/100 on a phone and 100 four times on a computer. The 3D scene
-is loaded after the first move of a visitor, so it does not change the result: without it the phone scored 97 to 99.
+PageSpeed Insights, 27 December 2026, home page of each: 97/100/100/100 on a phone and 100 four times on a computer. The 3D
+scene is loaded after the first move of a visitor, so it does not change the result: without it the phone scored 97 to 99 in
+the Polish shop.
 
 ## Modules
 
