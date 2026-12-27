@@ -41,6 +41,10 @@
   --bs-border-radius-sm: var(--radius);
   --bs-border-radius-lg: 6px;
   --bs-secondary-color: var(--ink-soft);
+  --bs-danger: #a4001d;
+  --bs-danger-rgb: 164, 0, 29;
+  --bs-form-invalid-color: #a4001d;
+  --bs-form-invalid-border-color: #a4001d;
 }
 
 body {

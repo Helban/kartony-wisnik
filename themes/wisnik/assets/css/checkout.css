@@ -38,6 +38,10 @@
   min-height: 46px;
 }
 
+.opc-address-item {
+  gap: 10px;
+}
+
 .checkout-grid__content .form-check {
   display: flex;
   gap: 10px;
