@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use KartonyWisnik\CartonFinder\CartonFeatures;
 use KartonyWisnik\CartonFinder\ExtraProduct;
+use KartonyWisnik\Content\AddressSeeder;
 use KartonyWisnik\Content\Catalogue;
 use KartonyWisnik\Content\CategorySeeder;
 use KartonyWisnik\Content\FeatureBook;
@@ -24,7 +25,7 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require getcwd() . '/config/config.inc.php';
-foreach (['cartonfinder', 'pricenotes'] as $module) {
+foreach (['businessaccounts', 'cartonfinder', 'pricenotes'] as $module) {
     require_once _PS_MODULE_DIR_ . $module . '/vendor/autoload.php';
 }
 spl_autoload_register(static function (string $class): void {
@@ -67,6 +68,7 @@ foreach ($seeded as [$product, $references]) {
 ExtraProduct::Tape->save((int) Product::getIdByReference('TP-BR-50'), 66);
 ExtraProduct::Filler->save((int) Product::getIdByReference('WP-NA-100'), 100);
 (new FilterSeeder($features))->seed($catalogue->categories(), $categories);
+(new AddressSeeder($language))->seed();
 $pages = (new PageSeeder($language))->seed(__DIR__ . '/pages');
 (new HomePageSeeder($language, __DIR__ . '/home'))->seed($categories, $pages);
 Search::indexation(true);

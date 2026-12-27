@@ -21,7 +21,8 @@ changed in the panel:
 
 | Path | What lives there |
 |---|---|
-| `modules/cartonfinder` | sizes of a carton, the parcel locker it needs, the table on the home page |
+| `modules/cartonfinder` | the finder with a 3D carton, sizes of a carton, the parcel locker it needs |
+| `modules/businessaccounts` | company accounts: tax number, approval in the panel, net prices, orders from a list |
 | `modules/pricenotes` | price tiers in lists, the lowest price of the 30 days before a reduction |
 | `themes/wisnik` | child theme of Hummingbird: colours, header, product page, missing Polish translations |
 | `content` | products, categories, pages and photos with the script that loads them |
@@ -34,9 +35,21 @@ changed in the panel:
     docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app composer:2 vendor/bin/php-cs-fixer fix --dry-run --diff
     docker compose exec -e _PS_ROOT_DIR_=/var/www/html -w /repo shop vendor/bin/phpstan analyse --configuration=tests/phpstan/phpstan.neon
     npm run lint
+    npm test
     npm run test:browser
 
+## Scripts of the carton finder
+
+The sources are in `modules/cartonfinder/assets/js`, the bundles in `views/js/dist` are made by `npm run build` and kept in
+the repository, so that the module works straight from a ZIP. After a change of the scene run `node bin/make-poster.js`: it
+takes the pictures shown before the 3D code arrives.
+
 ## Business rules and traps
+
+- three.js loads on the first sign of life (pointer, key, scroll). Until then, and without WebGL 2, a picture stands in.
+- Tape and filling in the finder are never ticked for the customer.
+- Companies have their own customer group with net prices. Approval adds a customer to it, refusal takes them out.
+- The check digit of a tax number is verified, no office is asked about it.
 
 - The size in the name of a carton is the size inside. A parcel locker is chosen by the size outside, which is a feature
   of its own; the module writes the locker next to it whenever the product is saved.

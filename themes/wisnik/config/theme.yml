@@ -71,6 +71,7 @@ global_settings:
         - ps_customtext
       displayContentWrapperBottom:
         - cartonfinder
+        - businessaccounts
       displayLeftColumn:
         - ps_facetedsearch
       displayFooter:

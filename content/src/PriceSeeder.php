@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KartonyWisnik\Content;
 
+use KartonyWisnik\BusinessAccounts\CompanyGroup;
 use KartonyWisnik\PriceNotes\PriceHistory;
 
 /**
@@ -14,6 +15,9 @@ final class PriceSeeder
 {
     private const VAT = 1.23;
     private const USE_BASE_PRICE = -1;
+    private const EVERY_GROUP = 0;
+    private const COMPANY_DISCOUNT = 0.92;
+    private const COMPANY_LAST_STEP = 0.94;
 
     /** Six decimals are what PrestaShop keeps: fewer would not give the gross price back. */
     public static function net(float $gross): float
@@ -31,8 +35,25 @@ final class PriceSeeder
         foreach (array_slice($row['prices'], 1) as $step => $gross) {
             $this->add($product, ['price' => self::net($gross), 'from_quantity' => $category['tiers'][$step + 1]]);
         }
+        $this->addCompanyPrices($product, $row['prices'], $category);
         if (isset($row['promotion'])) {
             $this->promote($product, $row['prices'][0], $row['promotion']);
+        }
+    }
+
+    /**
+     * Companies pay less at every step and have one step more. Their prices are net, in whole groszes.
+     *
+     * @param list<float> $grossPrices
+     * @param CategoryRow $category
+     */
+    private function addCompanyPrices(\Product $product, array $grossPrices, array $category): void
+    {
+        $prices = array_map(static fn (float $gross): float => round($gross / self::VAT * self::COMPANY_DISCOUNT, 2), $grossPrices);
+        $prices[] = round(end($prices) * self::COMPANY_LAST_STEP, 2);
+        $quantities = [...$category['tiers'], $category['company_tier']];
+        foreach ($prices as $step => $net) {
+            $this->add($product, ['price' => $net, 'from_quantity' => $quantities[$step], 'group' => CompanyGroup::id()]);
         }
     }
 
@@ -55,7 +76,7 @@ final class PriceSeeder
         $history->record((int) $product->id, $promotion['price'], $now->modify('-5 days'));
     }
 
-    /** @param array{price: float, from_quantity: int, reduction?: float} $terms */
+    /** @param array{price: float, from_quantity: int, reduction?: float, group?: int} $terms */
     private function add(\Product $product, array $terms): void
     {
         $specificPrice = new \SpecificPrice();
@@ -63,7 +84,7 @@ final class PriceSeeder
         $specificPrice->id_shop = 0;
         $specificPrice->id_currency = 0;
         $specificPrice->id_country = 0;
-        $specificPrice->id_group = 0;
+        $specificPrice->id_group = $terms['group'] ?? self::EVERY_GROUP;
         $specificPrice->id_customer = 0;
         $specificPrice->price = $terms['price'];
         $specificPrice->from_quantity = $terms['from_quantity'];

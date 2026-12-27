@@ -9,7 +9,7 @@ final class HomePageSeeder
 {
     private const FOOTER = [
         'Pomoc' => ['jak-zmierzyc', 'dostawa-i-platnosc', 'zwroty-i-reklamacje'],
-        'Sklep' => ['zakupy-na-firme', 'o-tym-sklepie', 'regulamin', 'polityka-prywatnosci'],
+        'Sklep' => ['o-tym-sklepie', 'regulamin', 'polityka-prywatnosci'],
     ];
 
     public function __construct(private readonly \Language $language, private readonly string $directory)
@@ -23,7 +23,7 @@ final class HomePageSeeder
     public function seed(array $categories, array $pages): void
     {
         $menu = array_map(static fn (int $id): string => 'CAT' . $id, array_values($categories));
-        $menu[] = 'LNK' . $this->addMenuLink('Dla firm', (new \Link())->getCMSLink($pages['zakupy-na-firme']));
+        $menu[] = 'LNK' . $this->addMenuLink('Dla firm', (new \Link())->getModuleLink('businessaccounts', 'register'));
         \Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', implode(',', $menu));
         $this->placeDepartments($categories);
         $this->linkFooter($categories, $pages);
@@ -83,12 +83,16 @@ final class HomePageSeeder
             if ($title === 'Pomoc') {
                 $links['static'] = ['contact'];
             }
-            $this->addBlock($title, $position++, $links);
+            $company = ['title' => 'Konto firmowe', 'url' => (new \Link())->getModuleLink('businessaccounts', 'register')];
+            $this->addBlock($title, $position++, $links, $title === 'Sklep' ? [$company] : []);
         }
     }
 
-    /** @param array<string, list<string>> $links */
-    private function addBlock(string $title, int $position, array $links): void
+    /**
+     * @param array<string, list<string>> $links
+     * @param list<array{title: string, url: string}> $customLinks
+     */
+    private function addBlock(string $title, int $position, array $links, array $customLinks = []): void
     {
         $db = \Db::getInstance();
         $db->insert('link_block', [
@@ -97,7 +101,12 @@ final class HomePageSeeder
             'content' => pSQL((string) json_encode($links + ['cms' => [], 'product' => [], 'static' => [], 'category' => []])),
         ]);
         $id = (int) $db->Insert_ID();
-        $db->insert('link_block_lang', ['id_link_block' => $id, 'id_lang' => (int) $this->language->id, 'name' => pSQL($title)]);
+        $db->insert('link_block_lang', [
+            'id_link_block' => $id,
+            'id_lang' => (int) $this->language->id,
+            'name' => pSQL($title),
+            'custom_content' => pSQL((string) json_encode($customLinks)),
+        ]);
         $db->insert('link_block_shop', ['id_link_block' => $id, 'id_shop' => (int) \Configuration::get('PS_SHOP_DEFAULT'), 'position' => $position]);
     }
 }

@@ -57,7 +57,7 @@ final class PageSeeder
     private function fillIn(string $directory, array $ids): void
     {
         $link = new \Link();
-        $addresses = [];
+        $addresses = ['{company}' => (string) parse_url($link->getModuleLink('businessaccounts', 'register'), PHP_URL_PATH)];
         foreach ($ids as $slug => $id) {
             $addresses["{page:$slug}"] = (string) parse_url($link->getCMSLink($id), PHP_URL_PATH);
         }

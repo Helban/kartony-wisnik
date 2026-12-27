@@ -51,6 +51,17 @@
   aspect-ratio: auto;
 }
 
+.product-line__content-right .btn-square-icon {
+  --bs-btn-padding-x: 8px;
+
+  width: 38px;
+}
+
+.product-line__content-right .quantity-button__group .form-control {
+  width: 62px;
+  min-width: 62px;
+}
+
 .footer__main {
   padding-block: 44px 26px;
   background: var(--print-deep);

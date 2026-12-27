@@ -15,7 +15,7 @@ final class OrderListTest extends TestCase
     {
         yield 'semicolons' => ["KK-302015; 100\nTP-BR-50;6", ['KK-302015' => 100, 'TP-BR-50' => 6]];
         yield 'pasted from a spreadsheet' => ["KK-302015\t100\r\nTP-BR-50\t6\r\n", ['KK-302015' => 100, 'TP-BR-50' => 6]];
-        yield 'commas and quotes' => ["\"KK-302015\",\"100\",uwagi", ['KK-302015' => 100]];
+        yield 'commas and quotes' => ['"KK-302015","100",uwagi', ['KK-302015' => 100]];
         yield 'only a space' => ['KK-302015   100', ['KK-302015' => 100]];
         yield 'a heading, empty rows and small letters' => ["Symbol;Ilość\n\nkk-302015;25", ['KK-302015' => 25]];
         yield 'the same reference twice' => ["KK-302015;25\nKK-302015;75", ['KK-302015' => 100]];

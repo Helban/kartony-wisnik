@@ -37,6 +37,7 @@ services:
       PS_FOLDER_INSTALL: install-done # bin/install-local.sh runs the installer from it and deletes it
     volumes:
       - shop:/var/www/html
+      - ./modules/businessaccounts:/var/www/html/modules/businessaccounts
       - ./modules/cartonfinder:/var/www/html/modules/cartonfinder
       - ./modules/pricenotes:/var/www/html/modules/pricenotes
       - ./themes/wisnik:/var/www/html/themes/wisnik

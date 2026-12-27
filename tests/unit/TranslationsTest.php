@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 final class TranslationsTest extends TestCase
 {
     private const ROOT = __DIR__ . '/../..';
-    private const PHP_CALL = '/->trans\(\s*\'((?:[^\'\\\\]|\\\\.)*)\'.*?\'((?:Modules|Shop\.Theme)\.[A-Za-z.]+)\'/s';
+    private const PHP_CALL = '/->trans\(\s*\'((?:[^\'\\\\]|\\\\.)*)\'(?:(?!->trans\().)*?\'((?:Modules|Shop\.Theme)\.[A-Za-z.]+)\'/s';
     private const SMARTY_CALL = '/\{l\s+s=\'((?:[^\'\\\\]|\\\\.)*)\'[^{}]*?(?:\{[^{}]*\}[^{}]*?)*\bd=\'([A-Za-z.]+)\'/s';
 
     /** @return iterable<string, array{string, string}> */

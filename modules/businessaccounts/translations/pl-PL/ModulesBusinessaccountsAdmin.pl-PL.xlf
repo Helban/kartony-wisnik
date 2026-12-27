@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/businessaccounts" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="98ef17d98cf531c0936423181719d062">
+        <source>Applications will be deleted. The customer group and its prices stay.</source>
+        <target>Zgłoszenia zostaną skasowane. Grupa klientów i jej ceny zostają.</target>
+      </trans-unit>
+      <trans-unit id="6f7351657f795bc1357a53142b1184cc">
+        <source>Approve</source>
+        <target>Zatwierdź</target>
+      </trans-unit>
+      <trans-unit id="9f361b96abd58d9ce08ce70357c13f97">
+        <source>Approved. The customer sees net prices from the next page on.</source>
+        <target>Zatwierdzone. Klient widzi ceny netto od następnej strony.</target>
+      </trans-unit>
+      <trans-unit id="11deb4c2a2cd4b6442ed018957a7e46d">
+        <source>Business accounts</source>
+        <target>Konta firmowe</target>
+      </trans-unit>
+      <trans-unit id="edefbda3a2bdd979e42d8944b7325b79">
+        <source>Companies</source>
+        <target>Firmy</target>
+      </trans-unit>
+      <trans-unit id="1c76cbfe21c6f44c1d1e59d54f3e4420">
+        <source>Company</source>
+        <target>Firma</target>
+      </trans-unit>
+      <trans-unit id="7aa783c71188d55323baac5b7737ff12">
+        <source>Company accounts with a tax number, approval in the panel, net prices and orders from a pasted list.</source>
+        <target>Konta firm z NIP-em, zatwierdzanie w panelu, ceny netto i zamówienia z wklejonej listy.</target>
+      </trans-unit>
+      <trans-unit id="ce26601dac0dea138b7295f02b7620a7">
+        <source>Customer</source>
+        <target>Klient</target>
+      </trans-unit>
+      <trans-unit id="1e884e3078d9978e216a027ecd57fb34">
+        <source>E-mail</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="dc7176d0b9ec5492c6a8f43f8a4b6d92">
+        <source>Refuse</source>
+        <target>Odrzuć</target>
+      </trans-unit>
+      <trans-unit id="aa11b088461ad072f45bd428eaf7ed8a">
+        <source>Refused. The customer keeps an ordinary account.</source>
+        <target>Odrzucone. Klientowi zostaje zwykłe konto.</target>
+      </trans-unit>
+      <trans-unit id="7f8c0283f16925caed8e632086b81b9c">
+        <source>Sent</source>
+        <target>Wysłane</target>
+      </trans-unit>
+      <trans-unit id="ec53a8c4f07baed5d8825072c89799be">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="4e04a590ebee4f45e699ed0a71701967">
+        <source>Tax number</source>
+        <target>NIP</target>
+      </trans-unit>
+      <trans-unit id="787d5f05953ec39b108869dfdd7733e6">
+        <source>approved</source>
+        <target>zatwierdzone</target>
+      </trans-unit>
+      <trans-unit id="723634aa8cde73188d4661bb3fe81ce4">
+        <source>refused</source>
+        <target>odrzucone</target>
+      </trans-unit>
+      <trans-unit id="cb05cab65afefab8fd3831d92cfc68be">
+        <source>waiting</source>
+        <target>czeka</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
