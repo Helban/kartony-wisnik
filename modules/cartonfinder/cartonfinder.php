@@ -9,6 +9,7 @@ use KartonyWisnik\CartonFinder\FinderPresenter;
 use KartonyWisnik\CartonFinder\FinderWordings;
 use KartonyWisnik\CartonFinder\Locker;
 use KartonyWisnik\CartonFinder\OwnTranslations;
+use KartonyWisnik\CartonFinder\PriceLadder;
 use KartonyWisnik\CartonFinder\SettingsForm;
 use KartonyWisnik\CartonFinder\TablePresenter;
 
@@ -123,6 +124,7 @@ class CartonFinder extends Module
             'picture_url' => $this->getPathUri() . 'views/img/',
             'version' => $this->version,
             'script' => $this->scriptUrl('finder.js'),
+            'is_net' => (new PriceLadder($this->context))->isNet(),
         ]);
 
         return $this->fetch('module:cartonfinder/views/templates/hook/finder.tpl');
@@ -135,7 +137,10 @@ class CartonFinder extends Module
             return '';
         }
         $this->context->smarty->assign((new TablePresenter($this->context, $this->lockerLabel(...)))->present($cartons));
-        $this->context->smarty->assign('script', $this->scriptUrl('locker-filter.js'));
+        $this->context->smarty->assign([
+            'script' => $this->scriptUrl('locker-filter.js'),
+            'is_net' => (new PriceLadder($this->context))->isNet(),
+        ]);
 
         return $this->fetch('module:cartonfinder/views/templates/hook/table.tpl');
     }

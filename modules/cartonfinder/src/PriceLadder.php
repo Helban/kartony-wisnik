@@ -32,6 +32,12 @@ final class PriceLadder
         );
     }
 
+    /** A company sees prices without VAT. */
+    public function isNet(): bool
+    {
+        return \Product::getTaxCalculationMethod((int) $this->context->customer->id) === PS_TAX_EXC;
+    }
+
     /** @param list<array{from: int, price: float}> $ladder */
     public static function step(array $ladder, int $quantity): float
     {
@@ -47,8 +53,6 @@ final class PriceLadder
 
     private function priceAt(int $productId, int $quantity): float
     {
-        $withTax = \Product::getTaxCalculationMethod((int) $this->context->customer->id) !== PS_TAX_EXC;
-
-        return (float) \Product::getPriceStatic($productId, $withTax, null, 2, null, false, true, $quantity);
+        return (float) \Product::getPriceStatic($productId, !$this->isNet(), null, 2, null, false, true, $quantity);
     }
 }

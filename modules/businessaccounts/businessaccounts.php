@@ -107,7 +107,9 @@ class BusinessAccounts extends Module
 
     public function hookDisplayCustomerAccount(): string
     {
+        $theme = $this->context->shop->theme;
         $this->assignLinks();
+        $this->context->smarty->assign('is_hummingbird', in_array('hummingbird', [$theme->getName(), $theme->get('parent')], true));
 
         return $this->fetch('module:businessaccounts/views/templates/hook/account.tpl');
     }

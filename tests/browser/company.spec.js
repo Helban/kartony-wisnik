@@ -76,6 +76,12 @@ test.describe('a ready company', () => {
     await page.locator('[name="submitCheck"]').click();
   };
 
+  test('the finder and the table say that prices are net', { tag: '@once' }, async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.carton-finder__sum')).toContainText('Razem netto');
+    await expect(page.locator('.carton-table__hint')).toContainText('Ceny są netto.');
+  });
+
   test('the pages of an account lead somewhere, the order from a list too', { tag: '@once' }, async ({ page }) => {
     await page.goto('/moje-konto');
     await expect(page.locator('main, #wrapper').getByRole('link', { name: 'Zamówienie z listy' }).first()).toBeVisible();

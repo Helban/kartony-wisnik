@@ -150,6 +150,10 @@
         <source>Paper tape, %number% rolls of %metres% m (many)</source>
         <target>Taśma papierowa, %number% rolek po %metres% m</target>
       </trans-unit>
+      <trans-unit id="3b52e1925fb255a258804aa35fd04a68">
+        <source>Prices are net.</source>
+        <target>Ceny są netto.</target>
+      </trans-unit>
       <trans-unit id="a7c65e6f8f2df6a89a20c035fddde287">
         <source>Show cartons that fit a parcel locker</source>
         <target>Pokaż kartony, które mieszczą się w skrytce paczkomatu</target>
@@ -181,6 +185,10 @@
       <trans-unit id="95d83e986c620800da3d39ffa4caeaa8">
         <source>Together</source>
         <target>Razem</target>
+      </trans-unit>
+      <trans-unit id="4bad1dbaaf0cd9f92f0ca8e212c480aa">
+        <source>Together, net</source>
+        <target>Razem netto</target>
       </trans-unit>
       <trans-unit id="6b12be2513bab07567150f54467bc568">
         <source>Turn</source>

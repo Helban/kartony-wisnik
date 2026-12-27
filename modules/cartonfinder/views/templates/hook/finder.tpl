@@ -53,7 +53,7 @@
         </fieldset>
       {/if}
       <div class="carton-finder__sum">
-        <p>{l s='Together' d='Modules.Cartonfinder.Shop'} <b class="js-finder-total"></b></p>
+        <p>{if $is_net}{l s='Together, net' d='Modules.Cartonfinder.Shop'}{else}{l s='Together' d='Modules.Cartonfinder.Shop'}{/if} <b class="js-finder-total"></b></p>
         <a class="btn btn-primary js-finder-ask" href="{$urls.pages.contact}" hidden>{l s='Ask for a larger one' d='Modules.Cartonfinder.Shop'}</a>
         <button class="btn btn-primary js-finder-add" type="submit">{l s='Add to cart' d='Shop.Theme.Actions'}</button>
         <p class="carton-finder__trouble js-finder-trouble" role="alert"></p>

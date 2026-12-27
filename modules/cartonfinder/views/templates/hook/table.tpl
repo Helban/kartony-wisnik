@@ -12,6 +12,7 @@
     </div>
     <p class="carton-table__hint">
       {l s='A locker takes the size outside, with the board and the flaps. Each is 38 × 64 cm, only the height differs: A 8 cm, B 19 cm, C 41 cm.' d='Modules.Cartonfinder.Shop'}
+      {if $is_net}{l s='Prices are net.' d='Modules.Cartonfinder.Shop'}{/if}
     </p>
     <div class="carton-table__scroll">
       <table>
