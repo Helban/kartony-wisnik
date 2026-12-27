@@ -87,6 +87,10 @@
   font-weight: 500;
 }
 
+.business-field .form-control {
+  min-height: 46px;
+}
+
 .business-field p {
   margin: 6px 0 0;
 }

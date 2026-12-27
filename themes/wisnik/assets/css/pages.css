@@ -78,6 +78,10 @@
   font-weight: 700;
 }
 
+.footer__main :focus-visible {
+  outline-color: #fff;
+}
+
 .shop-credit {
   margin: 18px 0 0;
 }

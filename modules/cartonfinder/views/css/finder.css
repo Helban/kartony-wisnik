@@ -259,6 +259,16 @@
   }
 }
 
+@media (width < 360px) {
+  .carton-finder__sides label {
+    padding-inline: 8px;
+  }
+
+  .carton-finder__sides input {
+    font-size: 1.5rem;
+  }
+}
+
 /* The answer comes from the script. Its place is kept, so that the picture below does not move. */
 @media (width < 560px) {
   .carton-finder__fit {

@@ -46,6 +46,7 @@
 .shop-search__input::placeholder {
   color: var(--ink-soft);
   opacity: 1;
+  text-overflow: ellipsis;
 }
 
 .shop-search__submit {
@@ -190,11 +191,38 @@
   }
 
   .shop-search__input {
-    padding-inline: 11px 4px;
+    padding-inline: 11px 2px;
   }
 
   .shop-search__submit {
-    width: 40px;
+    width: 36px;
+  }
+}
+
+@media (1200px <= width < 1280px) {
+  .shop-header .ps-mainmenu__tree-link,
+  .shop-account {
+    font-size: 0.9375rem;
+  }
+
+  .shop-header .ps-mainmenu__tree-link {
+    padding-inline: 5px;
+  }
+}
+
+/* The menu is behind a button here, and its label would push the search out. */
+@media (768px <= width < 900px) {
+  .shop-account__label {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .shop-cart__label {
+    display: none;
+  }
+
+  .shop-cart__icon {
+    display: block;
   }
 }
 
