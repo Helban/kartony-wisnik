@@ -18,6 +18,7 @@ class LockerDelivery extends CarrierModule
     private const FIELD = 'locker_point';
     private const HOOKS = [
         'actionFrontControllerSetMedia',
+        'actionSandboxPaymentBefore',
         'actionValidateStepComplete',
         'displayAdminOrderSide',
         'displayCarrierExtraContent',
@@ -120,6 +121,21 @@ class LockerDelivery extends CarrierModule
         }
         $this->context->controller->errors[] = $this->trans('Choose a parcel locker from the list.', [], 'Modules.Lockerdelivery.Shop');
         $params['completed'] = false;
+    }
+
+    /**
+     * The payment asks once more: a request may reach it without the checkout.
+     *
+     * @param array{cart: Cart, refusal: ?string} $params
+     */
+    public function hookActionSandboxPaymentBefore(array $params): void
+    {
+        $cart = $params['cart'];
+        $carriers = array_filter(explode(',', implode(',', $cart->getDeliveryOption(null, true) ?: [])));
+        $goesToLocker = array_filter($carriers, static fn (string $id): bool => LockerCarrier::delivers((int) $id));
+        if ($goesToLocker && !$this->points()->find((new Choice())->ofCart((int) $cart->id))) {
+            $params['refusal'] = $this->trans('Choose a parcel locker from the list.', [], 'Modules.Lockerdelivery.Shop');
+        }
     }
 
     /** @param array{order: Order} $params */

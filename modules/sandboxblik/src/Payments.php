@@ -77,13 +77,31 @@ final class Payments
         $order = new \Order($orderId);
         $answer = PaymentState::fromStripe($payment['status']);
         if ($answer === PaymentState::Paid && $payment['amount'] !== StripeClient::inGrosze((float) $order->total_paid)) {
-            throw new StripeError("The amount of the payment differs from the order $orderId");
+            \PrestaShopLogger::addLog("BLIK: the amount of the payment differs from the order $orderId", 3, null, 'Order', $orderId, true);
+            $answer = PaymentState::Failed;
         }
         if ($answer !== PaymentState::Waiting && $this->claim($orderId, $answer)) {
-            $order->setCurrentState((int) \Configuration::get($answer === PaymentState::Paid ? 'PS_OS_PAYMENT' : 'PS_OS_ERROR'));
+            $this->moveOn($order, $answer, $row['stripe_id']);
         }
 
         return $answer;
+    }
+
+    private function moveOn(\Order $order, PaymentState $answer, string $stripeId): void
+    {
+        try {
+            $order->setCurrentState((int) \Configuration::get($answer === PaymentState::Paid ? 'PS_OS_PAYMENT' : 'PS_OS_ERROR'));
+        } catch (\Throwable $problem) {
+            // The next question to the bank has to find the payment as it was.
+            \Db::getInstance()->update(self::TABLE, ['state' => PaymentState::Waiting->value], 'id_order = ' . (int) $order->id);
+
+            throw $problem;
+        }
+        /** @var \OrderPayment $payment */
+        foreach ($order->getOrderPaymentCollection() as $payment) {
+            $payment->transaction_id = $stripeId;
+            $payment->update();
+        }
     }
 
     /** @return list<int> orders whose bank has not answered yet */

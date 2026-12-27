@@ -35,7 +35,7 @@ final class StripeClient
     }
 
     /**
-     * Stripe gets the amount and the number of the cart, nothing about the customer.
+     * Stripe gets the amount, the number of the cart and the code, nothing about the customer.
      *
      * @param string $onceKey the same key sent twice starts one payment
      *

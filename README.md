@@ -12,8 +12,9 @@ A PrestaShop 9.2 shop with packaging, in Polish: a child theme of Hummingbird an
 The shop answers at http://localhost:8880, the panel at `/admin-dev` (admin@example.com, local-only-panel), mail at
 http://localhost:8881. After an edit of `theme.yml`, a template or a translation run `./bin/refresh-local.sh`.
 
-`content/seed.php` brings prices, texts, filters and pages back to what the files in `content` say, over whatever was
-changed in the panel:
+`content/seed.php` brings the shop back to what the files in `content` say, over whatever was changed in the panel. It also
+removes what this shop does not use: modules other than its own and a short list of the core's, other languages and
+currencies, pages and carriers. Do not run it on a shop that has something to lose.
 
     docker compose exec -u www-data shop php /repo/content/seed.php
 
@@ -48,8 +49,11 @@ tests of the checkout need it too.
 
 ## On a server
 
-Call the hourly round from cron every 15 minutes: it finishes payments of customers who closed the page, deletes customers,
-orders and carts older than a day and fills the shelves again.
+The local installer is for a local machine only: its password stands in this file. On a server install PrestaShop with a
+password of its own and close the directory of the panel, for example with `Require all denied` in its `.htaccess`.
+
+Call the round from cron every 15 minutes: it finishes payments of customers who closed the page and deletes customers,
+orders, carts and messages older than a day.
 
     php modules/demoguard/bin/sweep.php
 

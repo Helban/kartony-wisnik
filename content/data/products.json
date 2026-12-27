@@ -11,7 +11,7 @@
       "Wymiar w środku": "15 × 10 × 8 cm",
       "Wymiar z zewnątrz": "16 × 11 × 9 cm",
       "Tektura": "3-warstwowa, fala B",
-      "Najdłuższy bok": "do 20 cm"
+      "Najdłuższy bok": "15-20 cm"
     },
     "tags": [
       "15x10x8",
@@ -32,7 +32,7 @@
       "Wymiar w środku": "20 × 15 × 6 cm",
       "Wymiar z zewnątrz": "21 × 16 × 7 cm",
       "Tektura": "3-warstwowa, fala B",
-      "Najdłuższy bok": "do 20 cm"
+      "Najdłuższy bok": "15-20 cm"
     },
     "tags": [
       "20x15x6",
@@ -53,7 +53,7 @@
       "Wymiar w środku": "20 × 15 × 10 cm",
       "Wymiar z zewnątrz": "21 × 16 × 11 cm",
       "Tektura": "3-warstwowa, fala B",
-      "Najdłuższy bok": "do 20 cm"
+      "Najdłuższy bok": "15-20 cm"
     },
     "tags": [
       "20x15x10",
@@ -200,7 +200,7 @@
       "Wymiar w środku": "50 × 30 × 20 cm",
       "Wymiar z zewnątrz": "51 × 31 × 21 cm",
       "Tektura": "3-warstwowa, fala B",
-      "Najdłuższy bok": "50 cm i więcej"
+      "Najdłuższy bok": "50-80 cm"
     },
     "tags": [
       "50x30x20",
@@ -221,7 +221,7 @@
       "Wymiar w środku": "50 × 40 × 30 cm",
       "Wymiar z zewnątrz": "52 × 42 × 32 cm",
       "Tektura": "5-warstwowa, fala BC",
-      "Najdłuższy bok": "50 cm i więcej"
+      "Najdłuższy bok": "50-80 cm"
     },
     "tags": [
       "50x40x30",
@@ -242,7 +242,7 @@
       "Wymiar w środku": "60 × 40 × 40 cm",
       "Wymiar z zewnątrz": "62 × 42 × 42 cm",
       "Tektura": "5-warstwowa, fala BC",
-      "Najdłuższy bok": "50 cm i więcej"
+      "Najdłuższy bok": "50-80 cm"
     },
     "tags": [
       "60x40x40",
@@ -263,7 +263,7 @@
       "Wymiar w środku": "80 × 40 × 30 cm",
       "Wymiar z zewnątrz": "82 × 42 × 32 cm",
       "Tektura": "5-warstwowa, fala BC",
-      "Najdłuższy bok": "50 cm i więcej"
+      "Najdłuższy bok": "50-80 cm"
     },
     "tags": [
       "80x40x30",

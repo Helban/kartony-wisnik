@@ -8,6 +8,8 @@ namespace KartonyWisnik\BusinessAccounts;
 final class OrderList
 {
     public const MOST_ROWS = 300;
+    /** More than any shelf holds, and still a number this class can read back. */
+    private const MOST_PIECES = 999999;
 
     /**
      * @param array<string, int> $quantities by reference, in the order of the first appearance
@@ -34,7 +36,7 @@ final class OrderList
             $line = self::readRow($row);
             if ($line) {
                 [$reference, $quantity] = $line;
-                $quantities[$reference] = ($quantities[$reference] ?? 0) + $quantity;
+                $quantities[$reference] = min(self::MOST_PIECES, ($quantities[$reference] ?? 0) + $quantity);
             } elseif ($read > 1 || !self::isHeading($row)) {
                 $unreadable[] = ['row' => $index + 1, 'text' => mb_substr($row, 0, 80)];
             }

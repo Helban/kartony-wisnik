@@ -15,40 +15,72 @@ final class SweeperTest extends TestCase
 {
     public function testNothingOfADayOldOrderIsLeftAndTheFreshOneStays(): void
     {
+        $prices = $this->rows('specific_price');
         $old = $this->placeOrder();
         $fresh = $this->placeOrder();
-        foreach (['customer' => 'id_customer', 'orders' => 'id_order', 'cart' => 'id_cart'] as $table => $key) {
-            $dates = $table === 'cart' || $table === 'orders' || $table === 'customer' ? ['date_add', 'date_upd'] : ['date_add'];
-            \Db::getInstance()->update($table, array_fill_keys($dates, date('Y-m-d H:i:s', strtotime('-25 hours'))), "$key = " . $old[$key]);
-        }
+        $this->makeOld(['customer' => $old['id_customer'], 'orders' => $old['id_order'], 'cart' => $old['id_cart']]);
         self::assertNotSame([], $this->leftovers($old), 'the search for leftovers finds nothing even before the sweep');
 
         (new Sweeper())->sweep();
 
         self::assertSame([], $this->leftovers($old));
+        self::assertGreaterThan(100, $prices);
+        self::assertSame($prices, $this->rows('specific_price'), 'prices for everybody carry the number 0 of a customer and stay');
         self::assertTrue(\Validate::isLoadedObject(new \Order($fresh['id_order'])));
         self::assertTrue(\Validate::isLoadedObject(new \Customer($fresh['id_customer'])));
     }
 
-    public function testShelvesAreFullAgain(): void
+    public function testWhatAStrangerLeavesGoesToo(): void
+    {
+        $guest = new \Guest();
+        $guest->add();
+        $cart = new \Cart();
+        $cart->id_currency = 1;
+        $cart->id_lang = 1;
+        $cart->id_guest = (int) $guest->id;
+        $cart->add();
+        $thread = new \CustomerThread();
+        $thread->id_shop = 1;
+        $thread->id_lang = 1;
+        $thread->id_contact = 1;
+        $thread->email = 'stranger@example.com';
+        $thread->token = 'abcdefghijkl';
+        $thread->add();
+        $message = new \CustomerMessage();
+        $message->id_customer_thread = (int) $thread->id;
+        $message->message = 'Do you have a carton for a bicycle?';
+        $message->add();
+        $this->makeOld(['cart' => (int) $cart->id, 'customer_thread' => (int) $thread->id]);
+
+        (new Sweeper())->sweep();
+
+        foreach ([$guest, $cart, $thread, $message] as $left) {
+            self::assertFalse(\Validate::isLoadedObject(new $left((int) $left->id)), $left::class);
+        }
+    }
+
+    public function testAnOrderLeavesTheShelvesFull(): void
     {
         $productId = (int) \Product::getIdByReference('KK-302015');
-        \StockAvailable::setQuantity($productId, 0, 3);
+        \StockAvailable::setQuantity($productId, 0, 300);
 
-        (new Sweeper())->restock(5000);
+        $this->placeOrder();
 
         self::assertSame('5000', (string) \Db::getInstance()->getValue('SELECT quantity FROM ' . _DB_PREFIX_ . "stock_available WHERE id_product = $productId", false));
     }
 
-    public function testPricesForEverybodySurvive(): void
+    /** @param array<string, int> $numbers by table */
+    private function makeOld(array $numbers): void
     {
-        $prices = 'SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'specific_price';
-        $before = (int) \Db::getInstance()->getValue($prices, false);
+        foreach ($numbers as $table => $number) {
+            $key = $table === 'orders' ? 'id_order' : "id_$table";
+            \Db::getInstance()->update($table, array_fill_keys(['date_add', 'date_upd'], date('Y-m-d H:i:s', strtotime('-25 hours'))), "$key = $number");
+        }
+    }
 
-        (new Sweeper())->sweep();
-
-        self::assertGreaterThan(100, $before);
-        self::assertSame($before, (int) \Db::getInstance()->getValue($prices, false));
+    private function rows(string $table): int
+    {
+        return (int) \Db::getInstance()->getValue('SELECT COUNT(*) FROM ' . _DB_PREFIX_ . $table, false);
     }
 
     /** @return array{id_customer: int, id_order: int, id_cart: int, reference: string} */

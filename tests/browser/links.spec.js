@@ -19,6 +19,7 @@ test('every link leads to a page that exists', async ({ page, request }) => {
   await Promise.all([...addresses].map(async (address) => {
     const answer = await request.get(address);
     if (!answer.ok()) broken.push(`${answer.status()} ${address}`);
+    else if (/<b>(Warning|Notice|Deprecated)<\/b>/.test(await answer.text())) broken.push(`PHP complains on ${address}`);
   }));
   expect(addresses.size).toBeGreaterThan(25);
   expect(broken).toEqual([]);

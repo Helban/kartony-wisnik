@@ -62,6 +62,10 @@
         <source>Remove %1$s filter: %2$s</source>
         <target>Usuń filtr %1$s: %2$s</target>
       </trans-unit>
+      <trans-unit id="ab369684c980b2a9f39bd63885ec885a">
+        <source>Search results for "%search_term%"</source>
+        <target>Wyniki dla „%search_term%”</target>
+      </trans-unit>
       <trans-unit id="d96b4c25c8c6ebd7f078684a28b3cb2d">
         <source>Select all products</source>
         <target>Zaznacz wszystkie produkty</target>

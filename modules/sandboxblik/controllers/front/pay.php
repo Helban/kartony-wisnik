@@ -13,11 +13,19 @@ use KartonyWisnik\SandboxBlik\StripeError;
  */
 class SandboxblikPayModuleFrontController extends ModuleFrontController
 {
+    private const LONGEST_WAIT_SECONDS = 30;
+
     public function postProcess(): void
     {
         $cart = $this->context->cart;
         if (!$this->isTokenValid() || !$this->module->active || !$this->isReady($cart)) {
             Tools::redirect($this->context->link->getPageLink('order'));
+        }
+        // Two clicks or two tabs wait here for each other. The connection takes the lock with it when it ends.
+        Db::getInstance()->getValue(sprintf("SELECT GET_LOCK('sandboxblik_%d', %d)", $cart->id, self::LONGEST_WAIT_SECONDS), false);
+        $placedOrder = (int) Db::getInstance()->getValue('SELECT id_order FROM `' . _DB_PREFIX_ . 'orders` WHERE id_cart = ' . (int) $cart->id, false);
+        if ($placedOrder) {
+            $this->thankFor($placedOrder, $cart);
         }
         $code = (string) preg_replace('/\s+/', '', (string) Tools::getValue('blik_code'));
         if (!preg_match('/^\d{6}$/', $code)) {
@@ -45,19 +53,25 @@ class SandboxblikPayModuleFrontController extends ModuleFrontController
             $total,
             $this->module->displayName,
             null,
-            ['transaction_id' => $payment['id']],
+            [],
             (int) $cart->id_currency,
             false,
             $this->context->customer->secure_key,
         );
         (new Payments())->remember((int) $this->module->currentOrder, $payment['id']);
 
+        $this->thankFor((int) $this->module->currentOrder, $cart);
+    }
+
+    private function thankFor(int $orderId, Cart $cart): never
+    {
         Tools::redirect($this->context->link->getPageLink('order-confirmation', null, null, [
             'id_cart' => (int) $cart->id,
             'id_module' => (int) $this->module->id,
-            'id_order' => (int) $this->module->currentOrder,
+            'id_order' => $orderId,
             'key' => $this->context->customer->secure_key,
         ]));
+        exit;
     }
 
     private function isReady(Cart $cart): bool
@@ -69,13 +83,17 @@ class SandboxblikPayModuleFrontController extends ModuleFrontController
             && $cart->id_address_invoice
             && $cart->nbProducts() > 0
             && $cart->checkQuantities() === true
-            && !$cart->orderExists();
+            // Without this PrestaShop would pick a delivery by itself, or place the order with none.
+            && $cart->getDeliveryOption(null, true);
     }
 
-    /** The same cart, amount and code sent twice are one payment. A new code starts a new one. */
+    /**
+     * One form sent twice is one payment. Stripe also repeats its errors for the same key, so every form that is shown
+     * brings a number of its own and the next try is a new one.
+     */
     private function onceKey(Cart $cart, float $total, string $code): string
     {
-        return hash_hmac('sha256', implode('|', [$cart->id, $cart->date_add, $total, $code]), _COOKIE_KEY_);
+        return hash_hmac('sha256', implode('|', [$cart->id, $cart->date_add, $total, $code, (string) Tools::getValue('attempt')]), _COOKIE_KEY_);
     }
 
     private function sendBack(string $reason): never

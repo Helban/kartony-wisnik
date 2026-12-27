@@ -18,9 +18,13 @@
         <source>Paid. In a real shop we would start packing now.</source>
         <target>Zapłacone. W prawdziwym sklepie zaczęlibyśmy teraz pakować.</target>
       </trans-unit>
-      <trans-unit id="402018f966ec172f5e6f5c69ae7baba6">
-        <source>The bank refused the payment. Place the order again with a new code.</source>
-        <target>Bank odrzucił płatność. Złóż zamówienie jeszcze raz z nowym kodem.</target>
+      <trans-unit id="caddf6a37ab71137b02295781d91ef45">
+        <source>The bank has not answered yet. We ask it every quarter of an hour, so come back to this page later.</source>
+        <target>Bank jeszcze nie odpowiedział. Pytamy go co kwadrans, więc zajrzyj na tę stronę później.</target>
+      </trans-unit>
+      <trans-unit id="6a287510ffea55fd7fed0f6598fb95d9">
+        <source>The bank refused the payment. Put the products into the cart again and use another code.</source>
+        <target>Bank odrzucił płatność. Włóż produkty do koszyka jeszcze raz i użyj innego kodu.</target>
       </trans-unit>
       <trans-unit id="390f9b7aaffbe6c38c82bbf0b263e9e9">
         <source>The test bank did not answer. Try again in a moment.</source>

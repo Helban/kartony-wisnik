@@ -5,6 +5,8 @@ declare(strict_types=1);
 use KartonyWisnik\DemoGuard\DemoCompany;
 use KartonyWisnik\DemoGuard\GuardedAction;
 use KartonyWisnik\DemoGuard\Limits;
+use KartonyWisnik\DemoGuard\Shelves;
+use KartonyWisnik\DemoGuard\Watchlist;
 
 if (!defined('_PS_VERSION_')) {
     exit;
@@ -19,19 +21,14 @@ class DemoGuard extends Module
         'actionFrontControllerSetMedia',
         'actionOutputHTMLBefore',
         'actionSandboxPaymentBefore',
+        'actionValidateOrder',
         'displayBanner',
         'displayBusinessAccountEntry',
         'displayFooterAfter',
     ];
-    /** Forms of the core that create something, by controller. */
-    private const GUARDED_FORMS = [
-        'RegistrationController' => GuardedAction::Account,
-        'AuthController' => GuardedAction::Account,
-        'PasswordController' => GuardedAction::Message,
-        'ContactController' => GuardedAction::Message,
-        'BusinessaccountsRegisterModuleFrontController' => GuardedAction::Account,
-        'Ps_OnepagecheckoutGuestInitModuleFrontController' => GuardedAction::Account,
-    ];
+    /** The longest request a page needs. A list of products for a company may come as a file. */
+    private const MOST_BYTES = 65536;
+    private const MOST_BYTES_OF_A_LIST = 307200;
 
     public function __construct()
     {
@@ -67,14 +64,22 @@ class DemoGuard extends Module
     /** @param array{controller: FrontController} $params */
     public function hookActionFrontControllerInitBefore(array $params): void
     {
-        $action = self::GUARDED_FORMS[$params['controller']::class] ?? null;
-        if (!$action || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || (new Limits())->allow($action)) {
-            return;
+        $controller = $params['controller']::class;
+        $mostBytes = $controller === 'BusinessaccountsOrderModuleFrontController' ? self::MOST_BYTES_OF_A_LIST : self::MOST_BYTES;
+        if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > $mostBytes) {
+            $this->refuse(413);
         }
-        http_response_code(429);
-        header('Retry-After: 3600');
-        header('Content-Type: text/plain; charset=utf-8');
-        exit($this->refusal());
+        $action = Watchlist::actionOf($controller, $_GET + $_POST, (int) $this->context->customer->id > 0);
+        if ($action && !(new Limits())->allow($action)) {
+            header('Retry-After: 3600');
+            $this->refuse(429);
+        }
+    }
+
+    /** One order may take the whole shelf, and the next visitor would see an empty shop. */
+    public function hookActionValidateOrder(): void
+    {
+        Shelves::fill();
     }
 
     /** @param array{refusal: ?string} $params the payment stops when somebody puts a reason here */
@@ -138,6 +143,15 @@ class DemoGuard extends Module
         $this->context->smarty->assign('demo_company_url', $this->context->link->getModuleLink($this->name, 'company'));
 
         return $this->fetch('module:demoguard/views/templates/hook/company.tpl');
+    }
+
+    /** Scripts of the checkout read errors as JSON. */
+    private function refuse(int $status): never
+    {
+        http_response_code($status);
+        $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'json');
+        header('Content-Type: ' . ($wantsJson ? 'application/json' : 'text/plain') . '; charset=utf-8');
+        exit($wantsJson ? json_encode(['success' => false, 'errors' => [$this->refusal()]]) : $this->refusal());
     }
 
     public function refusal(): string

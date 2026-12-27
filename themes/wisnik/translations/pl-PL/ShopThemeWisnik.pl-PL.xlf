@@ -30,6 +30,10 @@
         <source>Often bought together</source>
         <target>Przyda się do kompletu</target>
       </trans-unit>
+      <trans-unit id="95d1de38bce3950cc0517e9e061b317c">
+        <source>Parcel locker: %locker%</source>
+        <target>Skrytka paczkomatu: %locker%</target>
+      </trans-unit>
       <trans-unit id="eedce55c86197090c0501f0680a8d636">
         <source>Price of a piece</source>
         <target>Cena za sztukę</target>
@@ -57,6 +61,10 @@
       <trans-unit id="db0103e033c7a50927d4f115a1959a2d">
         <source>The more pieces, the lower the price</source>
         <target>Im więcej sztuk, tym niższa cena</target>
+      </trans-unit>
+      <trans-unit id="012d4ec9c4470866171a0c180c059384">
+        <source>Too large for a parcel locker</source>
+        <target>Za duży do paczkomatu, tylko kurier</target>
       </trans-unit>
       <trans-unit id="6f1bd26f8a612b03db23aa140f4848fc">
         <source>We have your order</source>

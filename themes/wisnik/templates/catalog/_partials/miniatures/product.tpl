@@ -22,7 +22,14 @@
 
     {foreach from=$product.grouped_features item='feature'}
       {if $feature.id_feature == Configuration::get('CARTONFINDER_FEATURE_LOCKER')}
-        <p class="card-product__note">{$feature.name}: {$feature.value}</p>
+        {$courier_only = {l s='courier only' d='Modules.Cartonfinder.Admin'}}
+        <p class="card-product__note">
+          {if $feature.value === $courier_only}
+            {l s='Too large for a parcel locker' d='Shop.Theme.Wisnik'}
+          {else}
+            {l s='Parcel locker: %locker%' sprintf=['%locker%' => $feature.value] d='Shop.Theme.Wisnik'}
+          {/if}
+        </p>
       {/if}
     {/foreach}
 

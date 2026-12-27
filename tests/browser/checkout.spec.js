@@ -42,6 +42,30 @@ test('a guest buys with a parcel locker and test BLIK', async ({ page }) => {
   await expect(page.locator('main')).toContainText('60,15');
   await expect(page.locator('main')).not.toContainText('e-mail została wysłana');
   await expect(page.locator('.js-blik-status')).toHaveAttribute('data-state', 'paid', { timeout: 60_000 });
+
+  const status = await page.locator('.js-blik-status').getAttribute('data-url');
+  expect((await page.request.get(status)).status()).toBe(200);
+  const withWrongKey = status.replace(/key=\w+/, `key=${'0'.repeat(32)}`);
+  expect(withWrongKey).not.toBe(status);
+  expect((await page.request.get(withWrongKey)).status()).toBe(404);
+});
+
+/** The browser stops these by itself, so the request goes past it. */
+const payPastTheForm = async (page, fields) => {
+  const token = await page.evaluate(() => window.prestashop.static_token);
+  const answer = await page.request.post('/module/sandboxblik/pay', { form: { token, attempt: '1', ...fields } });
+  return answer.url();
+};
+
+test('the shop itself refuses an order without a delivery, a locker or a whole code', { tag: '@once' }, async ({ page }) => {
+  await openCheckout(page, SMALL);
+  await fillInDetails(page);
+  await page.waitForTimeout(1500);
+  expect(await payPastTheForm(page, { blik_code: '12345' })).toMatch(/\/zamowienie$/);
+  expect(await payPastTheForm(page, { blik_code: '123456' })).toMatch(/\/zamowienie$/);
+
+  await page.goto('/zamowienie');
+  await expect(page.locator('.shop-cart__link')).toContainText('47,25');
 });
 
 test('a carton too large when folded goes by courier, which needs no locker', async ({ page }) => {
@@ -73,15 +97,10 @@ test('one click lets a visitor in as an approved company', async ({ page }) => {
   await expect(page.locator('.cart-summary__totals, .js-cart-summary-totals').first()).toContainText('netto');
 });
 
-test('the status of a payment is not given to somebody without the key of the order', async ({ request }) => {
-  const answer = await request.get('/module/sandboxblik/status?order=1&key=0123456789abcdef0123456789abcdef');
-  expect(answer.status()).toBe(404);
-});
-
-test('search engines get the product without a price', async ({ request }) => {
+test('search engines get the product without a price', { tag: '@once' }, async ({ request }) => {
   const page = await (await request.get(SMALL)).text();
   const facts = [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, json]) => JSON.parse(json));
   const product = facts.find((entry) => entry['@type'] === 'Product');
-  expect(product.name).toBe('Karton klapowy 30 × 20 × 15 cm');
+  expect(product.name).toMatch(/^Karton klapowy 30\s×\s20\s×\s15\scm$/);
   expect(product.offers).toBeUndefined();
 });

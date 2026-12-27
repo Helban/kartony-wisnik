@@ -28,7 +28,7 @@ final class ProductSeeder
         $categoryId = $this->categories[$row['category']];
         $product = new \Product((int) \Product::getIdByReference($row['sku']) ?: null);
         $product->reference = $row['sku'];
-        $product->name = [$this->languageId => $row['name']];
+        $product->name = [$this->languageId => self::withUnbrokenSizes($row['name'])];
         $product->link_rewrite = [$this->languageId => \Tools::str2url(str_replace('×', 'x', $row['name']))];
         $product->description_short = [$this->languageId => '<p>' . $row['short'] . '</p>'];
         $product->description = [$this->languageId => $description];
@@ -55,6 +55,12 @@ final class ProductSeeder
         $this->placePhoto($product, $row['photo'], $row['name']);
 
         return $product;
+    }
+
+    /** "30 × 20 × 15 cm" stays in one line wherever the name is shown. */
+    private static function withUnbrokenSizes(string $name): string
+    {
+        return (string) preg_replace('/(?<=\d) (?=×|[cm]?m\b|l\b)|(?<=×) (?=\d)/u', "\u{a0}", $name);
     }
 
     /** @param list<string> $references products shown on the page of this one */

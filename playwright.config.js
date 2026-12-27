@@ -8,6 +8,7 @@ export default defineConfig({
   use: { baseURL: process.env.SHOP_URL ?? 'http://localhost:8880', actionTimeout: 8_000, trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'] } },
+    // "@once" marks what the server decides: it is the same on every screen and would use up the hourly limits twice.
+    { name: 'phone', grepInvert: /@once/, use: { ...devices['Pixel 7'] } },
   ],
 });

@@ -11,6 +11,8 @@ final class DeliverySeeder
 {
     private const HIDE_WHEN_TOO_HEAVY = true;
     private const CHEAPEST = -1;
+    /** PrestaShop ends a range just before its upper limit, and "to 30 kg" includes 30 kg. */
+    private const A_GRAM = 0.001;
 
     public function __construct(private readonly \Language $language, private readonly int $taxRulesId)
     {
@@ -30,11 +32,21 @@ final class DeliverySeeder
             $carrier->update();
             $carrier->setTaxRulesGroup($this->taxRulesId, true);
             $this->setPrices($carrier, $row['prices']);
+            $this->dropLogo((int) $carrier->id);
             $kept[] = (int) $carrier->id;
         }
         \Db::getInstance()->update('carrier', ['deleted' => 1], 'id_carrier NOT IN (' . implode(', ', $kept) . ')');
         // The cart shows the cheapest delivery until the customer chooses one.
         \Configuration::updateValue('PS_CARRIER_DEFAULT', self::CHEAPEST);
+    }
+
+    /** PrestaShop comes with a picture of a lorry for its sample carrier, and ours may get the same number. */
+    private function dropLogo(int $carrierId): void
+    {
+        $logo = _PS_SHIP_IMG_DIR_ . $carrierId . '.jpg';
+        if (is_file($logo)) {
+            unlink($logo);
+        }
     }
 
     private function carrierNamed(string $name): \Carrier
@@ -73,7 +85,7 @@ final class DeliverySeeder
             $range = new \RangeWeight();
             $range->id_carrier = (int) $carrier->id;
             $range->delimiter1 = $fromKg;
-            $range->delimiter2 = $price['to_kg'];
+            $range->delimiter2 = $price['to_kg'] + self::A_GRAM;
             $range->add();
             $db->delete('delivery', 'id_range_weight = ' . (int) $range->id);
             $carrier->addDeliveryPrice([[

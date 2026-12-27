@@ -42,6 +42,10 @@
         <source>Sort products by: %sort_order%</source>
         <target>Kolejność: %sort_order%</target>
       </trans-unit>
+      <trans-unit id="f2fbecfb4e1f8fd471dcc0881d8518f1">
+        <source>The page you are looking for was not found.</source>
+        <target>Nie ma takiej strony</target>
+      </trans-unit>
       <trans-unit id="3224ef79c5274fe89e9960d7b17ff1c1">
         <source>Toggle %s links</source>
         <target>Pokaż albo ukryj linki: %s</target>

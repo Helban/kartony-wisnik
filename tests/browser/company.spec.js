@@ -54,7 +54,7 @@ test('a company waits for approval, then sees net prices and orders from a list'
   expect(zlotys(await page.locator('.cart-summary__subtotals .cart-summary__value').first().innerText())).toBeCloseTo(promised, 2);
 });
 
-test('a company that waits cannot order from a list, also when the form is sent straight to it', async ({ page }, info) => {
+test('a company that waits cannot order from a list, also when the form is sent straight to it', { tag: '@once' }, async ({ page }, info) => {
   await applyForAccount(page, `czeka-${info.project.name}-${Date.now()}@example.com`);
   await expect(page.locator('.business-state')).toContainText('Mamy Twoje zgłoszenie');
   const token = await page.evaluate(() => window.prestashop.static_token);
@@ -76,13 +76,13 @@ test.describe('a ready company', () => {
     await page.locator('[name="submitCheck"]').click();
   };
 
-  test('a row with markup is shown as text', async ({ page }) => {
+  test('a row with markup is shown as text', { tag: '@once' }, async ({ page }) => {
     await send(page, 'KK-302015;1\n<img src=x onerror=alert(1)>');
     await expect(page.locator('.business-check li')).toContainText('<img src=x onerror=alert(1)>');
     await expect(page.locator('.business-check img')).toHaveCount(0);
   });
 
-  test('pieces already in the cart count against the stock', async ({ page }) => {
+  test('pieces already in the cart count against the stock', { tag: '@once' }, async ({ page }) => {
     await send(page, 'KK-302015;3000');
     await page.locator('[name="submitAdd"]').click();
     await expect(page.locator('.product-line')).toHaveCount(1);
@@ -90,7 +90,7 @@ test.describe('a ready company', () => {
     await expect(page.locator('.business-check__problem')).toContainText(/jeszcze (1\d{3}|2000) szt\./);
   });
 
-  test('a promotion never makes a company pay more than a visitor', async ({ page }) => {
+  test('a promotion never makes a company pay more than a visitor', { tag: '@once' }, async ({ page }) => {
     await page.goto('/18-tasma-papierowa-biala-50-mm-x-66-m.html');
     const net = zlotys(await page.locator('.price__amount').innerText());
     expect(net).toBeLessThan(6.59 / 1.23);

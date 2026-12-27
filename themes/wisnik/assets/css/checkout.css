@@ -15,6 +15,25 @@
 
 .delivery-option__item {
   border-color: var(--line);
+  background: none;
+}
+
+.opc-payment-methods-wrapper {
+  min-height: 0;
+}
+
+/* The fields above end where the form ends, the payment and the button would stick out to the right of them. */
+@media (width >= 992px) {
+  .js-opc-payment-section,
+  .one-page-checkout__footer {
+    margin-right: 34px;
+  }
+}
+
+@media (width < 768px) {
+  .opc-form-fields-row {
+    row-gap: 0;
+  }
 }
 
 .delivery-options__list {

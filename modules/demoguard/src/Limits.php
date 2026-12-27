@@ -36,7 +36,7 @@ final class Limits
     public function allow(GuardedAction $action): bool
     {
         $hour = self::hour();
-        $visitor = hash_hmac('sha256', \Tools::getRemoteAddr() . '|' . $hour, _COOKIE_KEY_);
+        $visitor = hash_hmac('sha256', self::connection() . '|' . $hour, _COOKIE_KEY_);
         // A robot that keeps asking after a refusal uses up only its own limit, not everybody's.
         if ($this->count($action, $visitor, $hour) > $action->mostFromOneConnection()) {
             return false;
@@ -64,6 +64,17 @@ final class Limits
         ));
 
         return (int) $db->getValue('SELECT LAST_INSERT_ID()', false);
+    }
+
+    /**
+     * The address the server sees. Headers such as X-Forwarded-For come from the visitor and would let them be anybody:
+     * behind a proxy, set REMOTE_ADDR in the server. In IPv6 one household has a whole network, its first half.
+     */
+    private static function connection(): string
+    {
+        $address = (string) inet_pton($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1');
+
+        return bin2hex(strlen($address) === 16 ? substr($address, 0, 8) : $address);
     }
 
     private static function hour(): int

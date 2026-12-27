@@ -54,11 +54,6 @@ final class Sweeper
         return ['customers' => $customers, 'orders' => $orders, 'carts' => $carts];
     }
 
-    public function restock(int $pieces): void
-    {
-        $this->db->execute('UPDATE `' . _DB_PREFIX_ . "stock_available` SET quantity = $pieces, physical_quantity = $pieces, reserved_quantity = 0");
-    }
-
     private function count(string $table, string $where): int
     {
         return (int) $this->db->getValue('SELECT COUNT(*) FROM `' . _DB_PREFIX_ . "$table` WHERE $where", false);
@@ -105,7 +100,6 @@ final class Sweeper
             throw new \PrestaShopDatabaseException("Cannot read $table: " . $this->db->getMsgError());
         }
 
-        // Zero stands for "nobody's" in many tables, for example in prices for every customer.
-        return array_values(array_filter(array_map(intval(...), array_column($rows, 'id'))));
+        return array_map(intval(...), array_column($rows, 'id'));
     }
 }

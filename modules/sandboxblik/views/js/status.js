@@ -16,3 +16,4 @@ for (let question = 0; box.dataset.state === 'waiting' && question < MOST_QUESTI
   const { state } = answer?.ok ? await answer.json() : {};
   if (state) show(state);
 }
+if (box.dataset.state === 'waiting') show('late');

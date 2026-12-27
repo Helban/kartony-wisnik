@@ -18,6 +18,8 @@ require_once __DIR__ . '/vendor/autoload.php';
 class SandboxBlik extends PaymentModule
 {
     public const KEY_SETTING = 'SANDBOXBLIK_STRIPE_KEY';
+    /** Shown when the page has stopped asking. */
+    private const LATE = 'late';
     private const HOOKS = ['actionDemoShopSweep', 'actionFrontControllerSetMedia', 'displayPaymentReturn', 'paymentOptions'];
 
     public function __construct()
@@ -98,7 +100,10 @@ class SandboxBlik extends PaymentModule
         if ($currency->iso_code !== 'PLN' || !StripeClient::isTestKey(self::key())) {
             return [];
         }
-        $this->context->smarty->assign('blik_action', $this->context->link->getModuleLink($this->name, 'pay'));
+        $this->context->smarty->assign([
+            'blik_action' => $this->context->link->getModuleLink($this->name, 'pay'),
+            'blik_attempt' => bin2hex(random_bytes(8)),
+        ]);
         $option = (new PaymentOption())
             ->setModuleName($this->name)
             ->setCallToActionText($this->trans('BLIK', [], 'Modules.Sandboxblik.Shop'))
@@ -121,8 +126,9 @@ class SandboxBlik extends PaymentModule
             'script' => $this->getPathUri() . 'views/js/status.js?v=' . $this->version,
             'states' => [
                 PaymentState::Waiting->value => $this->trans('Your code is accepted. We are waiting for the bank, it takes about 20 seconds.', [], 'Modules.Sandboxblik.Shop'),
+                self::LATE => $this->trans('The bank has not answered yet. We ask it every quarter of an hour, so come back to this page later.', [], 'Modules.Sandboxblik.Shop'),
                 PaymentState::Paid->value => $this->trans('Paid. In a real shop we would start packing now.', [], 'Modules.Sandboxblik.Shop'),
-                PaymentState::Failed->value => $this->trans('The bank refused the payment. Place the order again with a new code.', [], 'Modules.Sandboxblik.Shop'),
+                PaymentState::Failed->value => $this->trans('The bank refused the payment. Put the products into the cart again and use another code.', [], 'Modules.Sandboxblik.Shop'),
             ],
         ]);
 

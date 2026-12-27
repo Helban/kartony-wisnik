@@ -19,9 +19,8 @@ final class OwnTranslations
         foreach (glob(dirname(__DIR__) . '/translations/*/*.xlf') ?: [] as $file) {
             [$domain, $locale] = explode('.', basename($file));
             $catalogue = $translator->getCatalogue($locale);
-            if (!in_array($domain, $catalogue->getDomains(), true)) {
-                $catalogue->addCatalogue((new XliffFileLoader())->load($file, $locale, $domain));
-            }
+            $own = (new XliffFileLoader())->load($file, $locale, $domain);
+            $catalogue->add(array_diff_key($own->all($domain), $catalogue->all($domain)), $domain);
         }
     }
 }

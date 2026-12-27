@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use KartonyWisnik\DemoGuard\Limits;
+use KartonyWisnik\DemoGuard\Shelves;
 use KartonyWisnik\DemoGuard\Sweeper;
 
 if (PHP_SAPI !== 'cli') {
@@ -26,12 +27,9 @@ if (!isset($kernel)) {
 Context::getContext()->employee = new Employee(1);
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
-const PIECES_ON_A_SHELF = 5000;
-
 Hook::exec('actionDemoShopSweep');
-$sweeper = new Sweeper();
-$deleted = $sweeper->sweep();
-$sweeper->restock(PIECES_ON_A_SHELF);
+$deleted = (new Sweeper())->sweep();
+Shelves::fill();
 (new Limits())->forgetOld();
 
 printf("%s deleted: %d customers, %d orders, %d carts\n", date('Y-m-d H:i'), $deleted['customers'], $deleted['orders'], $deleted['carts']);

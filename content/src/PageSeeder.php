@@ -74,7 +74,7 @@ final class PageSeeder
     {
         $sentence = sprintf(
             'Znam <a href="%s">politykę prywatności</a>. Dane z zamówienia znikną po 24 godzinach.',
-            (new \Link())->getCMSLink($privacyPageId),
+            parse_url((new \Link())->getCMSLink($privacyPageId), PHP_URL_PATH),
         );
         \Configuration::updateValue('CUSTPRIV_MSG_AUTH', [(int) $this->language->id => $sentence], true);
     }

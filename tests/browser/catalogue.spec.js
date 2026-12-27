@@ -32,7 +32,7 @@ test('the locker filter keeps only cartons that fit', async ({ page }) => {
   if (await filters.isVisible()) await filters.click();
   await page.getByLabel('A, mała').filter({ visible: true }).check();
   await expect(page.locator('.card-product')).toHaveCount(2);
-  await expect(page.locator('.card-product__name')).toHaveText([/20 × 15 × 6/, /35 × 25 × 6/]);
+  await expect(page.locator('.card-product__name')).toHaveText([/20\s×\s15\s×\s6/, /35\s×\s25\s×\s6/]);
 });
 
 test('the table on the home page hides cartons too big for a locker', async ({ page }) => {
@@ -46,10 +46,10 @@ test('the table on the home page hides cartons too big for a locker', async ({ p
 });
 
 for (const [phrase, found] of [
-  ['40 × 30', /40 × 30/],
-  ['40x30', /40 × 30/],
+  ['40 × 30', /40\s×\s30/],
+  ['40x30', /40\s×\s30/],
   ['taśma papierowa', /Taśma papierowa/],
-  ['KK-302015', /30 × 20 × 15/],
+  ['KK-302015', /30\s×\s20\s×\s15/],
 ]) {
   test(`search for "${phrase}" starts with what was meant`, async ({ page }) => {
     await page.goto('/');
